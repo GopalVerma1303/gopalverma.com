@@ -5,6 +5,20 @@ import { ProjectCard } from "@/components/project-card";
 import { ResumeCard } from "@/components/resume-card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
+import { RiTwitterXLine } from "react-icons/ri";
+import {
+  FaFacebook,
+  FaInstagram,
+  FaYoutube,
+  FaReddit,
+  FaLinkedin,
+  FaQuora,
+  FaPinterest,
+  FaDiscord,
+  FaEnvelope,
+  FaPhone,
+} from "react-icons/fa";
+import { BsTwitter } from "react-icons/bs";
 import { DATA } from "@/data/resume";
 import Link from "next/link";
 import Markdown from "react-markdown";
@@ -13,22 +27,22 @@ const BLUR_FADE_DELAY = 0.04;
 
 export default function Page() {
   return (
-    <main className="flex flex-col min-h-[100dvh] space-y-10 mt-12">
+    <main className="flex flex-col min-h-[100dvh] space-y-6">
       <section id="hero">
         <div className="mx-auto w-full max-w-2xl space-y-8">
           <div className="gap-2 flex justify-between items-center">
-            <div className="flex-col flex flex-1 space-y-8">
+            <div className="flex-col flex flex-1 space-y-9">
               <BlurFadeText
                 delay={BLUR_FADE_DELAY}
-                className="text-4xl font-bold tracking-tighter sm:text-4xl xl:text-5xl/none"
+                className="text-4xl font-bold tracking-tighter"
                 yOffset={8}
                 text={`${DATA.name}`}
               />
-              <BlurFadeText
-                className="max-w-[600px] md:tex-md text-muted-foreground"
-                delay={BLUR_FADE_DELAY}
-                text={DATA.description}
-              />
+              <BlurFade delay={BLUR_FADE_DELAY}>
+                <Markdown className="prose max-w-full text-pretty font-sans text-muted-foreground dark:prose-invert">
+                  {DATA.description}
+                </Markdown>
+              </BlurFade>
             </div>
             {/* <BlurFade delay={BLUR_FADE_DELAY}> */}
             {/*   <Avatar className="size-28 border rounded-xl "> */}
@@ -39,16 +53,132 @@ export default function Page() {
           </div>
         </div>
       </section>
-      {/* <section id="about"> */}
-      {/*   <BlurFade delay={BLUR_FADE_DELAY * 3}> */}
-      {/*     <h2 className="text-xl font-bold">About</h2> */}
-      {/*   </BlurFade> */}
-      {/*   <BlurFade delay={BLUR_FADE_DELAY * 4}> */}
-      {/*     <Markdown className="prose max-w-full text-pretty font-sans text-sm text-muted-foreground dark:prose-invert"> */}
-      {/*       {DATA.summary} */}
-      {/*     </Markdown> */}
-      {/*   </BlurFade> */}
-      {/* </section> */}
+      <section id="about-projects">
+        <BlurFade delay={BLUR_FADE_DELAY * 4}>
+          <Markdown className="prose max-w-full text-pretty font-sans text-muted-foreground dark:prose-invert">
+            {DATA["about-projects"]}
+          </Markdown>
+        </BlurFade>
+      </section>
+      <section id="about-diary">
+        <BlurFade delay={BLUR_FADE_DELAY * 5}>
+          <Markdown className="prose max-w-full text-pretty font-sans text-muted-foreground dark:prose-invert">
+            {DATA["about-diary"]}
+          </Markdown>
+        </BlurFade>
+      </section>
+      <section id="about-hobbies">
+        <BlurFade delay={BLUR_FADE_DELAY * 6}>
+          <Markdown className="prose max-w-full text-pretty font-sans text-muted-foreground dark:prose-invert">
+            {DATA["about-hobbies"]}
+          </Markdown>
+        </BlurFade>
+      </section>
+      <section id="about-gears">
+        <BlurFade delay={BLUR_FADE_DELAY * 7}>
+          <Markdown className="prose max-w-full text-pretty font-sans text-muted-foreground dark:prose-invert">
+            {DATA["about-gears"]}
+          </Markdown>
+        </BlurFade>
+      </section>
+      <section id="separator">
+        <BlurFade delay={BLUR_FADE_DELAY * 8}>
+          <div className="flex justify-center">
+            <hr className=" my-3 h-0.5 w-[50px] border-t-0 bg-neutral-100 dark:bg-white/10"></hr>
+          </div>
+        </BlurFade>
+      </section>
+      <section id="find-me-on">
+        <BlurFade delay={BLUR_FADE_DELAY * 8}>
+          <p className="text-muted-foreground pb-2">Find me on</p>
+          <p className="flex gap-2 flex-wrap">
+            <Link
+              href="https://twitter.com/bettercallgopal"
+              className="flex items-center space-x-1 underline"
+            >
+              <RiTwitterXLine />
+              <span>Twitter</span>
+            </Link>
+            <Link
+              href="https://www.facebook.com/profile.php?id=100067485754453"
+              className="flex items-center space-x-1 underline"
+            >
+              <FaFacebook />
+              <span>Facebook</span>
+            </Link>
+            <Link
+              href="https://www.instagram.com/bettercallgopal"
+              className="flex items-center space-x-1 underline"
+            >
+              <FaInstagram />
+              <span>Instagram</span>
+            </Link>
+            <Link
+              href="https://www.reddit.com/user/Gopal__Verma/"
+              className="flex items-center space-x-1 underline"
+            >
+              <FaReddit />
+              <span>Reddit</span>
+            </Link>
+            <Link
+              href="https://www.linkedin.com/in/vermagopal"
+              className="flex items-center space-x-1 underline"
+            >
+              <FaLinkedin />
+              <span>LinkedIn</span>
+            </Link>
+            <Link
+              href="https://www.quora.com/profile/Gopal-Verma-301"
+              className="flex items-center space-x-1 underline"
+            >
+              <FaQuora />
+              <span>Quora</span>
+            </Link>
+            <Link
+              href="https://www.youtube.com/channel/UCgfABFAZox1a26_iyyUuYeg"
+              className="flex items-center space-x-1 underline"
+            >
+              <FaYoutube />
+              <span>YouTube</span>
+            </Link>
+            <Link
+              href="https://in.pinterest.com/GopalVerma1303/_saved/"
+              className="flex items-center space-x-1 underline"
+            >
+              <FaPinterest />
+              <span>Pinterest</span>
+            </Link>
+            <Link
+              href="https://discord.com/users/777003660244418570"
+              className="flex items-center space-x-1 underline"
+            >
+              <FaDiscord />
+              <span>Discord</span>
+            </Link>
+          </p>
+          <p className="pt-2">
+            <span className="text-muted-foreground ">Or mail me at </span>{" "}
+            <Link className="underline" href="mailto:hi@gopx.dev">
+              hi@gopx.dev
+            </Link>
+          </p>
+        </BlurFade>
+      </section>
+      <section id="separator">
+        <BlurFade delay={BLUR_FADE_DELAY * 9}>
+          <div className="flex justify-center">
+            <hr className=" my-3 h-0.5 w-[50px] border-t-0 bg-neutral-100 dark:bg-white/10"></hr>
+          </div>
+        </BlurFade>
+      </section>
+      <section id="thankyou">
+        <BlurFade delay={BLUR_FADE_DELAY * 9}>
+          <Markdown className="prose max-w-full text-pretty font-sans text-muted-foreground dark:prose-invert">
+            {DATA["thankyou"]}
+          </Markdown>
+        </BlurFade>
+      </section>
+
       {/* <section id="work"> */}
       {/*   <div className="flex min-h-0 flex-col gap-y-3"> */}
       {/*     <BlurFade delay={BLUR_FADE_DELAY * 5}> */}

@@ -7,9 +7,18 @@ export const DATA = {
   url: "https://gopx.dev",
   location: "India",
   locationLink: "https://www.google.com/maps/place/india",
-  description: "Hey! I'm Gopal Verma, a software developer and indie hacker.",
-  summary:
-    "At the end of 2022, I quit my job as a software engineer to go fulltime into building and scaling my own SaaS businesses. In the past, [I pursued a double degree in computer science and business](/#education), [interned at big tech companies in Silicon Valley](https://www.youtube.com/watch?v=d-LJ2e5qKdE), and [competed in over 21 hackathons for fun](/#hackathons). I also had the pleasure of being a part of the first ever in-person cohort of buildspace called [buildspace sf1](https://buildspace.so/sf1).",
+  description:
+    "Hey! I'm Gopal Verma aka [Gopx](https://x.com/bettercallgopal) 🪄, a software developer and indie hacker.",
+  "about-projects":
+    "Building something people want is where my passion lies. You can find all my projects, contributions and collaborations here on my [projects](/projects) page.",
+  "about-diary":
+    "I write [blog posts](/diary/blogs) about programming, tech, life etc. You can discover my code snippets, notes, mindmaps, resources and detailed analyses on my [notes](/diary/notes) page.",
+  "about-hobbies":
+    "Outside of programming, being a mountain guy from [Uttarakhand](https://maps.app.goo.gl/N7E6zRcrNeJDn8kB6), I enjoy mountain trekking and exploring valleys. Some of my memories can be found on my [arts](/arts) page.",
+  "about-gears":
+    "Explore the tools I use to boost my development workflow on my [gears](/gears) page. From IDEs to productivity apps, discover the tech stack that powers my projects.",
+  thankyou:
+    "Feel free to [chat](/chat) if you have any questions or would like to collaborate. Thank you!",
   avatarUrl: "/me.png",
   skills: [
     "React",

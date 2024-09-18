@@ -6,6 +6,8 @@ import { usePathname } from "next/navigation";
 import { ModeToggle } from "@/components/mode-toggle";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import BlurFade from "@/components/magicui/blur-fade";
 import {
   ArrowUpIcon,
   LightbulbIcon,
@@ -21,7 +23,7 @@ import { FiGithub } from "react-icons/fi";
 const NAV_ITEMS = [
   { href: "/diary/blogs", label: "Diary", icon: Notebook },
   { href: "/project", label: "Projects", icon: LightbulbIcon },
-  { href: "/art", label: "Art", icon: Film },
+  { href: "/arts", label: "Arts", icon: Film },
   { href: "/gears", label: "Gears", icon: Cog },
   { href: "/chat", label: "Chat", icon: MessageSquare },
 ];
@@ -56,12 +58,18 @@ export default function Navbar() {
 
   return (
     <>
+      <Link href="/" className="xl:fixed absolute top-[32.5px] left-6 z-50">
+        <BlurFade delay={0.04}>
+          <Avatar className="size-8 border rounded-full transition-all duration-300">
+            <AvatarImage alt={"Gopal Verma"} src={"/me-icon.png"} />
+            {/* <AvatarFallback>{"GV"}</AvatarFallback> */}
+          </Avatar>
+        </BlurFade>
+      </Link>
+
       <header className="absolute top-0 left-0 right-0 z-40 bg-background/80 backdrop-blur-sm ">
         <nav className="mx-auto px-6 py-6 flex justify-between items-center">
-          <Link href="/" className="text-2xl font-anton">
-            GOPX
-          </Link>
-          <div className="flex items-center">
+          <div className="flex items-center w-full justify-end">
             {NAV_ITEMS.map((item) => (
               <Link
                 key={item.href}
