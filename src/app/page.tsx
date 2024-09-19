@@ -28,6 +28,10 @@ import BrandLink from "@/components/BrandLink";
 
 const BLUR_FADE_DELAY = 0.04;
 
+export const metadata = {
+  title: "Gopal Verma | gopx.dev",
+};
+
 export default function Page() {
   return (
     <main className="flex flex-col min-h-[100dvh] space-y-6">
