@@ -20,6 +20,105 @@ export const DATA = {
   thankyou:
     "Feel free to [chat](/chat) if you have any questions or would like to collaborate. Thank you!",
   avatarUrl: "/me.png",
+  current: [
+    {
+      message: "Indie dev at",
+      brands: [
+        {
+          name: "GOPX.DEV",
+          link: "https://gopx.dev",
+          logo: "/me.png",
+        },
+      ],
+    },
+    {
+      message: "Creator of",
+      brands: [
+        {
+          name: "GopxWebUI",
+          link: "https://webui.gopx.dev",
+          logo: "/me/gopx-webui.png",
+        },
+      ],
+    },
+    {
+      message: "Ex SDE Intern at",
+      brands: [
+        {
+          name: "BHEL",
+          link: "https://hwr.bhel.com/",
+          logo: "me/bhel.png",
+        },
+      ],
+    },
+    {
+      message: "Collabed with",
+      brands: [
+        {
+          name: "Engineer Codewala",
+          link: "https://www.youtube.com/@EngineerCodewala",
+          logo: "/me/ec.png",
+        },
+        {
+          name: "Quillbook",
+          link: "https://play.google.com/store/apps/details?id=com.quillbook&hl=en",
+          logo: "/me/quillbook.webp",
+        },
+        {
+          name: "Gane Solutions",
+          link: "https://www.linkedin.com/company/gane-solutions",
+          logo: "/me/gane.png",
+        },
+      ],
+    },
+    {
+      message: "Contributed to",
+      brands: [
+        {
+          name: "RocketChat",
+          link: "https://github.com/RocketChat/Rocket.Chat.ReactNative/pulls?q=is%3Apr+author%3Agopalverma1303",
+          logo: "/me/rocket-chat.png",
+        },
+        {
+          name: "CDS",
+          link: "https://github.com/codedeployingsquad",
+          logo: "/me/cds.png",
+        },
+      ],
+    },
+    {
+      message: "Docs",
+      brands: [
+        {
+          name: "Resume",
+          link: "https://drive.google.com/file/d/1nDiJRSLt-4vzl0Ua-0IWoO0sr_ALGXHb/view?usp=sharing",
+          logo: "/me/resume-logo.png",
+        },
+      ],
+    },
+  ],
+  timeline: [
+    {
+      year: "2003",
+      description:
+        "Born in [India (भारत) ](https://maps.app.goo.gl/fABuBtbjeB9xmeB5A)",
+    },
+    {
+      year: "2021",
+      description:
+        "Completed senior high school from [DPS, Ranipur](https://dpshardwar.com/)",
+    },
+    {
+      year: "2024",
+      description:
+        "Final year student at [PEC, Chandigarh](https://pec.edu.in/), worked as Software Engineering Intern at [BHEL, Haridwar](https://hwr.bhel.com/)",
+    },
+    {
+      year: "2022 to present",
+      description:
+        "Pursuing BS in Data Science from [IIT, Madras](https://www.iitm.ac.in/) while working as an Indie dev",
+    },
+  ],
   skills: [
     "React",
     "Next.js",
@@ -150,36 +249,28 @@ export const DATA = {
   ],
   education: [
     {
-      school: "Buildspace",
-      href: "https://buildspace.so",
-      degree: "s3, s4, sf1, s5",
-      logoUrl: "/buildspace.jpg",
-      start: "2023",
-      end: "2024",
+      school: "Indian Institute of Technology, Madras",
+      href: "https://www.iitm.ac.in/",
+      degree: "BS Data Science And programming",
+      logoUrl: "/me/IITM.png",
+      start: "2022",
+      end: "2026",
     },
     {
-      school: "University of Waterloo",
-      href: "https://uwaterloo.ca",
-      degree: "Bachelor's Degree of Computer Science (BCS)",
-      logoUrl: "/waterloo.png",
-      start: "2016",
+      school: "Punjab Engineering College, Chandigarh",
+      href: "https://pec.edu.in/",
+      degree: "BE Production And Industrial Engineering",
+      logoUrl: "/me/PEC.png",
+      start: "2021",
+      end: "2025",
+    },
+    {
+      school: "Delhi Public School, Ranipur",
+      href: "https://dpshardwar.com/",
+      degree: "Secondary And Higher Secondary School",
+      logoUrl: "/me/DPS.png",
+      start: "2007",
       end: "2021",
-    },
-    {
-      school: "Wilfrid Laurier University",
-      href: "https://wlu.ca",
-      degree: "Bachelor's Degree of Business Administration (BBA)",
-      logoUrl: "/laurier.png",
-      start: "2016",
-      end: "2021",
-    },
-    {
-      school: "International Baccalaureate",
-      href: "https://ibo.org",
-      degree: "IB Diploma",
-      logoUrl: "/ib.png",
-      start: "2012",
-      end: "2016",
     },
   ],
   projects: [
