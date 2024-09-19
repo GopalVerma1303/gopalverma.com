@@ -94,63 +94,63 @@ export default function Page() {
           <p className="flex gap-2 flex-wrap">
             <Link
               href="https://twitter.com/bettercallgopal"
-              className="flex items-center space-x-1 underline"
+              className="flex items-center space-x-1 prose-like-link"
             >
               <RiTwitterXLine />
               <span>Twitter</span>
             </Link>
             <Link
               href="https://www.facebook.com/profile.php?id=100067485754453"
-              className="flex items-center space-x-1 underline"
+              className="flex items-center space-x-1 prose-like-link"
             >
               <FaFacebook />
               <span>Facebook</span>
             </Link>
             <Link
               href="https://www.instagram.com/bettercallgopal"
-              className="flex items-center space-x-1 underline"
+              className="flex items-center space-x-1 prose-like-link"
             >
               <FaInstagram />
               <span>Instagram</span>
             </Link>
             <Link
               href="https://www.reddit.com/user/Gopal__Verma/"
-              className="flex items-center space-x-1 underline"
+              className="flex items-center space-x-1 prose-like-link"
             >
               <FaReddit />
               <span>Reddit</span>
             </Link>
             <Link
               href="https://www.linkedin.com/in/vermagopal"
-              className="flex items-center space-x-1 underline"
+              className="flex items-center space-x-1 prose-like-link"
             >
               <FaLinkedin />
               <span>LinkedIn</span>
             </Link>
             <Link
               href="https://www.quora.com/profile/Gopal-Verma-301"
-              className="flex items-center space-x-1 underline"
+              className="flex items-center space-x-1 prose-like-link"
             >
               <FaQuora />
               <span>Quora</span>
             </Link>
             <Link
               href="https://www.youtube.com/channel/UCgfABFAZox1a26_iyyUuYeg"
-              className="flex items-center space-x-1 underline"
+              className="flex items-center space-x-1 prose-like-link"
             >
               <FaYoutube />
               <span>YouTube</span>
             </Link>
             <Link
               href="https://in.pinterest.com/GopalVerma1303/_saved/"
-              className="flex items-center space-x-1 underline"
+              className="flex items-center space-x-1 prose-like-link"
             >
               <FaPinterest />
               <span>Pinterest</span>
             </Link>
             <Link
               href="https://discord.com/users/777003660244418570"
-              className="flex items-center space-x-1 underline"
+              className="flex items-center space-x-1 prose-like-link"
             >
               <FaDiscord />
               <span>Discord</span>
@@ -158,7 +158,7 @@ export default function Page() {
           </p>
           <p className="pt-2">
             <span className="text-muted-foreground ">Or mail me at </span>{" "}
-            <Link className="underline" href="mailto:hi@gopx.dev">
+            <Link className="prose-like-link" href="mailto:hi@gopx.dev">
               hi@gopx.dev
             </Link>
           </p>
@@ -339,7 +339,7 @@ export default function Page() {
       {/*           Want to chat? Just shoot me a dm{" "} */}
       {/*           <Link */}
       {/*             href={DATA.contact.social.X.url} */}
-      {/*             className="text-blue-500 hover:underline" */}
+      {/*             className="text-blue-500 hover:prose-like-link" */}
       {/*           > */}
       {/*             with a direct question on twitter */}
       {/*           </Link>{" "} */}

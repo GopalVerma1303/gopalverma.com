@@ -7,7 +7,6 @@ import type { Metadata } from "next";
 import { Inter as FontSans } from "next/font/google";
 import "./globals.css";
 import Footer from "@/components/footer";
-import GoBackLink from "@/components/go-back";
 
 const fontSans = FontSans({
   subsets: ["latin"],
@@ -67,7 +66,6 @@ export default function RootLayout({
           <TooltipProvider delayDuration={0}>
             <Navbar />
             <div className="w-full sm:mt-10 mt-20">{children}</div>
-            <GoBackLink />
             <Footer />
           </TooltipProvider>
         </ThemeProvider>
