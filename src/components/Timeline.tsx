@@ -12,7 +12,7 @@ interface TimelineProps {
 
 const Timeline: React.FC<TimelineProps> = ({ events }) => {
   return (
-    <div className="space-y-3">
+    <div className="space-y-3 ml-3">
       {events.map((event, index) => (
         <div key={index} className="flex">
           <div className="w-[75px] flex-shrink-0 font-serif">{event.year}</div>

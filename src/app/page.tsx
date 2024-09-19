@@ -116,7 +116,7 @@ export default function Page() {
 
       <section id="about-gears">
         <BlurFade delay={BLUR_FADE_DELAY * 8}>
-          <p className="text-muted-foreground pb-2">Timeline</p>
+          <p className="text-muted-foreground pb-4">Timeline</p>
           <Timeline events={DATA.timeline} />
         </BlurFade>
       </section>
