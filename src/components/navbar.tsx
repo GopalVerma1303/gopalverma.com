@@ -22,7 +22,7 @@ import { FiGithub } from "react-icons/fi";
 
 const NAV_ITEMS = [
   { href: "/diary/blogs", label: "Diary", icon: Notebook },
-  { href: "/project", label: "Projects", icon: LightbulbIcon },
+  { href: "/projects", label: "Projects", icon: LightbulbIcon },
   { href: "/arts", label: "Arts", icon: Film },
   { href: "/gears", label: "Gears", icon: Cog },
   { href: "/chat", label: "Chat", icon: MessageSquare },
@@ -76,9 +76,7 @@ export default function Navbar() {
                 href={item.href}
                 className={cn(
                   buttonVariants({ variant: "ghost" }),
-                  pathname === item.href
-                    ? "text-primary"
-                    : "text-muted-foreground",
+                  "text-muted-foreground",
                   "hidden md:inline-flex text-md",
                 )}
               >
