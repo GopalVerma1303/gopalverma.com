@@ -106,20 +106,20 @@ export default function Page() {
         </BlurFade>
       </section>
 
-      <section id="separator">
-        <BlurFade delay={BLUR_FADE_DELAY * 8}>
-          <div className="flex justify-center">
-            <hr className=" my-3 h-0.5 w-[50px] border-t-0 bg-neutral-100 dark:bg-white/10"></hr>
-          </div>
-        </BlurFade>
-      </section>
-
-      <section id="about-gears">
-        <BlurFade delay={BLUR_FADE_DELAY * 8}>
-          <p className="text-muted-foreground pb-4">Timeline</p>
-          <Timeline events={DATA.timeline} />
-        </BlurFade>
-      </section>
+      {/* <section id="separator"> */}
+      {/*   <BlurFade delay={BLUR_FADE_DELAY * 8}> */}
+      {/*     <div className="flex justify-center"> */}
+      {/*       <hr className=" my-3 h-0.5 w-[50px] border-t-0 bg-neutral-100 dark:bg-white/10"></hr> */}
+      {/*     </div> */}
+      {/*   </BlurFade> */}
+      {/* </section> */}
+      {/**/}
+      {/* <section id="timeline"> */}
+      {/*   <BlurFade delay={BLUR_FADE_DELAY * 8}> */}
+      {/*     <p className="text-muted-foreground pb-4">Timeline</p> */}
+      {/*     <Timeline events={DATA.timeline} /> */}
+      {/*   </BlurFade> */}
+      {/* </section> */}
 
       <section id="separator">
         <BlurFade delay={BLUR_FADE_DELAY * 9}>
