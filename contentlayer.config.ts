@@ -20,115 +20,6 @@ const computedFields = {
   },
 };
 
-// export const Doc = defineDocumentType(() => ({
-//   name: "Doc",
-//   filePathPattern: `docs/**/*.mdx`,
-//   contentType: "mdx",
-//   fields: {
-//     title: {
-//       type: "string",
-//       required: true,
-//     },
-//     description: {
-//       type: "string",
-//     },
-//     published: {
-//       type: "boolean",
-//       default: true,
-//     },
-//   },
-//   computedFields,
-// }));
-//
-// export const Guide = defineDocumentType(() => ({
-//   name: "Guide",
-//   filePathPattern: `guides/**/*.mdx`,
-//   contentType: "mdx",
-//   fields: {
-//     title: {
-//       type: "string",
-//       required: true,
-//     },
-//     description: {
-//       type: "string",
-//     },
-//     date: {
-//       type: "date",
-//       required: true,
-//     },
-//     published: {
-//       type: "boolean",
-//       default: true,
-//     },
-//     featured: {
-//       type: "boolean",
-//       default: false,
-//     },
-//   },
-//   computedFields,
-// }));
-//
-// export const Post = defineDocumentType(() => ({
-//   name: "Post",
-//   filePathPattern: `blog/**/*.mdx`,
-//   contentType: "mdx",
-//   fields: {
-//     title: {
-//       type: "string",
-//       required: true,
-//     },
-//     description: {
-//       type: "string",
-//     },
-//     date: {
-//       type: "date",
-//       required: true,
-//     },
-//     published: {
-//       type: "boolean",
-//       default: true,
-//     },
-//     image: {
-//       type: "string",
-//       required: true,
-//     },
-//     authors: {
-//       // Reference types are not embedded.
-//       // Until this is fixed, we can use a simple list.
-//       // type: "reference",
-//       // of: Author,
-//       type: "list",
-//       of: { type: "string" },
-//       required: true,
-//     },
-//   },
-//   computedFields,
-// }));
-//
-// export const Author = defineDocumentType(() => ({
-//   name: "Author",
-//   filePathPattern: `authors/**/*.mdx`,
-//   contentType: "mdx",
-//   fields: {
-//     title: {
-//       type: "string",
-//       required: true,
-//     },
-//     description: {
-//       type: "string",
-//     },
-//     avatar: {
-//       type: "string",
-//       required: true,
-//     },
-//     twitter: {
-//       type: "string",
-//       required: true,
-//     },
-//   },
-//   computedFields,
-// }));
-//
 export const Chat = defineDocumentType(() => ({
   name: "Chat",
   filePathPattern: `chat.mdx`,
@@ -144,36 +35,6 @@ export const Chat = defineDocumentType(() => ({
   },
   computedFields,
 }));
-//
-// export const Project = defineDocumentType(() => ({
-//   name: "Project",
-//   filePathPattern: `projects/**/*.mdx`,
-//   contentType: "mdx",
-//   fields: {
-//     title: {
-//       type: "string",
-//       required: true,
-//     },
-//     display: {
-//       type: "string",
-//       required: true,
-//     },
-//     description: {
-//       type: "string",
-//     },
-//     wrapperClass: {
-//       type: "string",
-//     },
-//     art: {
-//       type: "string",
-//     },
-//     projects: {
-//       type: "json",
-//       required: true,
-//     },
-//   },
-//   computedFields,
-// }));
 
 export const Blog = defineDocumentType(() => ({
   name: "Blog",
@@ -224,30 +85,6 @@ export default makeSource({
     remarkPlugins: [remarkGfm, codeImport],
     rehypePlugins: [
       rehypeSlug,
-      () => (tree) => {
-        visit(tree, (node) => {
-          if (node?.type === "element" && node?.tagName === "pre") {
-            const [codeEl] = node.children;
-            if (codeEl.tagName !== "code") {
-              return;
-            }
-
-            if (codeEl.data?.meta) {
-              // Extract event from meta and pass it down the tree.
-              const regex = /event="([^"]*)"/;
-              const match = codeEl.data?.meta.match(regex);
-              if (match) {
-                node.__event__ = match ? match[1] : null;
-                codeEl.data.meta = codeEl.data.meta.replace(regex, "");
-              }
-            }
-
-            node.__rawString__ = codeEl.children?.[0].value;
-            node.__src__ = node.properties?.__src__;
-            node.__style__ = node.properties?.__style__;
-          }
-        });
-      },
       [
         rehypePrettyCode,
         {
