@@ -5,6 +5,8 @@ import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypePrettyCode from "rehype-pretty-code";
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
+import { visit } from "unist-util-visit";
+import { codeImport } from "remark-code-import";
 
 /** @type {import('contentlayer/source-files').ComputedFields} */
 const computedFields = {
@@ -219,13 +221,37 @@ export default makeSource({
   contentDirPath: "./content",
   documentTypes: [Blog, Note, Chat],
   mdx: {
-    remarkPlugins: [remarkGfm],
+    remarkPlugins: [remarkGfm, codeImport],
     rehypePlugins: [
       rehypeSlug,
+      () => (tree) => {
+        visit(tree, (node) => {
+          if (node?.type === "element" && node?.tagName === "pre") {
+            const [codeEl] = node.children;
+            if (codeEl.tagName !== "code") {
+              return;
+            }
+
+            if (codeEl.data?.meta) {
+              // Extract event from meta and pass it down the tree.
+              const regex = /event="([^"]*)"/;
+              const match = codeEl.data?.meta.match(regex);
+              if (match) {
+                node.__event__ = match ? match[1] : null;
+                codeEl.data.meta = codeEl.data.meta.replace(regex, "");
+              }
+            }
+
+            node.__rawString__ = codeEl.children?.[0].value;
+            node.__src__ = node.properties?.__src__;
+            node.__style__ = node.properties?.__style__;
+          }
+        });
+      },
       [
         rehypePrettyCode,
         {
-          theme: "github-dark",
+          theme: "vitesse-dark",
           onVisitLine(node) {
             // Prevent lines from collapsing in `display: grid` mode, and allow empty
             // lines to be copy/pasted

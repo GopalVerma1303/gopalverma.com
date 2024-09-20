@@ -4,6 +4,8 @@ import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypePrettyCode from "rehype-pretty-code";
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
+import { visit } from "unist-util-visit";
+import { codeImport } from "remark-code-import";
 var computedFields = {
   slug: {
     type: "string",
@@ -73,13 +75,34 @@ var contentlayer_config_default = makeSource({
   contentDirPath: "./content",
   documentTypes: [Blog, Note, Chat],
   mdx: {
-    remarkPlugins: [remarkGfm],
+    remarkPlugins: [remarkGfm, codeImport],
     rehypePlugins: [
       rehypeSlug,
+      () => (tree) => {
+        visit(tree, (node) => {
+          if (node?.type === "element" && node?.tagName === "pre") {
+            const [codeEl] = node.children;
+            if (codeEl.tagName !== "code") {
+              return;
+            }
+            if (codeEl.data?.meta) {
+              const regex = /event="([^"]*)"/;
+              const match = codeEl.data?.meta.match(regex);
+              if (match) {
+                node.__event__ = match ? match[1] : null;
+                codeEl.data.meta = codeEl.data.meta.replace(regex, "");
+              }
+            }
+            node.__rawString__ = codeEl.children?.[0].value;
+            node.__src__ = node.properties?.__src__;
+            node.__style__ = node.properties?.__style__;
+          }
+        });
+      },
       [
         rehypePrettyCode,
         {
-          theme: "github-dark",
+          theme: "vitesse-dark",
           onVisitLine(node) {
             if (node.children.length === 0) {
               node.children = [{ type: "text", value: " " }];
@@ -111,4 +134,4 @@ export {
   Note,
   contentlayer_config_default as default
 };
-//# sourceMappingURL=compiled-contentlayer-config-TN3XF7QV.mjs.map
+//# sourceMappingURL=compiled-contentlayer-config-QHRCGWCF.mjs.map

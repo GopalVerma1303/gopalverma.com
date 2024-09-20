@@ -1,3 +1,5 @@
+//@ts-nocheck
+
 import BlurFade from "@/components/magicui/blur-fade";
 import Link from "next/link";
 import Image from "next/image";

@@ -1,114 +1,169 @@
-import { getNotePosts, getPost } from "@/data/getContent";
-import { DATA } from "@/data/resume";
-import { formatDate } from "@/lib/utils";
-import type { Metadata } from "next";
+//@ts-nocheck
+
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import { allNotes } from "contentlayer/generated";
+import React from "react";
+import { Mdx } from "@/components/mdx-components";
 
-export async function generateStaticParams() {
-  const posts = await getNotePosts();
-  return posts.map((post) => ({ slug: post.slug }));
-}
+import { env } from "@/env.mjs";
+import { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 
-export async function generateMetadata({
-  params,
-}: {
+import { cn, formatDate } from "@/lib/utils";
+import { buttonVariants } from "@/components/ui/button";
+import { Icons } from "@/components/icons";
+
+interface PostPageProps {
   params: {
     slug: string;
   };
-}): Promise<Metadata | undefined> {
-  const post = await getPost(params.slug, "content/notes");
+}
+
+async function getPostFromParams(slug: string) {
+  const post = allNotes.find((post) => post.slugAsParams === slug);
 
   if (!post) {
-    return undefined; // Handle case where post is not found
+    null;
   }
 
-  const {
-    title,
-    publishedAt: publishedTime,
-    summary: description,
-    image,
-  } = post.metadata;
-
-  const ogImage = image
-    ? `${DATA.url}${image}`
-    : `${DATA.url}/og?title=${title}`;
-
-  return {
-    title,
-    description,
-    openGraph: {
-      title,
-      description,
-      type: "article",
-      publishedTime,
-      url: `${DATA.url}/notes/${post.slug}`,
-      images: [
-        {
-          url: ogImage,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [ogImage],
-    },
-  };
+  return post;
 }
 
-export default async function Blog({
-  params,
-}: {
-  params: {
-    slug: string;
-  };
-}) {
-  const post = await getPost(params.slug, "content/notes");
+// export async function generateMetadata({
+//   params,
+// }: PostPageProps): Promise<Metadata> {
+//   const post = await getPostFromParams(params);
+//
+//   if (!post) {
+//     return {};
+//   }
+//
+//   const url = env.NEXT_PUBLIC_APP_URL;
+//
+//   const ogUrl = new URL(`${url}/api/og`);
+//   ogUrl.searchParams.set("heading", post.title);
+//   ogUrl.searchParams.set("type", "Blog Post");
+//   ogUrl.searchParams.set("mode", "dark");
+//
+//   return {
+//     title: post.title,
+//     description: post.summary,
+//     // authors: post.authors.map((author) => ({
+//     //   name: author,
+//     // })),
+//     openGraph: {
+//       title: post.title,
+//       description: post.summary,
+//       type: "article",
+//       url: absoluteUrl(post.slug),
+//       images: [
+//         {
+//           url: ogUrl.toString(),
+//           width: 1200,
+//           height: 630,
+//           alt: post.title,
+//         },
+//       ],
+//     },
+//     twitter: {
+//       card: "summary_large_image",
+//       title: post.title,
+//       description: post.summary,
+//       images: [ogUrl.toString()],
+//     },
+//   };
+// }
+
+// export async function generateStaticParams(): Promise<
+//   PostPageProps["params"][]
+// > {
+//   return allNotes.map((post) => ({
+//     slug: post.slugAsParams.split("/"),
+//   }));
+// }
+
+export default async function PostPage({ params }: PostPageProps) {
+  const post = await getPostFromParams(params.slug);
 
   if (!post) {
     notFound();
   }
 
+  // const authors = post.authors.map((author) =>
+  //   allAuthors.find(({ slug }) => slug === `/authors/${author}`),
+  // );
+
   return (
-    <section id="blog">
-      <script
-        type="application/ld+json"
-        suppressHydrationWarning
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "BlogPosting",
-            headline: post.metadata.title,
-            datePublished: post.metadata.publishedAt,
-            dateModified: post.metadata.publishedAt,
-            description: post.metadata.summary,
-            image: post.metadata.image
-              ? `${DATA.url}${post.metadata.image}`
-              : `${DATA.url}/og?title=${post.metadata.title}`,
-            url: `${DATA.url}/blog/${post.slug}`,
-            author: {
-              "@type": "Person",
-              name: DATA.name,
-            },
-          }),
-        }}
-      />
-      <h1 className="title font-extrabold text-4xl  tracking-tighter max-w-[650px]">
-        {post.metadata.title}
-      </h1>
-      <div className="flex justify-between items-center mt-2 mb-8 text-sm max-w-[650px]">
-        <Suspense fallback={<p className="h-5" />}>
-          <p className="text-sm text-neutral-600 dark:text-neutral-400">
-            {formatDate(post.metadata.publishedAt)}
-          </p>
-        </Suspense>
+    <article className="">
+      {/* <Link */}
+      {/*   href="/blog" */}
+      {/*   className={cn( */}
+      {/*     buttonVariants({ variant: "ghost" }), */}
+      {/*     "absolute left-[-200px] top-14 hidden xl:inline-flex", */}
+      {/*   )} */}
+      {/* > */}
+      {/*   <Icons.chevronLeft className="mr-2 h-4 w-4" /> */}
+      {/*   See all posts */}
+      {/* </Link> */}
+      <div>
+        <div className="space-y-2 mb-8">
+          <h1 className="text-4xl font-bold tracking-tighter">{post.title}</h1>
+          {post.publishedAt && (
+            <time
+              dateTime={post.publishedAt}
+              className="block text-muted-foreground/60 font-semibold"
+            >
+              {formatDate(post.publishedAt)}
+            </time>
+          )}
+        </div>
+
+        {/* {authors?.length ? ( */}
+        {/*   <div className="mt-4 flex space-x-4"> */}
+        {/*     {authors.map((author) => */}
+        {/*       author ? ( */}
+        {/*         <Link */}
+        {/*           key={author._id} */}
+        {/*           href={`https://twitter.com/${author.twitter}`} */}
+        {/*           className="flex items-center space-x-2 text-sm" */}
+        {/*         > */}
+        {/*           <Image */}
+        {/*             src={author.avatar} */}
+        {/*             alt={author.title} */}
+        {/*             width={42} */}
+        {/*             height={42} */}
+        {/*             className="rounded-full bg-white" */}
+        {/*           /> */}
+        {/*           <div className="flex-1 text-left leading-tight"> */}
+        {/*             <p className="font-medium">{author.title}</p> */}
+        {/*             <p className="text-[12px] text-muted-foreground"> */}
+        {/*               @{author.twitter} */}
+        {/*             </p> */}
+        {/*           </div> */}
+        {/*         </Link> */}
+        {/*       ) : null, */}
+        {/*     )} */}
+        {/*   </div> */}
+        {/* ) : null} */}
       </div>
-      <article
-        className="prose dark:prose-invert"
-        dangerouslySetInnerHTML={{ __html: post.source }}
-      ></article>
-    </section>
+      {/* {post.image && ( */}
+      {/*   <Image */}
+      {/*     src={post.image} */}
+      {/*     alt={post.title} */}
+      {/*     width={720} */}
+      {/*     height={405} */}
+      {/*     className="my-8 rounded-md border bg-muted transition-colors" */}
+      {/*     priority */}
+      {/*   /> */}
+      {/* )} */}
+      <Mdx code={post.body.code} />
+      {/* <div className="flex justify-center py-6 lg:py-10"> */}
+      {/*   <Link href="/blog" className={cn(buttonVariants({ variant: "ghost" }))}> */}
+      {/*     <Icons.chevronLeft className="mr-2 h-4 w-4" /> */}
+      {/*     See all posts */}
+      {/*   </Link> */}
+      {/* </div> */}
+    </article>
   );
 }
