@@ -1,20 +1,48 @@
-import { getPage } from "@/lib/contentlayer-utils";
+//@ts-nocheck
+
 import { notFound } from "next/navigation";
-import { useMDXComponent } from "next-contentlayer/hooks";
+import { allGears } from "contentlayer/generated";
+import React from "react";
+import { Mdx } from "@/components/mdx-components";
 
-export default function Page({ params }: { params: { slug: string } }) {
-  const page = getPage(params.slug);
+import { env } from "@/env.mjs";
+import { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 
-  if (!page) {
+import { cn, formatDate } from "@/lib/utils";
+import { buttonVariants } from "@/components/ui/button";
+import { Icons } from "@/components/icons";
+
+interface PostPageProps {
+  params: {
+    slug: string;
+  };
+}
+
+async function getPostFromParams(slug: string) {
+  const post = allGears.find((post) => post.slug === "/gears");
+
+  if (!post) {
+    null;
+  }
+
+  return post;
+}
+
+export default async function PostPage({ params }: PostPageProps) {
+  const post = await getPostFromParams(params.slug);
+
+  if (!post) {
     notFound();
   }
 
-  const MDXContent = useMDXComponent(page.body.code);
-
   return (
-    <div>
-      <h1 className="text-3xl font-bold mb-4">{page.title}</h1>
-      <MDXContent />
-    </div>
+    <article>
+      <div className="space-y-2 mb-8">
+        <h1 className="text-4xl font-bold tracking-tighter">{post.title}</h1>
+      </div>
+      <Mdx code={post.body.code} />
+    </article>
   );
 }

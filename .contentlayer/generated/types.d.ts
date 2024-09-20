@@ -8,6 +8,19 @@ export { isType } from 'contentlayer/client'
 export type { Markdown, MDX, ImageFieldData, IsoDateTimeString }
 
 /** Document types */
+export type Art = {
+  /** File path relative to `contentDirPath` */
+  _id: string
+  _raw: Local.RawDocumentData
+  type: 'Art'
+  title: string
+  description?: string | undefined
+  /** MDX file body */
+  body: MDX
+  slug: string
+  slugAsParams: string
+}
+
 export type Blog = {
   /** File path relative to `contentDirPath` */
   _id: string
@@ -35,6 +48,19 @@ export type Chat = {
   slugAsParams: string
 }
 
+export type Gear = {
+  /** File path relative to `contentDirPath` */
+  _id: string
+  _raw: Local.RawDocumentData
+  type: 'Gear'
+  title: string
+  description?: string | undefined
+  /** MDX file body */
+  body: MDX
+  slug: string
+  slugAsParams: string
+}
+
 export type Note = {
   /** File path relative to `contentDirPath` */
   _id: string
@@ -43,6 +69,19 @@ export type Note = {
   title: string
   publishedAt: IsoDateTimeString
   summary: string
+  /** MDX file body */
+  body: MDX
+  slug: string
+  slugAsParams: string
+}
+
+export type Project = {
+  /** File path relative to `contentDirPath` */
+  _id: string
+  _raw: Local.RawDocumentData
+  type: 'Project'
+  title: string
+  description?: string | undefined
   /** MDX file body */
   body: MDX
   slug: string
@@ -57,8 +96,8 @@ export type Note = {
 export type AllTypes = DocumentTypes | NestedTypes
 export type AllTypeNames = DocumentTypeNames | NestedTypeNames
 
-export type DocumentTypes = Blog | Chat | Note
-export type DocumentTypeNames = 'Blog' | 'Chat' | 'Note'
+export type DocumentTypes = Art | Blog | Chat | Gear | Note | Project
+export type DocumentTypeNames = 'Art' | 'Blog' | 'Chat' | 'Gear' | 'Note' | 'Project'
 
 export type NestedTypes = never
 export type NestedTypeNames = never
@@ -68,6 +107,9 @@ export type DataExports = {
   allBlogs: Blog[]
   allNotes: Note[]
   allChats: Chat[]
+  allGears: Gear[]
+  allArts: Art[]
+  allProjects: Project[]
 }
 
 
@@ -87,9 +129,12 @@ declare global {
 }
 
 export type DocumentTypeMap = {
+  Art: Art
   Blog: Blog
   Chat: Chat
+  Gear: Gear
   Note: Note
+  Project: Project
 }
 
 export type NestedTypeMap = {

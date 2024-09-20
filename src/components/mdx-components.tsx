@@ -165,7 +165,7 @@ export function Mdx({ code }: MdxProps) {
   const Component = useMDXComponent(code);
 
   return (
-    <div className="mdx prose">
+    <div className="mdx">
       <BlurFade>
         <Component components={components} />
       </BlurFade>

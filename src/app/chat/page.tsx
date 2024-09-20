@@ -1,35 +1,48 @@
-import { allChats } from "contentlayer/generated";
-import { notFound } from "next/navigation";
-import React from "react";
+//@ts-nocheck
 
-interface PageProps {
+import { notFound } from "next/navigation";
+import { allChats } from "contentlayer/generated";
+import React from "react";
+import { Mdx } from "@/components/mdx-components";
+
+import { env } from "@/env.mjs";
+import { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+
+import { cn, formatDate } from "@/lib/utils";
+import { buttonVariants } from "@/components/ui/button";
+import { Icons } from "@/components/icons";
+
+interface PostPageProps {
   params: {
     slug: string;
   };
 }
 
-export async function generateStaticParams(): Promise<PageProps["params"][]> {
-  return allChats.map((chat) => ({
-    slug: chat.slugAsParams,
-  }));
+async function getPostFromParams(slug: string) {
+  const post = allChats.find((post) => post.slug === "/chat");
+
+  if (!post) {
+    null;
+  }
+
+  return post;
 }
 
-export default function Page({ params }: PageProps) {
-  const chat = allChats.find((chat) => chat.slugAsParams === params.slug);
+export default async function PostPage({ params }: PostPageProps) {
+  const post = await getPostFromParams(params.slug);
 
-  if (!chat) {
+  if (!post) {
     notFound();
   }
 
   return (
-    <article className="container relative max-w-3xl py-6 lg:py-10">
-      <h1 className="mt-2 inline-block font-heading text-4xl leading-tight lg:text-5xl">
-        {chat.title}
-      </h1>
-      <div
-        className="prose dark:prose-invert"
-        dangerouslySetInnerHTML={{ __html: chat.body.html }}
-      />
+    <article>
+      <div className="space-y-2 mb-8">
+        <h1 className="text-4xl font-bold tracking-tighter">{post.title}</h1>
+      </div>
+      <Mdx code={post.body.code} />
     </article>
   );
 }

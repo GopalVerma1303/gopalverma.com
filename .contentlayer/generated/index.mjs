@@ -7,9 +7,12 @@ export { isType } from 'contentlayer/client'
 import allBlogs from './Blog/_index.json' assert { type: 'json' }
 import allNotes from './Note/_index.json' assert { type: 'json' }
 import allChats from './Chat/_index.json' assert { type: 'json' }
+import allGears from './Gear/_index.json' assert { type: 'json' }
+import allArts from './Art/_index.json' assert { type: 'json' }
+import allProjects from './Project/_index.json' assert { type: 'json' }
 
-export { allBlogs, allNotes, allChats }
+export { allBlogs, allNotes, allChats, allGears, allArts, allProjects }
 
-export const allDocuments = [...allBlogs, ...allNotes, ...allChats]
+export const allDocuments = [...allBlogs, ...allNotes, ...allChats, ...allGears, ...allArts, ...allProjects]
 
 

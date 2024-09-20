@@ -36,6 +36,54 @@ export const Chat = defineDocumentType(() => ({
   computedFields,
 }));
 
+export const Gear = defineDocumentType(() => ({
+  name: "Gear",
+  filePathPattern: `gears.mdx`,
+  contentType: "mdx",
+  fields: {
+    title: {
+      type: "string",
+      required: true,
+    },
+    description: {
+      type: "string",
+    },
+  },
+  computedFields,
+}));
+
+export const Art = defineDocumentType(() => ({
+  name: "Art",
+  filePathPattern: `arts.mdx`,
+  contentType: "mdx",
+  fields: {
+    title: {
+      type: "string",
+      required: true,
+    },
+    description: {
+      type: "string",
+    },
+  },
+  computedFields,
+}));
+
+export const Project = defineDocumentType(() => ({
+  name: "Project",
+  filePathPattern: `projects.mdx`,
+  contentType: "mdx",
+  fields: {
+    title: {
+      type: "string",
+      required: true,
+    },
+    description: {
+      type: "string",
+    },
+  },
+  computedFields,
+}));
+
 export const Blog = defineDocumentType(() => ({
   name: "Blog",
   filePathPattern: `blogs/**/*.mdx`,
@@ -80,7 +128,7 @@ export const Note = defineDocumentType(() => ({
 
 export default makeSource({
   contentDirPath: "./content",
-  documentTypes: [Blog, Note, Chat],
+  documentTypes: [Blog, Note, Chat, Gear, Art, Project],
   mdx: {
     remarkPlugins: [remarkGfm, codeImport],
     rehypePlugins: [
