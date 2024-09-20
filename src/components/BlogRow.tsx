@@ -44,12 +44,12 @@ export default function BlogRow({ page }) {
       href={`/diary/${page.slug}`}
       ref={linkRef}
       style={{ color: "inherit", textDecoration: "none" }}
-      className="group flex flex-col md:flex-row items-start md:items-center gap-[4px] md:gap-[12px] w-full opacity-70 hover:opacity-100 transition-opacity duration-300 ease-in-out my-[10px] relative"
+      className="group flex flex-col md:flex-row items-start md:items-center gap-[4px] md:gap-[12px] w-full opacity-70 hover:opacity-100 transition-opacity duration-300 ease-in-out my-[20px] relative"
       onMouseEnter={() => setIsHovering(true)}
       onMouseLeave={() => setIsHovering(false)}
     >
       <div className="flex gap-[5px] items-center">
-        <p className="text-lg font-semibold">{page.title}</p>
+        <p className="text-lg ">{page.title}</p>
       </div>
       <div className="flex gap-[8px] items-center flex-shrink-0">
         <p className="opacity-50 text-sm">{formattedDate}</p>

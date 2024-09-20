@@ -93,7 +93,16 @@ const components = {
   em: ({ className, ...props }) => (
     <em
       className={cn(
-        "text-muted-foreground/80 [&:not(:first-child)]:mt-6",
+        "text-muted-foreground [&:not(:first-child)]:mt-6",
+        className,
+      )}
+      {...props}
+    />
+  ),
+  del: ({ className, ...props }) => (
+    <del
+      className={cn(
+        "text-muted-foreground/40 [&:not(:first-child)]:mt-6",
         className,
       )}
       {...props}
@@ -138,12 +147,15 @@ const components = {
     </div>
   ),
   tr: ({ className, ...props }: React.HTMLAttributes<HTMLTableRowElement>) => (
-    <tr className={cn("m-0 border-b p-0", className)} {...props} />
+    <tr
+      className={cn("m-0 border-b last:border-none p-0", className)}
+      {...props}
+    />
   ),
   th: ({ className, ...props }) => (
     <th
       className={cn(
-        "border px-4 py-2  text-foreground text-left font-bold [&[align=center]]:text-center [&[align=right]]:text-right",
+        " px-4 py-2 border-b text-sm text-foreground text-left font-bold [&[align=center]]:text-center [&[align=right]]:text-right",
         className,
       )}
       {...props}
@@ -152,7 +164,7 @@ const components = {
   td: ({ className, ...props }) => (
     <td
       className={cn(
-        "border px-4 py-2 text-left text-muted-foreground [&[align=center]]:text-center [&[align=right]]:text-right",
+        "px-4 py-2 text-left text-sm text-muted-foreground [&[align=center]]:text-center [&[align=right]]:text-right",
         className,
       )}
       {...props}
@@ -161,7 +173,7 @@ const components = {
   pre: ({ className, ...props }) => (
     <pre
       className={cn(
-        "mb-4 mt-6 overflow-x-auto rounded-lg border bg-black py-4 px-0",
+        "mb-4 mt-6 overflow-x-auto rounded-lg border py-4 px-0",
         className,
       )}
       {...props}

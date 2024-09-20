@@ -86,6 +86,10 @@
   }
 }
 
+table {
+  @apply border-collapse;
+}
+
 /* Rest of your existing styles */
 h3 code {
   @apply !text-lg md:!text-xl;

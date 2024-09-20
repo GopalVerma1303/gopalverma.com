@@ -128,6 +128,11 @@ export const Note = defineDocumentType(() => ({
       type: "string",
       required: true,
     },
+    tags: {
+      type: "list",
+      of: { type: "string" },
+      required: true,
+    },
   },
   computedFields,
 }));

@@ -70,6 +70,7 @@ export type Note = {
   title: string
   publishedAt: IsoDateTimeString
   summary: string
+  tags: string[]
   /** MDX file body */
   body: MDX
   slug: string

@@ -117,6 +117,11 @@ var Note = defineDocumentType(() => ({
     summary: {
       type: "string",
       required: true
+    },
+    tags: {
+      type: "list",
+      of: { type: "string" },
+      required: true
     }
   },
   computedFields
@@ -167,4 +172,4 @@ export {
   Project,
   contentlayer_config_default as default
 };
-//# sourceMappingURL=compiled-contentlayer-config-XBCWS3VW.mjs.map
+//# sourceMappingURL=compiled-contentlayer-config-HF5RKXCS.mjs.map
