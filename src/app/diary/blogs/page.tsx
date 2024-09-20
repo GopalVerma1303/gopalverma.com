@@ -7,6 +7,8 @@ import { allBlogs } from "contentlayer/generated";
 import { compareDesc } from "date-fns";
 import React from "react";
 import { formatDate } from "@/lib/utils";
+import GhostLabel from "@/components/GhostLabel";
+import BlogRow from "@/components/BlogRow";
 
 export const metadata = {
   title: "Blog",
@@ -18,24 +20,35 @@ const BLUR_FADE_DELAY = 0.04;
 export default async function BlogPage() {
   const posts = allBlogs
     .filter((post) => post.publishedAt)
-    .sort((a, b) => compareDesc(new Date(a.date), new Date(b.date)));
+    .sort((a, b) =>
+      compareDesc(new Date(a.publishedAt), new Date(b.publishedAt)),
+    );
+
+  const blogsByYear = posts.reduce((acc, post) => {
+    const year = new Date(post.publishedAt).getFullYear();
+    if (!acc[year]) {
+      acc[year] = [];
+    }
+    acc[year].push(post);
+    return acc;
+  }, {});
+
+  const years = Object.keys(blogsByYear).sort((a, b) => b.localeCompare(a));
 
   return (
     <section>
-      {posts.map((post, id) => (
-        <BlurFade delay={BLUR_FADE_DELAY * 2 + id * 0.05} key={post.slug}>
-          <Link
-            className="flex flex-col space-y-1 mb-4"
-            href={`/diary${post.slug}`}
-          >
-            <div className="w-full flex flex-col">
-              <p className="tracking-tight">{post.title}</p>
-              <p className="h-6 text-xs text-muted-foreground">
-                {formatDate(post.publishedAt)}
-              </p>
-            </div>
-          </Link>
-        </BlurFade>
+      {years.map((year) => (
+        <div key={year} className="relative mt-40">
+          <GhostLabel
+            blurFadeDuration={BLUR_FADE_DELAY * 10}
+            text={year.toString()}
+          />
+          {blogsByYear[year].map((post, id) => (
+            <BlurFade delay={BLUR_FADE_DELAY * 2 + id * 0.05} key={post.slug}>
+              <BlogRow page={post} />
+            </BlurFade>
+          ))}
+        </div>
       ))}
     </section>
   );

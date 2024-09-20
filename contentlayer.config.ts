@@ -7,6 +7,8 @@ import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
 import { visit } from "unist-util-visit";
 import { codeImport } from "remark-code-import";
+import rehypeKatex from "rehype-katex";
+import remarkMath from "remark-math";
 
 /** @type {import('contentlayer/source-files').ComputedFields} */
 const computedFields = {
@@ -101,6 +103,10 @@ export const Blog = defineDocumentType(() => ({
       type: "string",
       required: true,
     },
+    duration: {
+      type: "string",
+      required: true,
+    },
   },
   computedFields,
 }));
@@ -130,8 +136,9 @@ export default makeSource({
   contentDirPath: "./content",
   documentTypes: [Blog, Note, Chat, Gear, Art, Project],
   mdx: {
-    remarkPlugins: [remarkGfm, codeImport],
+    remarkPlugins: [remarkGfm, codeImport, remarkMath],
     rehypePlugins: [
+      rehypeKatex,
       rehypeSlug,
       [
         rehypePrettyCode,

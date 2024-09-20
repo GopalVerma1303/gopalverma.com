@@ -5,6 +5,8 @@ import rehypePrettyCode from "rehype-pretty-code";
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
 import { codeImport } from "remark-code-import";
+import rehypeKatex from "rehype-katex";
+import remarkMath from "remark-math";
 var computedFields = {
   slug: {
     type: "string",
@@ -91,6 +93,10 @@ var Blog = defineDocumentType(() => ({
     summary: {
       type: "string",
       required: true
+    },
+    duration: {
+      type: "string",
+      required: true
     }
   },
   computedFields
@@ -119,8 +125,9 @@ var contentlayer_config_default = makeSource({
   contentDirPath: "./content",
   documentTypes: [Blog, Note, Chat, Gear, Art, Project],
   mdx: {
-    remarkPlugins: [remarkGfm, codeImport],
+    remarkPlugins: [remarkGfm, codeImport, remarkMath],
     rehypePlugins: [
+      rehypeKatex,
       rehypeSlug,
       [
         rehypePrettyCode,
@@ -160,4 +167,4 @@ export {
   Project,
   contentlayer_config_default as default
 };
-//# sourceMappingURL=compiled-contentlayer-config-USLG4HSF.mjs.map
+//# sourceMappingURL=compiled-contentlayer-config-XBCWS3VW.mjs.map

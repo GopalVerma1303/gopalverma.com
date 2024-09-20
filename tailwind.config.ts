@@ -19,10 +19,16 @@ const config = {
       },
     },
     extend: {
+      scrollbar: {
+        thin: "4px",
+        thumb: "hsl(var(--background))",
+        track: "hsl(var(--background))",
+      },
+
       fontFamily: {
         sans: ["var(--font-sans)", ...fontFamily.sans],
-        anton: ["Anton", "sans-serif"],
-        roboto: ["Roboto Condensed", "sans-serif"],
+        anton: ["var(--font-anton)", ...fontFamily.sans],
+        roboto: ["var(--font-roboto)", ...fontFamily.sans],
       },
       colors: {
         border: "hsl(var(--border))",

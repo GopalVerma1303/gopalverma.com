@@ -29,6 +29,7 @@ export type Blog = {
   title: string
   publishedAt: IsoDateTimeString
   summary: string
+  duration: string
   /** MDX file body */
   body: MDX
   slug: string

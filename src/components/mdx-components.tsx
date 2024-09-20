@@ -81,14 +81,36 @@ const components = {
       {...props}
     />
   ),
+  strong: ({ className, ...props }) => (
+    <strong
+      className={cn(
+        "font-bold text-foreground [&:not(:first-child)]:mt-6",
+        className,
+      )}
+      {...props}
+    />
+  ),
+  em: ({ className, ...props }) => (
+    <em
+      className={cn(
+        "text-muted-foreground/80 [&:not(:first-child)]:mt-6",
+        className,
+      )}
+      {...props}
+    />
+  ),
+
   ul: ({ className, ...props }) => (
     <ul className={cn("my-6 ml-6 list-disc", className)} {...props} />
   ),
   ol: ({ className, ...props }) => (
-    <ol className={cn("my-6 ml-6 list-decimal", className)} {...props} />
+    <ol
+      className={cn("my-6 ml-6 list-decimal text-muted-foreground", className)}
+      {...props}
+    />
   ),
   li: ({ className, ...props }) => (
-    <li className={cn("mt-2", className)} {...props} />
+    <li className={cn("mt-2 text-muted-foreground", className)} {...props} />
   ),
   blockquote: ({ className, ...props }) => (
     <blockquote
@@ -107,7 +129,9 @@ const components = {
     // eslint-disable-next-line @next/next/no-img-element
     <img className={cn("rounded-md border", className)} alt={alt} {...props} />
   ),
-  hr: ({ ...props }) => <hr className="my-4 md:my-8" {...props} />,
+  hr: ({ ...props }) => (
+    <hr className="my-4 w-[100px] mx-auto md:my-8" {...props} />
+  ),
   table: ({ className, ...props }: React.HTMLAttributes<HTMLTableElement>) => (
     <div className="my-6 w-full overflow-y-auto">
       <table className={cn("w-full", className)} {...props} />

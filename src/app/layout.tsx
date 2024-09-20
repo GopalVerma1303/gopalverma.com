@@ -7,6 +7,22 @@ import type { Metadata } from "next";
 import { Inter as FontSans } from "next/font/google";
 import "./globals.css";
 import Footer from "@/components/footer";
+import NextTopLoader from "nextjs-toploader";
+import { Anton, Roboto } from "next/font/google";
+
+const fontAnton = Anton({
+  weight: "400",
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-anton",
+});
+
+const fontRoboto = Roboto({
+  weight: ["400", "700"],
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-roboto",
+});
 
 const fontSans = FontSans({
   subsets: ["latin"],
@@ -60,12 +76,20 @@ export default function RootLayout({
         className={cn(
           "min-h-screen bg-background font-sans antialiased max-w-2xl mx-auto py-12 sm:py-24 px-6",
           fontSans.variable,
+          fontAnton.variable,
+          fontRoboto.variable,
         )}
       >
         <ThemeProvider attribute="class" defaultTheme="dark">
           <TooltipProvider delayDuration={0}>
+            <NextTopLoader
+              showSpinner={false}
+              crawlSpeed={10}
+              color="#5f5f5f"
+              height={2}
+            />
             <Navbar />
-            <div className="w-full sm:mt-10 mt-20">{children}</div>
+            <div className="w-full sm:mt-10 my-20">{children}</div>
             <Footer />
           </TooltipProvider>
         </ThemeProvider>

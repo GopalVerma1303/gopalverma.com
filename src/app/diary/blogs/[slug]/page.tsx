@@ -114,7 +114,7 @@ export default async function PostPage({ params }: PostPageProps) {
               dateTime={post.publishedAt}
               className="block text-muted-foreground/60 font-semibold"
             >
-              {formatDate(post.publishedAt)}
+              {formatDate(post.publishedAt)} &middot; {post.duration}
             </time>
           )}
         </div>
