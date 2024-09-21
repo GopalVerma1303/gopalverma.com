@@ -30,16 +30,16 @@ const NAV_ITEMS = [
 
 const SOCIAL_LINKS = [
   {
-    href: "https://twitter.com/yourusername",
+    href: "https://twitter.com/bettercallgopal",
     label: "Twitter",
     icon: FaXTwitter,
   },
   {
-    href: "https://github.com/yourusername",
+    href: "https://github.com/GopalVerma1303",
     label: "GitHub",
     icon: FiGithub,
   },
-  { href: "/feed.xml", label: "RSS", icon: RssIcon },
+  { href: "/rss.xml", label: "RSS", icon: RssIcon },
 ];
 
 export default function Navbar() {
@@ -105,6 +105,7 @@ export default function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
+                target="_blank"
                 className={cn(
                   buttonVariants({ variant: "ghost" }),
                   pathname === item.href

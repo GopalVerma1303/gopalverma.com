@@ -37,7 +37,7 @@ function GearCard({ item }: { item: GearItem }) {
               src={item.imgUrl}
               alt={item.name}
               fill
-              className="object-cover rounded-lg"
+              className="object-cover rounded-lg border"
             />
           </div>
         </CardContent>
@@ -69,7 +69,7 @@ export default async function PostPage({ params }: PostPageProps) {
       </div>
       <section id="separator">
         <div className="flex justify-center">
-          <hr className=" my-3 h-0.5 w-[50px] border-t-0 bg-neutral-100 dark:bg-white/10"></hr>
+          <hr className=" my-3 h-0.5 w-[100px] border-t-0 bg-border "></hr>
         </div>
       </section>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
