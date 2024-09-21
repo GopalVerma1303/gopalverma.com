@@ -3,6 +3,9 @@ import { createContentlayerPlugin } from "next-contentlayer";
 
 const nextConfig = {
   reactStrictMode: true,
+  images: {
+    domains: ["github.com", "opengraph.githubassets.com"],
+  },
 };
 
 const withContentlayer = createContentlayerPlugin({

@@ -1,6 +1,10 @@
 //@ts-nocheck
 
-import { defineDocumentType, makeSource } from "contentlayer/source-files";
+import {
+  defineDocumentType,
+  defineNestedType,
+  makeSource,
+} from "contentlayer/source-files";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypePrettyCode from "rehype-pretty-code";
 import rehypeSlug from "rehype-slug";
@@ -38,6 +42,16 @@ export const Chat = defineDocumentType(() => ({
   computedFields,
 }));
 
+const GearItem = defineNestedType(() => ({
+  name: "GearItem",
+  fields: {
+    name: { type: "string", required: true },
+    category: { type: "string", required: true },
+    imgUrl: { type: "string", required: true },
+    link: { type: "string", required: true },
+  },
+}));
+
 export const Gear = defineDocumentType(() => ({
   name: "Gear",
   filePathPattern: `gears.mdx`,
@@ -50,8 +64,12 @@ export const Gear = defineDocumentType(() => ({
     description: {
       type: "string",
     },
+    items: {
+      type: "list",
+      of: GearItem,
+      required: true,
+    },
   },
-  computedFields,
 }));
 
 export const Art = defineDocumentType(() => ({

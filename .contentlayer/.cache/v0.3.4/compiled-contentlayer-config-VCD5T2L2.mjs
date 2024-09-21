@@ -1,5 +1,9 @@
 // contentlayer.config.ts
-import { defineDocumentType, makeSource } from "contentlayer/source-files";
+import {
+  defineDocumentType,
+  defineNestedType,
+  makeSource
+} from "contentlayer/source-files";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypePrettyCode from "rehype-pretty-code";
 import rehypeSlug from "rehype-slug";
@@ -32,6 +36,15 @@ var Chat = defineDocumentType(() => ({
   },
   computedFields
 }));
+var GearItem = defineNestedType(() => ({
+  name: "GearItem",
+  fields: {
+    name: { type: "string", required: true },
+    category: { type: "string", required: true },
+    imgUrl: { type: "string", required: true },
+    link: { type: "string", required: true }
+  }
+}));
 var Gear = defineDocumentType(() => ({
   name: "Gear",
   filePathPattern: `gears.mdx`,
@@ -43,9 +56,13 @@ var Gear = defineDocumentType(() => ({
     },
     description: {
       type: "string"
+    },
+    items: {
+      type: "list",
+      of: GearItem,
+      required: true
     }
-  },
-  computedFields
+  }
 }));
 var Art = defineDocumentType(() => ({
   name: "Art",
@@ -172,4 +189,4 @@ export {
   Project,
   contentlayer_config_default as default
 };
-//# sourceMappingURL=compiled-contentlayer-config-HF5RKXCS.mjs.map
+//# sourceMappingURL=compiled-contentlayer-config-VCD5T2L2.mjs.map
