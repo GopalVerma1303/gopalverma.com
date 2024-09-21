@@ -14,7 +14,7 @@ export default function GoBackLink() {
     >
       <span className="font-semibold font-mono gap-2 flex justify-center items-center">
         &gt;{" "}
-        <span className="text-muted-foreground/50 hover:text-muted-foreground transition-colors duration-500 prose-like-link">
+        <span className="text-muted-foreground hover:text-muted-foreground transition-colors duration-500 prose-like-link">
           {" "}
           cd ..
         </span>

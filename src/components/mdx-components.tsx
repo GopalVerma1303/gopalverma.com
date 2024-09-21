@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { Callout } from "@/components/callout";
 import { MdxCard } from "@/components/mdx-card";
 import BlurFade from "@/components/magicui/blur-fade";
+import { CalCom } from "@/components/CalCom";
 
 const components = {
   h1: ({ className, ...props }) => (
@@ -124,7 +125,7 @@ const components = {
   blockquote: ({ className, ...props }) => (
     <blockquote
       className={cn(
-        "mt-6 border-l-2 pl-6 italic [&>*]:text-muted-foreground",
+        "mt-6 border-l-2 pl-6 italic [&>*]:text-muted-foreground/70",
         className,
       )}
       {...props}
@@ -188,6 +189,7 @@ const components = {
       {...props}
     />
   ),
+  CalCom,
   Image,
   Callout,
   Card: MdxCard,
