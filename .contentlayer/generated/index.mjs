@@ -4,12 +4,12 @@ export { isType } from 'contentlayer/client'
 
 // NOTE During development Contentlayer imports from `.mjs` files to improve HMR speeds.
 // During (production) builds Contentlayer it imports from `.json` files to improve build performance.
-import allBlogs from './Blog/_index.json' assert { type: 'json' }
-import allNotes from './Note/_index.json' assert { type: 'json' }
-import allChats from './Chat/_index.json' assert { type: 'json' }
-import allGears from './Gear/_index.json' assert { type: 'json' }
-import allArts from './Art/_index.json' assert { type: 'json' }
-import allProjects from './Project/_index.json' assert { type: 'json' }
+import { allBlogs } from './Blog/_index.mjs'
+import { allNotes } from './Note/_index.mjs'
+import { allChats } from './Chat/_index.mjs'
+import { allGears } from './Gear/_index.mjs'
+import { allArts } from './Art/_index.mjs'
+import { allProjects } from './Project/_index.mjs'
 
 export { allBlogs, allNotes, allChats, allGears, allArts, allProjects }
 
