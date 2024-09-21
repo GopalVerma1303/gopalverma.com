@@ -100,23 +100,21 @@ export const DATA = {
   timeline: [
     {
       year: "2003",
-      description:
-        "Born in [India (भारत) ](https://maps.app.goo.gl/fABuBtbjeB9xmeB5A)",
+      description: "Born in India (भारत). ",
     },
     {
       year: "2021",
-      description:
-        "Completed senior high school from [DPS, Ranipur](https://dpshardwar.com/)",
+      description: "Completed senior high school from DPS, Ranipur (रानीपुर).",
     },
     {
       year: "2024",
       description:
-        "Final year student at [PEC, Chandigarh](https://pec.edu.in/), worked as Software Engineering Intern at [BHEL, Haridwar](https://hwr.bhel.com/)",
+        "Final year student at PEC, Chandigarh (ਚੰਡੀਗੜ੍) , worked as SDE Intern at BHEL, Haridwar  (हरिद्वर).",
     },
     {
       year: "2022 to present",
       description:
-        "Pursuing BS in Data Science from [IIT, Madras](https://www.iitm.ac.in/) while working as an Indie dev",
+        "Pursuing BS in Data Science from Indian Institute of Technology, Madras (சென்னை) and working as an indie dev.",
     },
   ],
   skills: [
