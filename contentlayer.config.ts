@@ -74,6 +74,18 @@ export const Gear = defineDocumentType(() => ({
   computedFields,
 }));
 
+const ArtItem = defineNestedType(() => ({
+  name: "ArtItem",
+  fields: {
+    name: { type: "string", required: true },
+    desc: { type: "string", required: true },
+    imgUrl: { type: "string", required: true },
+    time: { type: "date", required: true },
+    loc: { type: "string", required: true },
+    gears: { type: "list", of: { type: "string" }, required: true },
+  },
+}));
+
 export const Art = defineDocumentType(() => ({
   name: "Art",
   filePathPattern: `arts.mdx`,
@@ -85,6 +97,11 @@ export const Art = defineDocumentType(() => ({
     },
     description: {
       type: "string",
+    },
+    items: {
+      type: "list",
+      of: ArtItem,
+      required: true,
     },
   },
   computedFields,

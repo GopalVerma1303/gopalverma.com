@@ -15,6 +15,7 @@ export type Art = {
   type: 'Art'
   title: string
   description?: string | undefined
+  items: ArtItem[]
   /** MDX file body */
   body: MDX
   slug: string
@@ -92,6 +93,20 @@ export type Project = {
 }  
 
 /** Nested types */
+export type ArtItem = {
+  /** File path relative to `contentDirPath` */
+  _id: string
+  _raw: Local.RawDocumentData
+  type: 'ArtItem'
+  name: string
+  desc: string
+  imgUrl: string
+  time: IsoDateTimeString
+  loc: string
+  gears: string[]
+
+}
+
 export type GearItem = {
   /** File path relative to `contentDirPath` */
   _id: string
@@ -135,8 +150,8 @@ export type AllTypeNames = DocumentTypeNames | NestedTypeNames
 export type DocumentTypes = Art | Blog | Chat | Gear | Note | Project
 export type DocumentTypeNames = 'Art' | 'Blog' | 'Chat' | 'Gear' | 'Note' | 'Project'
 
-export type NestedTypes = GearItem | ProjectCategory | ProjectItem
-export type NestedTypeNames = 'GearItem' | 'ProjectCategory' | 'ProjectItem'
+export type NestedTypes = ArtItem | GearItem | ProjectCategory | ProjectItem
+export type NestedTypeNames = 'ArtItem' | 'GearItem' | 'ProjectCategory' | 'ProjectItem'
 
 export type DataExports = {
   allDocuments: DocumentTypes[]
@@ -174,6 +189,7 @@ export type DocumentTypeMap = {
 }
 
 export type NestedTypeMap = {
+  ArtItem: ArtItem
   GearItem: GearItem
   ProjectCategory: ProjectCategory
   ProjectItem: ProjectItem
