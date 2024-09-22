@@ -23,19 +23,16 @@ function ProjectRow({ project }) {
       rel="noopener noreferrer"
       className="group flex items-center space-x-[12px] w-full opacity-70 hover:opacity-100 transition-opacity duration-300 ease-in-out my-[20px] relative"
     >
-      <Avatar className="size-10 rounded-md ">
+      <Avatar className="size-16 rounded-md ">
         <AvatarImage alt={"Gopal Verma"} src={`/icons/${project.icon}.png`} />
       </Avatar>
 
-      <div className="flex w-full flex-col md:items-center md:flex-row md:gap-[12px]">
-        <div className="flex gap-[5px] items-center">
-          <p className="text-lg">{project.name}</p>
-        </div>
-        <div className="flex items-center flex-shrink-0">
-          <p className="opacity-50 text-sm">{project.desc}</p>
-        </div>
-        <p className="opacity-50 text-sm">&middot;</p>
-        <p className="opacity-50 text-sm">
+      <div className="flex w-full flex-col">
+        <p className="align-middle">
+          <span className="text-lg font-bold">{project.name}</span> &mdash;{" "}
+          <span className="text-sm">{project.desc} </span>
+        </p>
+        <p className="opacity-50 text-xs">
           {" "}
           {project.tech?.sort().join(", ") || ""}
         </p>
@@ -57,7 +54,9 @@ export default async function ProjectsPage({ params }: PostPageProps) {
       <div className="space-y-2 mb-8 flex flex-col justify-center items-center">
         <h1 className="text-4xl font-bold tracking-tighter">{post.title}</h1>
         {post.description && (
-          <p className="text-xl text-muted-foreground">{post.description}</p>
+          <p className="text-xl text-center text-muted-foreground">
+            {post.description}
+          </p>
         )}
       </div>
       <section id="separator">
@@ -66,11 +65,22 @@ export default async function ProjectsPage({ params }: PostPageProps) {
         </div>
       </section>
       {post.projects.map((category, categoryIndex) => (
-        <div key={category.name} className="relative mt-32">
+        <div key={category.name} className="relative my-52">
           {/* <GhostLabel */}
           {/*   blurFadeDuration={BLUR_FADE_DELAY} */}
           {/*   text={category.category} */}
           {/* /> */}
+          <BlurFade delay={BLUR_FADE_DELAY + categoryIndex}>
+            <p className="text-[100px] leading-[0.95] mb-12 font-semibold font-anton opacity-[5%] absolute -inset-y-[130px] -inset-x-[30px]">
+              {category.category}
+            </p>
+          </BlurFade>
+          {/* <section id="separator"> */}
+          {/*   <div className="flex justify-center"> */}
+          {/*     <hr className=" mt-3 mb-8 h-[0.5px] w-full border-t-0 bg-border "></hr> */}
+          {/*   </div> */}
+          {/* </section> */}
+
           {category.items.map((project, projectIndex) => (
             <BlurFade
               delay={

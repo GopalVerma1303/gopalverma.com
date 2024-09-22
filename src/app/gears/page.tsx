@@ -64,7 +64,9 @@ export default async function PostPage({ params }: PostPageProps) {
       <div className="space-y-2 mb-8 flex flex-col justify-center items-center">
         <h1 className="text-4xl font-bold tracking-tighter">{post.title}</h1>
         {post.description && (
-          <p className="text-xl text-muted-foreground">{post.description}</p>
+          <p className="text-xl text-muted-foreground text-center">
+            {post.description}
+          </p>
         )}
       </div>
       <section id="separator">
