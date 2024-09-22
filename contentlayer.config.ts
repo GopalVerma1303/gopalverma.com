@@ -80,7 +80,7 @@ const ArtItem = defineNestedType(() => ({
     name: { type: "string", required: true },
     desc: { type: "string", required: true },
     imgUrl: { type: "string", required: true },
-    time: { type: "date", required: true },
+    date: { type: "date", required: true },
     loc: { type: "string", required: true },
     shotOn: { type: "string", required: true },
   },

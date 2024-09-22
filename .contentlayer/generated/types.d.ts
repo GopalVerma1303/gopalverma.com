@@ -101,7 +101,7 @@ export type ArtItem = {
   name: string
   desc: string
   imgUrl: string
-  time: IsoDateTimeString
+  date: IsoDateTimeString
   loc: string
   shotOn: string
 

@@ -1,3 +1,4 @@
+//@ts-nocheck
 "use client";
 
 import { notFound } from "next/navigation";
@@ -10,6 +11,10 @@ import BlurFade from "@/components/magicui/blur-fade";
 import Link from "next/link";
 import { MdCamera } from "react-icons/md";
 import { RiMapPin2Fill } from "react-icons/ri";
+import { CalendarIcon } from "lucide-react";
+import { formatDate } from "@/lib/utils";
+import { FaCalendar } from "react-icons/fa";
+import { format, parseISO } from "date-fns";
 
 interface ArtItem {
   name: string;
@@ -41,6 +46,8 @@ function ArtCard({
   isActive: boolean;
   onClick: () => void;
 }) {
+  const formattedDate = format(parseISO(item.date), "MMM yyyy");
+
   return (
     <motion.div
       onClick={onClick}
@@ -48,7 +55,7 @@ function ArtCard({
     >
       <div className="relative w-full pt-[100%]">
         <Image
-          src={item.imgUrl}
+          src={`/arts/${item.imgUrl}.png`}
           alt={item.name}
           fill
           className={`object-cover transition-transform ease-in-out duration-500 ${
@@ -60,17 +67,19 @@ function ArtCard({
       <AnimatePresence>
         {isActive && (
           <motion.div
-            initial={{ bottom: "-10rem" }}
+            initial={{ bottom: "-15rem" }}
             animate={{ bottom: "0.55rem" }}
-            exit={{ bottom: "-10rem" }}
+            exit={{ bottom: "-15rem" }}
             transition={{
               duration: 0.3,
-              ease: "easeInOut",
+              type: "spring",
+              stiffness: 200,
+              damping: 20,
             }}
             className="absolute left-1/2 bottom-[0.5rem] transform -translate-x-1/2 rounded-[14px] p-[1rem] w-[95%] flex flex-col gap-[0.5rem] justify-start items-start bg-black bg-opacity-70 backdrop-blur-xl"
           >
             <div className="flex flex-col w-full">
-              <h3 className="text-white leading-[0.9] text-lg font-bold">
+              <h3 className="text-white leading-[0.9] text-md font-bold">
                 {item.name}
               </h3>
               <p className="text-sm text-white/70 mt-1">{item.desc}</p>
@@ -78,6 +87,10 @@ function ArtCard({
                 <span className="text-xs text-white/70 flex align-middle items-center gap-1">
                   <RiMapPin2Fill />
                   {item.loc}
+                </span>
+                <span className="text-xs text-white/70 flex items-center gap-1">
+                  <FaCalendar />
+                  {formattedDate}
                 </span>
                 <span className="text-xs text-white/70 flex items-center gap-1">
                   <MdCamera />
