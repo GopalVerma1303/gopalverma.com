@@ -3,24 +3,16 @@
 
 import { notFound } from "next/navigation";
 import { allArts } from "contentlayer/generated";
-import React, { useState, useEffect, useCallback } from "react";
+import React from "react";
 import { Mdx } from "@/components/mdx-components";
-import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
 import BlurFade from "@/components/magicui/blur-fade";
-import Link from "next/link";
-import { MdCamera } from "react-icons/md";
-import { RiMapPin2Fill } from "react-icons/ri";
-import { CalendarIcon } from "lucide-react";
-import { formatDate } from "@/lib/utils";
-import { FaCalendar } from "react-icons/fa";
-import { format, parseISO } from "date-fns";
+import ArtCard from "@/components/ArtCard";
 
 interface ArtItem {
   name: string;
   desc: string;
   imgUrl: string;
-  time: Date;
+  date: string;
   loc: string;
   gears: string[];
   shotOn: string;
@@ -37,110 +29,11 @@ async function getPostFromParams(slug: string) {
   return post || null;
 }
 
-function ArtCard({
-  item,
-  isActive,
-  onClick,
-}: {
-  item: ArtItem;
-  isActive: boolean;
-  onClick: () => void;
-}) {
-  const formattedDate = format(parseISO(item.date), "MMM yyyy");
-
-  return (
-    <motion.div
-      onClick={onClick}
-      className="relative rounded-none overflow-hidden cursor-pointer"
-    >
-      <div className="relative w-full pt-[100%]">
-        <Image
-          src={`/arts/${item.imgUrl}.png`}
-          alt={item.name}
-          fill
-          className={`object-cover transition-transform ease-in-out duration-500 ${
-            isActive ? "scale-105" : "scale-100"
-          }`}
-        />
-      </div>
-
-      <AnimatePresence>
-        {isActive && (
-          <motion.div
-            initial={{ bottom: "-15rem" }}
-            animate={{ bottom: "0.55rem" }}
-            exit={{ bottom: "-15rem" }}
-            transition={{
-              duration: 0.3,
-              type: "spring",
-              stiffness: 200,
-              damping: 20,
-            }}
-            className="absolute left-1/2 bottom-[0.5rem] transform -translate-x-1/2 rounded-[14px] p-[1rem] w-[95%] flex flex-col gap-[0.5rem] justify-start items-start bg-black bg-opacity-70 backdrop-blur-xl"
-          >
-            <div className="flex flex-col w-full">
-              <h3 className="text-white leading-[0.9] text-md font-bold">
-                {item.name}
-              </h3>
-              <p className="text-sm text-white/70 mt-1">{item.desc}</p>
-              <div className="flex flex-col mt-8 gap-1">
-                <span className="text-xs text-white/70 flex align-middle items-center gap-1">
-                  <RiMapPin2Fill />
-                  {item.loc}
-                </span>
-                <span className="text-xs text-white/70 flex items-center gap-1">
-                  <FaCalendar />
-                  {formattedDate}
-                </span>
-                <span className="text-xs text-white/70 flex items-center gap-1">
-                  <MdCamera />
-                  {item.shotOn}
-                </span>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.div>
-  );
-}
-
-const BLUR_FADE_DELAY = 0.2;
-
-export default function PostPage({ params }: PostPageProps) {
-  const [post, setPost] = useState<any>(null);
-  const [activeItemIndex, setActiveItemIndex] = useState<number | null>(null);
-
-  useEffect(() => {
-    async function fetchPost() {
-      const fetchedPost = await getPostFromParams(params.slug);
-      if (!fetchedPost) {
-        notFound();
-      }
-      setPost(fetchedPost);
-    }
-    fetchPost();
-  }, [params.slug]);
-
-  const handleItemClick = useCallback((index: number) => {
-    setActiveItemIndex((prevIndex) => (prevIndex === index ? null : index));
-  }, []);
-
-  const handleOutsideClick = useCallback((e: MouseEvent) => {
-    if (!(e.target as HTMLElement).closest(".rounded-none")) {
-      setActiveItemIndex(null);
-    }
-  }, []);
-
-  useEffect(() => {
-    document.addEventListener("click", handleOutsideClick);
-    return () => {
-      document.removeEventListener("click", handleOutsideClick);
-    };
-  }, [handleOutsideClick]);
+export default async function PostPage({ params }: PostPageProps) {
+  const post = await getPostFromParams(params.slug);
 
   if (!post) {
-    return null; // or a loading spinner
+    notFound();
   }
 
   return (
@@ -158,20 +51,48 @@ export default function PostPage({ params }: PostPageProps) {
           <hr className="my-3 h-0.5 w-[100px] border-t-0 bg-border"></hr>
         </div>
       </section>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-1 mt-12">
-        {post.items.map((item: ArtItem, index: number) => (
-          <BlurFade key={index} delay={BLUR_FADE_DELAY + index * 0.05}>
-            <ArtCard
-              item={item}
-              isActive={activeItemIndex === index}
-              onClick={() => handleItemClick(index)}
-            />
-          </BlurFade>
-        ))}
-      </div>
+      <ArtGallery items={post.items} />
       <div className="mt-12">
         <Mdx code={post.body.code} />
       </div>
     </article>
+  );
+}
+
+function ArtGallery({ items }: { items: ArtItem[] }) {
+  const [activeItemIndex, setActiveItemIndex] = React.useState<number | null>(
+    null,
+  );
+
+  const handleItemClick = React.useCallback((index: number) => {
+    setActiveItemIndex((prevIndex) => (prevIndex === index ? null : index));
+  }, []);
+
+  const handleOutsideClick = React.useCallback((e: MouseEvent) => {
+    if (!(e.target as HTMLElement).closest(".rounded-none")) {
+      setActiveItemIndex(null);
+    }
+  }, []);
+
+  React.useEffect(() => {
+    document.addEventListener("click", handleOutsideClick);
+    return () => {
+      document.removeEventListener("click", handleOutsideClick);
+    };
+  }, [handleOutsideClick]);
+
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-1 mt-12">
+      {items.map((item: ArtItem, index: number) => (
+        <BlurFade key={index} delay={0.2 + index * 0.05}>
+          <ArtCard
+            item={item}
+            index={index}
+            isActive={activeItemIndex === index}
+            onItemClick={handleItemClick}
+          />
+        </BlurFade>
+      ))}
+    </div>
   );
 }
