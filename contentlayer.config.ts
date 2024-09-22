@@ -13,6 +13,7 @@ import { visit } from "unist-util-visit";
 import { codeImport } from "remark-code-import";
 import rehypeKatex from "rehype-katex";
 import remarkMath from "remark-math";
+import { describe } from "node:test";
 
 /** @type {import('contentlayer/source-files').ComputedFields} */
 const computedFields = {
@@ -70,6 +71,7 @@ export const Gear = defineDocumentType(() => ({
       required: true,
     },
   },
+  computedFields,
 }));
 
 export const Art = defineDocumentType(() => ({
@@ -88,6 +90,33 @@ export const Art = defineDocumentType(() => ({
   computedFields,
 }));
 
+const ProjectItem = defineNestedType(() => ({
+  name: "ProjectItem",
+  fields: {
+    name: { type: "string", required: true },
+    link: { type: "string", required: true },
+    desc: { type: "string", required: true },
+    icon: { type: "string", required: true },
+    tech: {
+      type: "list",
+      of: { type: "string" },
+      required: true,
+    },
+  },
+}));
+
+const ProjectCategory = defineNestedType(() => ({
+  name: "ProjectCategory",
+  fields: {
+    category: { type: "string", required: true },
+    items: {
+      type: "list",
+      of: ProjectItem,
+      required: true,
+    },
+  },
+}));
+
 export const Project = defineDocumentType(() => ({
   name: "Project",
   filePathPattern: `projects.mdx`,
@@ -99,9 +128,14 @@ export const Project = defineDocumentType(() => ({
     },
     description: {
       type: "string",
+      required: true,
+    },
+    projects: {
+      type: "list",
+      of: ProjectCategory,
+      required: true,
     },
   },
-  computedFields,
 }));
 
 export const Blog = defineDocumentType(() => ({

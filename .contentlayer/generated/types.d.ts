@@ -59,7 +59,8 @@ export type Gear = {
   items: GearItem[]
   /** MDX file body */
   body: MDX
-
+  slug: string
+  slugAsParams: string
 }
 
 export type Note = {
@@ -83,11 +84,11 @@ export type Project = {
   _raw: Local.RawDocumentData
   type: 'Project'
   title: string
-  description?: string | undefined
+  description: string
+  projects: ProjectCategory[]
   /** MDX file body */
   body: MDX
-  slug: string
-  slugAsParams: string
+
 }  
 
 /** Nested types */
@@ -101,6 +102,29 @@ export type GearItem = {
   imgUrl: string
   link: string
 
+}
+
+export type ProjectCategory = {
+  /** File path relative to `contentDirPath` */
+  _id: string
+  _raw: Local.RawDocumentData
+  type: 'ProjectCategory'
+  category: string
+  items: ProjectItem[]
+
+}
+
+export type ProjectItem = {
+  /** File path relative to `contentDirPath` */
+  _id: string
+  _raw: Local.RawDocumentData
+  type: 'ProjectItem'
+  name: string
+  link: string
+  desc: string
+  icon: string
+  tech: string[]
+
 }  
 
 /** Helper types */
@@ -111,8 +135,8 @@ export type AllTypeNames = DocumentTypeNames | NestedTypeNames
 export type DocumentTypes = Art | Blog | Chat | Gear | Note | Project
 export type DocumentTypeNames = 'Art' | 'Blog' | 'Chat' | 'Gear' | 'Note' | 'Project'
 
-export type NestedTypes = GearItem
-export type NestedTypeNames = 'GearItem'
+export type NestedTypes = GearItem | ProjectCategory | ProjectItem
+export type NestedTypeNames = 'GearItem' | 'ProjectCategory' | 'ProjectItem'
 
 export type DataExports = {
   allDocuments: DocumentTypes[]
@@ -151,6 +175,8 @@ export type DocumentTypeMap = {
 
 export type NestedTypeMap = {
   GearItem: GearItem
+  ProjectCategory: ProjectCategory
+  ProjectItem: ProjectItem
 }
 
  
