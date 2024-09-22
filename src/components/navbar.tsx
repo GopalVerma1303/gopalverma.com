@@ -91,9 +91,7 @@ export default function Navbar() {
                     href={item.href}
                     className={cn(
                       buttonVariants({ variant: "ghost", size: "icon" }),
-                      pathname === item.href
-                        ? "text-primary"
-                        : "text-muted-foreground",
+                      "text-muted-foreground",
                       "md:hidden",
                     )}
                   >
@@ -108,9 +106,7 @@ export default function Navbar() {
                 target="_blank"
                 className={cn(
                   buttonVariants({ variant: "ghost" }),
-                  pathname === item.href
-                    ? "text-primary"
-                    : "text-muted-foreground",
+                  "text-muted-foreground",
                   "hidden md:inline-flex text-md",
                 )}
               >
