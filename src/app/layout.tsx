@@ -9,6 +9,7 @@ import "./globals.css";
 import Footer from "@/components/footer";
 import NextTopLoader from "nextjs-toploader";
 import { Anton, Roboto } from "next/font/google";
+import DynamicWidth from "@/components/DynamicWidth";
 
 const fontAnton = Anton({
   weight: "400",
@@ -74,7 +75,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body
         className={cn(
-          "min-h-screen bg-background font-sans antialiased max-w-2xl mx-auto py-12 sm:py-24 px-6",
+          "min-h-screen bg-background font-sans antialiased py-12 sm:py-24 px-6",
           fontSans.variable,
           fontAnton.variable,
           fontRoboto.variable,
@@ -89,7 +90,9 @@ export default function RootLayout({
               height={2}
             />
             <Navbar />
-            <div className="w-full sm:mt-10 my-20">{children}</div>
+            <DynamicWidth>
+              <div className="w-full sm:mt-10 my-20">{children}</div>
+            </DynamicWidth>
             <Footer />
           </TooltipProvider>
         </ThemeProvider>

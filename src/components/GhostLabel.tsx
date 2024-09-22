@@ -12,7 +12,7 @@ const GhostLabel: React.FC<GhostLabelProps> = ({
 }: GhostLabelProps) => {
   return (
     <BlurFade duration={blurFadeDuration}>
-      <p className="absolute -inset-y-[130px] -inset-x-[30px]  md:-inset-x-[50px] flex text-[150px] font-bold -z-0 opacity-[5%] font-anton">
+      <p className="absolute -inset-y-[130px] -inset-x-[24px]  md:-inset-x-[50px] flex text-[150px] font-bold -z-0 opacity-[5%] font-anton">
         {text}
       </p>
     </BlurFade>
