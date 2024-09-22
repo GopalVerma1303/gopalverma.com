@@ -21,16 +21,16 @@ export const DATA = {
     "Feel free to [chat](/chat) if you have any questions or would like to collaborate. Thank you!",
   avatarUrl: "/me.png",
   current: [
-    {
-      message: "Indie dev at",
-      brands: [
-        {
-          name: "GOPX.DEV",
-          link: "https://gopx.dev",
-          logo: "/me.png",
-        },
-      ],
-    },
+    // {
+    //   message: "Indie dev at",
+    //   brands: [
+    //     {
+    //       name: "GOPX.DEV",
+    //       link: "https://gopx.dev",
+    //       logo: "/me.png",
+    //     },
+    //   ],
+    // },
     {
       message: "Creator of",
       brands: [
