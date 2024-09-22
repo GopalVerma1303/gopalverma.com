@@ -144,7 +144,7 @@ export default function PostPage({ params }: PostPageProps) {
   }
 
   return (
-    <article className="mx-auto">
+    <article className="mx-auto h-full min-h-screen">
       <div className="space-y-2 mb-8 flex flex-col justify-center items-center">
         <h1 className="text-4xl font-bold tracking-tighter">{post.title}</h1>
         {post.description && (

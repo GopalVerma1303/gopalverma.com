@@ -55,7 +55,7 @@ export default async function ProjectsPage({ params }: PostPageProps) {
   const post = await getPostFromParams(params.slug);
 
   return (
-    <section className="mx-auto !max-w-6xl">
+    <section className="mx-auto h-full min-h-screen">
       <div className="space-y-2 mb-8 flex flex-col justify-center items-center">
         <h1 className="text-4xl font-bold tracking-tighter">{post.title}</h1>
         {post.description && (
