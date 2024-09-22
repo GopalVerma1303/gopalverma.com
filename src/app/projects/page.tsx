@@ -77,7 +77,7 @@ export default async function ProjectsPage({ params }: PostPageProps) {
             </p>
           </BlurFade>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-12 ml-6 md:ml-0">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-12">
             {category.items.map((project, projectIndex) => (
               <BlurFade
                 delay={
