@@ -33,13 +33,13 @@ const fontSans = FontSans({
 export const metadata: Metadata = {
   metadataBase: new URL(DATA.url),
   title: {
-    default: DATA.site,
+    default: DATA.name,
     template: `%s - ${DATA.site}`,
   },
   description: DATA.description,
   openGraph: {
     title: {
-      default: DATA.site,
+      default: DATA.name,
       template: `%s`,
     },
     description: DATA.description,

@@ -9,11 +9,11 @@ import React from "react";
 import { formatDate } from "@/lib/utils";
 import GhostLabel from "@/components/GhostLabel";
 import BlogRow from "@/components/BlogRow";
+import { generatePageMetadata } from "@/lib/metadata";
 
-export const metadata = {
-  title: "Blogs",
-  description: "Blog posts by me",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return generatePageMetadata("Blogs", "Blog posts by me", "blogs");
+}
 
 const BLUR_FADE_DELAY = 0.04;
 

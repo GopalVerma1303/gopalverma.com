@@ -8,11 +8,11 @@ import { compareDesc } from "date-fns";
 import React from "react";
 import { formatDate } from "@/lib/utils";
 import NoteRow from "@/components/NoteRow";
+import { generatePageMetadata } from "@/lib/metadata";
 
-export const metadata = {
-  title: "Notes",
-  description: "I like to learn",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return generatePageMetadata("Notes", "I like to learn", "notes");
+}
 
 const BLUR_FADE_DELAY = 0.04;
 

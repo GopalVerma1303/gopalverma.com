@@ -8,21 +8,14 @@ import { allProjects } from "contentlayer/generated";
 import React from "react";
 import GhostLabel from "@/components/GhostLabel";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { generatePageMetadata } from "@/lib/metadata";
 
-export async function generateMetadata({ params }): Promise<Metadata> {
-  const post = await getPostFromParams(params.slug);
-
-  if (!post) {
-    return {
-      title: "Projects",
-      description: "Projects that I created or contributed",
-    };
-  }
-
-  return {
-    title: post.title,
-    description: post.description,
-  };
+export async function generateMetadata(): Promise<Metadata> {
+  return generatePageMetadata(
+    "Projects",
+    "Projects that I created or contributed",
+    "projects",
+  );
 }
 
 const BLUR_FADE_DELAY = 0.04;

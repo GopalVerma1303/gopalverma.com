@@ -7,6 +7,16 @@ import React from "react";
 import { Mdx } from "@/components/mdx-components";
 import ArtGalleryClient from "@/components/ArtGalleryClient";
 
+import { generatePageMetadata } from "@/lib/metadata";
+
+export async function generateMetadata(): Promise<Metadata> {
+  return generatePageMetadata(
+    "Arts",
+    "I enjoy photography and creating art",
+    "arts",
+  );
+}
+
 interface ArtItem {
   name: string;
   desc: string;
@@ -26,24 +36,6 @@ interface PostPageProps {
 async function getPostFromParams(slug: string) {
   const post = allArts.find((post) => post._id === "arts.mdx");
   return post || null;
-}
-
-export async function generateMetadata({
-  params,
-}: PostPageProps): Promise<Metadata> {
-  const post = await getPostFromParams(params.slug);
-
-  if (!post) {
-    return {
-      title: "Arts",
-      description: "I enjoy photography and creating art",
-    };
-  }
-
-  return {
-    title: post.title,
-    description: post.description,
-  };
 }
 
 export default async function ArtGalleryPage({ params }: PostPageProps) {
