@@ -45,7 +45,7 @@ export function generatePageMetadata(
   };
 }
 
-export function generatePostMetadata(
+export function generateMetadata(
   title: string,
   description: string,
   type: "blogs" | "notes",

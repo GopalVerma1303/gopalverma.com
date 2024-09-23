@@ -4,7 +4,7 @@ import { allBlogs } from "contentlayer/generated";
 import React from "react";
 import { Mdx } from "@/components/mdx-components";
 import { formatDate } from "@/lib/utils";
-import { generatePostMetadata as genMeta } from "@/lib/metadata";
+import { generateMetadata as genMeta } from "@/lib/metadata";
 
 interface PostPageProps {
   params: {
@@ -17,7 +17,7 @@ async function getPostFromParams(slug: string) {
   return post || null;
 }
 
-export async function generatePostMetadata({
+export async function generateMetadata({
   params,
 }: PostPageProps): Promise<Metadata> {
   const post = await getPostFromParams(params.slug);

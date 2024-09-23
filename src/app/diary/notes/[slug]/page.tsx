@@ -4,7 +4,7 @@ import { allNotes } from "contentlayer/generated";
 import React from "react";
 import { Mdx } from "@/components/mdx-components";
 import { formatDate } from "@/lib/utils";
-import { generatePostMetadata as genMeta } from "@/lib/metadata";
+import { generateMetadata as genMeta } from "@/lib/metadata";
 
 interface NotePageProps {
   params: {
@@ -17,7 +17,7 @@ async function getNoteFromParams(slug: string) {
   return note || null;
 }
 
-export async function generatePostMetadata({
+export async function generateMetadata({
   params,
 }: NotePageProps): Promise<Metadata> {
   const note = await getNoteFromParams(params.slug);
