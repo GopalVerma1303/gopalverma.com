@@ -34,12 +34,23 @@ export const metadata: Metadata = {
   metadataBase: new URL(DATA.url),
   title: {
     default: DATA.site,
-    template: `%s | ${DATA.site}`,
+    template: `%s - ${DATA.site}`,
   },
   description: DATA.description,
   openGraph: {
-    title: `${DATA.site}`,
+    title: {
+      default: DATA.site,
+      template: `%s`,
+    },
     description: DATA.description,
+    images: [
+      {
+        url: "/og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "gopx.dev",
+      },
+    ],
     url: DATA.url,
     siteName: `${DATA.site}`,
     locale: "en_US",
@@ -57,7 +68,12 @@ export const metadata: Metadata = {
     },
   },
   twitter: {
-    title: `${DATA.site}`,
+    title: {
+      default: DATA.site,
+      template: `%s - ${DATA.site}`,
+    },
+    description: DATA.description,
+    images: ["/og.jpg"],
     card: "summary_large_image",
   },
   verification: {

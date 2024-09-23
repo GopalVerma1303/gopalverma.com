@@ -17,7 +17,7 @@ export function generateMetadata(
   const fullSlug = `diary/${type}/${slug}`;
 
   return {
-    title: `${title} | gopx.dev`,
+    title: `${title}`,
     description,
     openGraph: {
       title,
