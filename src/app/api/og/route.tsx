@@ -6,11 +6,12 @@ import { NextRequest } from "next/server";
 export const runtime = "edge";
 
 export async function GET(req: NextRequest) {
-  const { searchParams } = new URL(req.url);
-  const title = searchParams.get("title");
-  const description = searchParams.get("description");
-  const siteName = searchParams.get("siteName");
-  const contentType = searchParams.get("contentType") || "Post";
+  const hasTitle = searchParams.has("title");
+  const hasDescription = searchParams.has("description");
+  const title = hasTitle ? searchParams.get("title") : "Content Title";
+  const description = hasDescription
+    ? searchParams.get("description")?.slice(0, 200)
+    : "Content Discription";
 
   // Load the font
   const interSemiBold = await fetch(
