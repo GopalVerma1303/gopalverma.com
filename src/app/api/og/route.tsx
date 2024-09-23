@@ -1,22 +1,27 @@
-//@ts-nocheck
+/* eslint-env node */
+import { ImageResponse } from "@vercel/og";
 
-import { ImageResponse } from "next/server";
-import { NextRequest } from "next/server";
+export const config = {
+  runtime: "edge",
+};
 
-export const runtime = "edge";
+const font = fetch(new URL("./Inter-SemiBold.otf", import.meta.url)).then(
+  (res) => res.arrayBuffer(),
+);
 
-export async function GET(req: NextRequest) {
+export default async function (req: any) {
+  const inter = await font;
+
+  const { searchParams } = new URL(req.url);
+
   const hasTitle = searchParams.has("title");
   const hasDescription = searchParams.has("description");
-  const title = hasTitle ? searchParams.get("title") : "Content Title";
+  const title = hasTitle
+    ? searchParams.get("title")?.slice(0, 100)
+    : "Content Title";
   const description = hasDescription
     ? searchParams.get("description")?.slice(0, 200)
     : "Content Discription";
-
-  // Load the font
-  const interSemiBold = await fetch(
-    new URL("./Inter-SemiBold.otf", import.meta.url),
-  ).then((res) => res.arrayBuffer());
 
   return new ImageResponse(
     (
@@ -90,7 +95,7 @@ export async function GET(req: NextRequest) {
       fonts: [
         {
           name: "Inter",
-          data: interSemiBold,
+          data: inter,
           style: "normal",
           weight: 600,
         },
