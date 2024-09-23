@@ -87,7 +87,7 @@ export async function GET(req: NextRequest) {
           name: "Inter",
           data: interSemiBold,
           style: "normal",
-          weight: 600,
+          weight: 400,
         },
       ],
     },
