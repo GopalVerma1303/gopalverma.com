@@ -1,25 +1,16 @@
-/* eslint-env node */
-import { ImageResponse } from "@vercel/og";
+import { ImageResponse } from "next/og";
+import { NextRequest } from "next/server";
 
 export const runtime = "edge";
 
-const font = fetch(new URL("./Inter-SemiBold.otf", import.meta.url)).then(
-  (res) => res.arrayBuffer(),
-);
-
-export default async function (req: any) {
-  const inter = await font;
-
+export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
+  const title = searchParams.get("title") || "Default Title";
 
-  const hasTitle = searchParams.has("title");
-  const hasDescription = searchParams.has("description");
-  const title = hasTitle
-    ? searchParams.get("title")?.slice(0, 100)
-    : "Content Title";
-  const description = hasDescription
-    ? searchParams.get("description")?.slice(0, 200)
-    : "Content Discription";
+  // Load the font
+  const interSemiBold = await fetch(
+    new URL("./Inter-SemiBold.otf", import.meta.url),
+  ).then((res) => res.arrayBuffer());
 
   return new ImageResponse(
     (
@@ -30,7 +21,7 @@ export default async function (req: any) {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          padding: 80,
+          padding: "80px",
           backgroundColor: "#030303",
           color: "white",
         }}
@@ -50,8 +41,9 @@ export default async function (req: any) {
               flexShrink: 0,
               margin: "10px 0 0px 0",
             }}
+            width="98"
             height="98"
-            src={"https://gopx.dev/me.png"}
+            src="https://gopx.dev/me.png"
             alt="Gopal Verma"
           />
           <div
@@ -63,7 +55,7 @@ export default async function (req: any) {
             <p
               style={{
                 width: "700px",
-                fontSize: 40,
+                fontSize: "40px",
                 margin: "0px 0px 10px 0px",
                 color: "gray",
               }}
@@ -72,10 +64,10 @@ export default async function (req: any) {
             </p>
             <p
               style={{
-                fontSize: 50,
+                fontSize: "50px",
                 margin: "0 0 0px 0",
                 lineHeight: 1.2,
-                letterSpacing: -3,
+                letterSpacing: "-3px",
                 color: "white",
                 wordWrap: "break-word",
                 width: "700px",
@@ -93,7 +85,7 @@ export default async function (req: any) {
       fonts: [
         {
           name: "Inter",
-          data: inter,
+          data: interSemiBold,
           style: "normal",
           weight: 600,
         },
