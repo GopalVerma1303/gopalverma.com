@@ -39,7 +39,7 @@ const SOCIAL_LINKS = [
     label: "GitHub",
     icon: FiGithub,
   },
-  { href: "/rss.xml", label: "RSS", icon: RssIcon },
+  { href: "/feed.xml", label: "RSS", icon: RssIcon },
 ];
 
 export default function Navbar() {
