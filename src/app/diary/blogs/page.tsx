@@ -11,8 +11,8 @@ import GhostLabel from "@/components/GhostLabel";
 import BlogRow from "@/components/BlogRow";
 
 export const metadata = {
-  title: "Blog",
-  description: "My thoughts on software development, life, and more.",
+  title: "Blogs",
+  description: "Blog posts by me",
 };
 
 const BLUR_FADE_DELAY = 0.04;

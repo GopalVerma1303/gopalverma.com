@@ -1,5 +1,6 @@
 //@ts-nocheck
 
+import { Metadata } from "next";
 import BlurFade from "@/components/magicui/blur-fade";
 import Link from "next/link";
 import Image from "next/image";
@@ -8,10 +9,21 @@ import React from "react";
 import GhostLabel from "@/components/GhostLabel";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
-export const metadata = {
-  title: "Projects",
-  description: "A showcase of my projects and contributions.",
-};
+export async function generateMetadata({ params }): Promise<Metadata> {
+  const post = await getPostFromParams(params.slug);
+
+  if (!post) {
+    return {
+      title: "Projects",
+      description: "Projects that I created or contributed",
+    };
+  }
+
+  return {
+    title: post.title,
+    description: post.description,
+  };
+}
 
 const BLUR_FADE_DELAY = 0.04;
 

@@ -6,6 +6,27 @@ import Image from "next/image";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import BlurFade from "@/components/magicui/blur-fade";
 import Link from "next/link";
+import { Metadata } from "next";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: { slug: string };
+}): Promise<Metadata> {
+  const post = await getPostFromParams(params.slug);
+
+  if (!post) {
+    return {
+      title: "Gears",
+      description: "A curated list of the tech I use",
+    };
+  }
+
+  return {
+    title: post.title,
+    description: post.description,
+  };
+}
 
 interface GearItem {
   name: string;

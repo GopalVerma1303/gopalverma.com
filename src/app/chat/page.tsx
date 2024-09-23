@@ -13,6 +13,27 @@ import Link from "next/link";
 import { cn, formatDate } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import { Icons } from "@/components/icons";
+import { Metadata } from "next";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: { slug: string };
+}): Promise<Metadata> {
+  const post = await getPostFromParams(params.slug);
+
+  if (!post) {
+    return {
+      title: "Let's Chat!",
+      description: "Quick Chat and Consultation",
+    };
+  }
+
+  return {
+    title: post.title,
+    description: post.description,
+  };
+}
 
 interface PostPageProps {
   params: {

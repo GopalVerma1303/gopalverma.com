@@ -10,8 +10,8 @@ import { formatDate } from "@/lib/utils";
 import NoteRow from "@/components/NoteRow";
 
 export const metadata = {
-  title: "Blog",
-  description: "My thoughts on software development, life, and more.",
+  title: "Notes",
+  description: "I like to learn",
 };
 
 const BLUR_FADE_DELAY = 0.04;
