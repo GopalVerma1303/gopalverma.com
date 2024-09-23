@@ -8,8 +8,8 @@ export async function GET(req: NextRequest) {
   const title = searchParams.get("title") || "Default Title";
 
   // Load the font
-  const interSemiBold = await fetch(
-    new URL("./Inter-SemiBold.otf", import.meta.url),
+  const InterVariable = await fetch(
+    new URL("./Inter-Variable.ttf", import.meta.url),
   ).then((res) => res.arrayBuffer());
 
   return new ImageResponse(
@@ -85,9 +85,9 @@ export async function GET(req: NextRequest) {
       fonts: [
         {
           name: "Inter",
-          data: interSemiBold,
+          data: InterVariable,
           style: "normal",
-          weight: 400,
+          weight: 100,
         },
       ],
     },
