@@ -47,7 +47,7 @@ export default function Page() {
               />
               <BlurFade delay={BLUR_FADE_DELAY * 2}>
                 <Markdown className="prose max-w-full text-pretty font-sans text-muted-foreground dark:prose-invert">
-                  {DATA.description}
+                  {DATA.mdDescription}
                 </Markdown>
               </BlurFade>
             </div>

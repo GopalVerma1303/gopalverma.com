@@ -8,7 +8,9 @@ export const DATA = {
   location: "India",
   locationLink: "https://www.google.com/maps/place/india",
   description:
-    "Hey! I'm Gopal Verma aka [Gopx](https://x.com/bettercallgopal) 🪄, a software developer and indie hacker.",
+    "Hey! I'm Gopal Verma aka Gopx 🪄, a software developer and indie dev.",
+  mdDescription:
+    "Hey! I'm Gopal Verma aka [Gopx](https://x.com/bettercallgopal) 🪄, a software developer and indie dev.",
   "about-projects":
     "Building something people want is where my passion lies. You can find all my projects, contributions and collaborations here on my [projects](/projects) page.",
   "about-diary":
