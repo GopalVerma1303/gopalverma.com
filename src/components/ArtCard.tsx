@@ -63,25 +63,27 @@ export default function ArtCard({
               duration: 0.3,
               type: "spring",
               stiffness: 200,
-              damping: 20,
+              damping: 23,
             }}
-            className="absolute left-1/2 bottom-[0.5rem] transform -translate-x-1/2 rounded-[14px] p-[1rem] w-[95%] flex flex-col gap-[0.5rem] justify-start items-start bg-black bg-opacity-70 backdrop-blur-xl"
+            className="absolute left-1/2 bottom-[0.5rem] transform -translate-x-1/2 rounded-[14px] p-[1rem] w-[95%] flex flex-col gap-[0.5rem] justify-start items-start bg-background/70 bg-opacity-70 backdrop-blur-xl"
           >
             <div className="flex flex-col w-full">
-              <h3 className="text-white leading-[0.9] text-md font-bold">
+              <h3 className="text-foreground leading-[0.9] text-md font-bold">
                 {item.name}
               </h3>
-              <p className="text-sm text-white/70 mt-1">{item.desc}</p>
-              <div className="flex flex-col mt-8 gap-1">
-                <span className="text-xs text-white/70 flex align-middle items-center gap-1">
+              <p className="text-sm font-semibold text-muted-foreground mt-1">
+                {item.desc}
+              </p>
+              <div className="flex flex-col mt-8 gap-1 text-muted-foreground">
+                <span className="text-xs flex align-middle items-center gap-1">
                   <RiMapPin2Fill />
                   {item.loc}
                 </span>
-                <span className="text-xs text-white/70 flex items-center gap-1">
+                <span className="text-xs flex items-center gap-1">
                   <FaCalendar />
                   {formattedDate}
                 </span>
-                <span className="text-xs text-white/70 flex items-center gap-1">
+                <span className="text-xs flex items-center gap-1">
                   <MdCamera />
                   {item.shotOn}
                 </span>

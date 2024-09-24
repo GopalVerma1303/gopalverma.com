@@ -41,7 +41,7 @@ export default function NotePage() {
         ([subject, subjectPosts], subjectIndex) => (
           <div key={subject} className="relative">
             <BlurFade delay={BLUR_FADE_DELAY * 2 + subjectIndex * 0.05}>
-              <h2 className="text-xl font-bold mb-6 relative z-10 border-b tracking-tight">
+              <h2 className="text-2xl font-semibold mb-8 relative z-10 border-b tracking-tight">
                 {subject}
               </h2>
               {/* <div className="overflow-hidden overscroll-none text-[100px] leading-[0.95] font-semibold font-anton opacity-[5%] absolute -top-12 -left-4 -right-4"> */}

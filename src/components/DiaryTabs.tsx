@@ -18,7 +18,7 @@ const LinkItem: React.FC<LinkItemProps> = ({
   return (
     <Link href={href} className="w-fit">
       <p
-        className={`font-medium text-3xl tracking-tighter cursor-pointer transition-colors duration-200 ${
+        className={`font-medium text-3xl tracking-tight cursor-pointer transition-colors duration-200 ${
           isActive
             ? "text-primary"
             : "text-muted-foreground/40 hover:text-primary/50 transition-colors"

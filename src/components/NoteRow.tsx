@@ -44,7 +44,7 @@ export default function NoteRow({ page }) {
       href={`/diary${page.slug}`}
       ref={linkRef}
       style={{ color: "inherit", textDecoration: "none" }}
-      className="group flex flex-col md:flex-row items-start md:items-center gap-[4px] md:gap-[12px] w-full opacity-70 hover:opacity-100 transition-opacity duration-300 ease-in-out my-[20px] relative"
+      className="group flex flex-col md:flex-row items-start md:items-center gap-[4px] md:gap-[12px] w-full opacity-70 hover:opacity-100 transition-opacity duration-300 ease-in-out relative"
       onMouseEnter={() => setIsHovering(true)}
       onMouseLeave={() => setIsHovering(false)}
     >

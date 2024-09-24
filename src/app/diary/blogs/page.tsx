@@ -43,11 +43,13 @@ export default async function BlogPage() {
             blurFadeDuration={BLUR_FADE_DELAY * 10}
             text={year.toString()}
           />
-          {blogsByYear[year].map((post, id) => (
-            <BlurFade delay={BLUR_FADE_DELAY * 2 + id * 0.05} key={post.slug}>
-              <BlogRow page={post} />
-            </BlurFade>
-          ))}
+          <div className="space-y-4">
+            {blogsByYear[year].map((post, id) => (
+              <BlurFade delay={BLUR_FADE_DELAY * 2 + id * 0.05} key={post.slug}>
+                <BlogRow page={post} />
+              </BlurFade>
+            ))}
+          </div>
         </div>
       ))}
     </section>
