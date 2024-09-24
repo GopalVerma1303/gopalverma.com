@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(DATA.url),
   title: {
     default: DATA.name,
-    template: `%s - ${DATA.site}`,
+    template: `%s - ${DATA.name}`,
   },
   description: DATA.description,
   openGraph: {
@@ -69,8 +69,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     title: {
-      default: DATA.site,
-      template: `%s - ${DATA.site}`,
+      default: DATA.name,
+      template: `%s - ${DATA.name}`,
     },
     description: DATA.description,
     images: ["/og.jpg"],

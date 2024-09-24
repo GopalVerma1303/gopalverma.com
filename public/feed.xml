@@ -4,7 +4,7 @@
         <title>Gopal Verma</title>
         <link>https://gopx.dev</link>
         <description>Gopal Verma's Portfolio</description>
-        <lastBuildDate>Mon, 23 Sep 2024 13:56:19 GMT</lastBuildDate>
+        <lastBuildDate>Tue, 24 Sep 2024 18:42:42 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <image>
@@ -664,7 +664,7 @@ Fine-tune models to your specific needs, customize prompts, or import models fro
     └── models/
 </code></pre>
 <h5>2. Creating a symlink in your ~/.ollama/models directory to your external drive:</h5>
-<p>The Ollama is designed to search for its models in the <code>~/.ollama/models</code> directory by default. However, if you want to store your Ollama models on an external drive (in this case, <code>~/Volumes/name_of_your_drive/ai_models/ollama/models</code>), you can create a symlink to redirect the library's search to the external location.</p>
+<p>The Ollama is designed to search for its models in the <code>~/.ollama/models</code> directory by default. However, if you want to store your Ollama models on an external drive (in this case, <code>~/Volumes/drive/ai_models/ollama/models</code>), you can create a symlink to redirect the library's search to the external location.</p>
 <ol>
 <li>Remove the default models directory in your <code>~/.ollama</code> directory.</li>
 </ol>
@@ -675,7 +675,7 @@ Fine-tune models to your specific needs, customize prompts, or import models fro
 <li>Create a symlink.</li>
 </ol>
 <pre><code class="language-bash">Replace lines: 88-88
-sudo ln -s /Volumes/name_of_your_drive/ai_models/ollama/models ~/.ollama/models
+sudo ln -s /Volumes/drive/ai_models/ollama/models ~/.ollama/models
 </code></pre>
 <p>Replace lines: 91-91<br>
 3. Check the <code>~/.ollama</code> for symlink. Execute this command to list all items with info:</p>
@@ -701,7 +701,7 @@ lrwxr-xr-x    1 root        staff    41 Jun 19 16:32 models -&gt; /Volumes/Gopal
 <pre><code class="language-bash">Replace lines: 116-116
 ollama run llama3
 </code></pre>
-<p>This will install the model at <code>/Volumes/name_of_your_drive/ai_models/ollama/models</code> and allow you to interact with it. Use it!</p>
+<p>This will install the model at <code>/Volumes/drive/ai_models/ollama/models</code> and allow you to interact with it. Use it!</p>
 ]]></content:encoded>
             <author>hi@gopx.dev (Gopal Verma)</author>
         </item>
