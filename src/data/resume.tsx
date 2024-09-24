@@ -40,6 +40,11 @@ export const DATA = {
           link: "https://webui.gopx.dev",
           logo: "/me/gopx-webui.png",
         },
+        {
+          name: "gopx-webui-cli",
+          link: "https://www.npmjs.com/package/gopx-webui",
+          logo: "/icons/npm.png",
+        },
       ],
     },
     {
@@ -69,6 +74,11 @@ export const DATA = {
           name: "Gane Solutions",
           link: "https://www.linkedin.com/company/gane-solutions",
           logo: "/me/gane.png",
+        },
+        {
+          name: "Ghai Group",
+          link: "https://www.linkedin.com/company/ghai-group/",
+          logo: "/me/gg.png",
         },
       ],
     },
