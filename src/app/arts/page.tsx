@@ -45,6 +45,11 @@ export default async function ArtGalleryPage({ params }: PostPageProps) {
     notFound();
   }
 
+  // Sort the items array from latest to oldest
+  const sortedItems = post.items.sort((a: ArtItem, b: ArtItem) => {
+    return new Date(b.date).getTime() - new Date(a.date).getTime();
+  });
+
   return (
     <article className="mx-auto h-full min-h-screen">
       <div className="space-y-2 mb-8 flex flex-col justify-center items-center">
@@ -60,7 +65,7 @@ export default async function ArtGalleryPage({ params }: PostPageProps) {
           <hr className="my-3 h-0.5 w-[100px] border-t-0 bg-border"></hr>
         </div>
       </section>
-      <ArtGalleryClient items={post.items} />
+      <ArtGalleryClient items={sortedItems} />
       <div className="mt-12">
         <Mdx code={post.body.code} />
       </div>
