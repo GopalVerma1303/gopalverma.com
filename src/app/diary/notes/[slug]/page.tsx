@@ -59,7 +59,7 @@ export default async function NotePage({ params }: NotePageProps) {
               {/* {formatDate(note.publishedAt)} &middot;{" "} */}
               {/* {note.tags?.sort().join(" · ") || ""} */}
               {/* {note.tags?.map((tag) => `${tag}`).join(", ") || ""} */}
-              {note.tags?.map((tag) => (
+              {note.tags?.map((tag: any) => (
                 <span key={tag}>
                   <span className="text-muted-foreground/30">#</span>
                   {tag}{" "}

@@ -53,7 +53,13 @@ export default function NoteRow({ page }) {
       </div>
       <div className="flex md:flex-row flex-row-reverse gap-[8px] items-center flex-shrink-0">
         <p className="opacity-50 text-sm">
-          {page.tags?.sort().join(", ") || ""}
+          {/* {page.tags?.sort().join(", ") || ""} */}
+          {page.tags?.map((tag: any) => (
+            <span key={tag}>
+              <span className="text-muted-foreground/60">#</span>
+              {tag}{" "}
+            </span>
+          )) || ""}
         </p>
         {/* <p className="opacity-50 text-sm">{formattedDate}</p> */}
       </div>
