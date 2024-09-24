@@ -47,8 +47,10 @@ export default async function PostPage({ params }: PostPageProps) {
   return (
     <article className="">
       <div>
-        <div className="space-y-2 mb-8">
-          <h1 className="text-4xl font-bold tracking-tighter">{post.title}</h1>
+        <div className="space-y-2 mb-12">
+          <h1 className="text-4xl font-extrabold tracking-tight">
+            {post.title}
+          </h1>
           {post.publishedAt && (
             <time
               dateTime={post.publishedAt}
