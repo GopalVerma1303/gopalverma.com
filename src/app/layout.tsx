@@ -4,11 +4,11 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { Inter as FontSans } from "next/font/google";
+import { Inter as FontSans, Roboto_Condensed } from "next/font/google";
 import "./globals.css";
 import Footer from "@/components/footer";
 import NextTopLoader from "nextjs-toploader";
-import { Anton, Roboto } from "next/font/google";
+import { Anton } from "next/font/google";
 import DynamicWidth from "@/components/DynamicWidth";
 
 const fontAnton = Anton({
@@ -18,8 +18,8 @@ const fontAnton = Anton({
   variable: "--font-anton",
 });
 
-const fontRoboto = Roboto({
-  weight: ["400", "700"],
+const fontRoboto = Roboto_Condensed({
+  weight: ["400"],
   subsets: ["latin"],
   display: "swap",
   variable: "--font-roboto",

@@ -29,7 +29,7 @@ import BrandLink from "@/components/BrandLink";
 const BLUR_FADE_DELAY = 0.04;
 
 export const metadata = {
-  title: "Gopal Verma | gopx.dev",
+  title: "Gopal Verma",
 };
 
 export default function Page() {
@@ -41,7 +41,7 @@ export default function Page() {
             <div className="flex-col flex flex-1 space-y-9">
               <BlurFadeText
                 delay={BLUR_FADE_DELAY}
-                className="text-4xl font-bold tracking-tighter"
+                className="text-4xl font-extrabold tracking-tighter"
                 yOffset={8}
                 text={`${DATA.name}`}
               />

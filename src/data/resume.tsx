@@ -9,7 +9,7 @@ export const DATA = {
   locationLink: "https://www.google.com/maps/place/india",
   description: "Gopal Verma's Portfolio.",
   mdDescription:
-    "Hey! I'm Gopal Verma aka [Gopx](https://x.com/bettercallgopal) 🪄, a software developer and indie dev.",
+    "Hey, I'm Gopal Verma, aka [Gopx](https://x.com/bettercallgopal) 🪄, an artist, developer, and designer.",
   "about-projects":
     "Building something people want is where my passion lies. You can find all my projects, contributions and collaborations here on my [projects](/projects) page.",
   "about-diary":
@@ -78,7 +78,7 @@ export const DATA = {
         {
           name: "RocketChat",
           link: "https://github.com/RocketChat/Rocket.Chat.ReactNative/pulls?q=is%3Apr+author%3Agopalverma1303",
-          logo: "/me/rocket-chat.png",
+          logo: "/icons/rc.png",
         },
         {
           name: "CDS",
