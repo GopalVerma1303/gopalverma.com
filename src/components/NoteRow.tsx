@@ -12,7 +12,7 @@ export default function NoteRow({ page }) {
   const linkRef = useRef<HTMLAnchorElement>(null);
   const hoverContentRef = useRef<HTMLDivElement>(null);
 
-  const formattedDate = format(parseISO(page.publishedAt), "dd/MM/yy");
+  const formattedDate = format(parseISO(page.publishedAt), "MMM dd, yyyy");
 
   useLayoutEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
@@ -41,15 +41,20 @@ export default function NoteRow({ page }) {
 
   return (
     <Link
-      href={`/diary/${page.slug}`}
+      href={`/diary${page.slug}`}
       ref={linkRef}
       style={{ color: "inherit", textDecoration: "none" }}
-      className="group flex flex-col md:flex-row justify-between items-start md:items-center gap-[4px] md:gap-[12px] w-full opacity-70 hover:opacity-100 transition-opacity duration-300 ease-in-out my-[20px] relative"
+      className="group flex flex-col md:flex-row items-start md:items-center gap-[4px] md:gap-[12px] w-full opacity-70 hover:opacity-100 transition-opacity duration-300 ease-in-out my-[20px] relative"
       onMouseEnter={() => setIsHovering(true)}
       onMouseLeave={() => setIsHovering(false)}
     >
       <div className="flex gap-[5px] items-center">
-        <p className="text-lg">{page.title}</p>
+        <p className="text-lg ">{page.title}</p>
+      </div>
+      <div className="flex gap-[8px] items-center flex-shrink-0">
+        <p className="opacity-50 text-sm">{formattedDate}</p>
+        <p className="opacity-50 text-sm">&middot;</p>
+        <p className="opacity-50 text-sm">{page.duration}</p>
       </div>
       <div className="flex md:flex-row flex-row-reverse gap-[8px] items-center flex-shrink-0">
         <p className="opacity-50 text-sm">
@@ -57,11 +62,10 @@ export default function NoteRow({ page }) {
           {page.tags?.map((tag: any) => (
             <span key={tag}>
               <span className="text-muted-foreground/60">#</span>
-              {tag}{" "}
+              {}{" "}
             </span>
           )) || ""}
         </p>
-        {/* <p className="opacity-50 text-sm">{formattedDate}</p> */}
       </div>
       {false && page.frontMatter?.description && (
         <div

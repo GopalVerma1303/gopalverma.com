@@ -56,15 +56,13 @@ export default async function NotePage({ params }: NotePageProps) {
               dateTime={note.publishedAt}
               className="block text-muted-foreground/60 font-semibold "
             >
-              {/* {formatDate(note.publishedAt)} &middot;{" "} */}
-              {/* {note.tags?.sort().join(" · ") || ""} */}
-              {/* {note.tags?.map((tag) => `${tag}`).join(", ") || ""} */}
-              {note.tags?.map((tag: any) => (
-                <span key={tag}>
-                  <span className="text-muted-foreground/30">#</span>
-                  {tag}{" "}
-                </span>
-              )) || ""}
+              {formatDate(note.publishedAt)} &middot; {note.duration} &middot;{" "}
+              {note.subject}
+              {/*   <span key={tag}> */}
+              {/*     <span className="text-muted-foreground/30">#</span> */}
+              {/*     {tag}{" "} */}
+              {/*   </span> */}
+              {/* )) || ""} */}
             </time>
           )}
         </div>

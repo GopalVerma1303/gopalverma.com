@@ -197,9 +197,12 @@ export const Note = defineDocumentType(() => ({
       type: "string",
       required: true,
     },
-    tags: {
-      type: "list",
-      of: { type: "string" },
+    subject: {
+      type: "string",
+      required: true,
+    },
+    duration: {
+      type: "string",
       required: true,
     },
   },
