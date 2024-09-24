@@ -41,7 +41,7 @@ export default function Page() {
             <div className="flex-col flex flex-1 space-y-9">
               <BlurFadeText
                 delay={BLUR_FADE_DELAY}
-                className="text-4xl font-extrabold tracking-tighter"
+                className="text-4xl font-extrabold tracking-tight"
                 yOffset={8}
                 text={`${DATA.name}`}
               />

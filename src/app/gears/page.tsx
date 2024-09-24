@@ -72,7 +72,7 @@ export default async function PostPage({ params }: PostPageProps) {
   return (
     <article className="mx-auto h-full min-h-screen">
       <div className="space-y-2 mb-8 flex flex-col justify-center items-center">
-        <h1 className="text-4xl font-bold tracking-tighter">{post.title}</h1>
+        <h1 className="text-4xl font-extrabold tracking-tight">{post.title}</h1>
         {post.description && (
           <p className="text-xl text-muted-foreground text-center">
             {post.description}
