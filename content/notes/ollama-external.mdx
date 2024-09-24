@@ -70,7 +70,7 @@ ai_models/
 
 ##### 2. Creating a symlink in your ~/.ollama/models directory to your external drive:
 
-The Ollama is designed to search for its models in the `~/.ollama/models` directory by default. However, if you want to store your Ollama models on an external drive (in this case, `~/Volumes/name_of_your_drive/ai_models/ollama/models`), you can create a symlink to redirect the library's search to the external location.
+The Ollama is designed to search for its models in the `~/.ollama/models` directory by default. However, if you want to store your Ollama models on an external drive (in this case, `~/Volumes/drive/ai_models/ollama/models`), you can create a symlink to redirect the library's search to the external location.
 
 1. Remove the default models directory in your `~/.ollama` directory.
 
@@ -83,7 +83,7 @@ sudo rm -rf models
 
 ```bash
 Replace lines: 88-88
-sudo ln -s /Volumes/name_of_your_drive/ai_models/ollama/models ~/.ollama/models
+sudo ln -s /Volumes/drive/ai_models/ollama/models ~/.ollama/models
 ```
 
 
