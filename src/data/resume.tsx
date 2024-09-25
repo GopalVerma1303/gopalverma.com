@@ -112,7 +112,7 @@ export const DATA = {
   timeline: [
     {
       year: "2003",
-      description: "Born in India (भारत). ",
+      description: "Born in India (भारत).",
     },
     {
       year: "2021",
@@ -121,7 +121,7 @@ export const DATA = {
     {
       year: "2024",
       description:
-        "Final year student at PEC, Chandigarh (ਚੰਡੀਗੜ੍) , worked as SDE Intern at BHEL, Haridwar  (हरिद्वर).",
+        "Final year student at PEC, Chandigarh (ਚੰਡੀਗੜ੍), worked as SDE Intern at BHEL, Haridwar  (हरिद्वर).",
     },
     {
       year: "2022 to present",
