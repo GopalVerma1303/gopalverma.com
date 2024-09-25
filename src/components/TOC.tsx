@@ -51,7 +51,7 @@ export function TOC({ content }: { content: string }) {
         aria-label="Toggle Table of Contents"
       >
         <HiOutlineMenuAlt1
-          className={`h-[25px] w-[25px] transition-all duration-300 ease-in-out ${
+          className={`h-[23px] w-[23px] transition-all duration-300 ease-in-out ${
             isVisible ? "text-foreground" : "text-foreground/20"
           }`}
         />

@@ -6,6 +6,9 @@ import { Mdx } from "@/components/mdx-components";
 import { formatDate } from "@/lib/utils";
 import { generateMetadata as genMeta } from "@/lib/metadata";
 import { TOC } from "@/components/TOC";
+import { TableOfContents } from "@/components/MagicToc";
+import { getTableOfContents } from "@/lib/toc";
+import BlurFade from "@/components/magicui/blur-fade";
 
 interface NotePageProps {
   params: {
@@ -45,9 +48,10 @@ export default async function NotePage({ params }: NotePageProps) {
     notFound();
   }
 
+  const toc = await getTableOfContents(note.body.raw);
+
   return (
-    <article className="">
-      <TOC content={note.body.raw} />
+    <article className="relative">
       <div>
         <div className="space-y-2 mb-12">
           <h1 className="text-4xl font-extrabold tracking-tight">
@@ -69,6 +73,14 @@ export default async function NotePage({ params }: NotePageProps) {
           )}
         </div>
       </div>
+      <BlurFade>
+        <TableOfContents toc={toc} />
+        <section id="separator">
+          <div className="flex justify-center">
+            <hr className=" my-12 h-[1.5px] w-full border-t-0 bg-foreground/10 "></hr>
+          </div>
+        </section>
+      </BlurFade>
       <Mdx code={note.body.code} />
     </article>
   );

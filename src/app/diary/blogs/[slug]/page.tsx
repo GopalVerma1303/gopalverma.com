@@ -6,6 +6,9 @@ import { Mdx } from "@/components/mdx-components";
 import { formatDate } from "@/lib/utils";
 import { generateMetadata as genMeta } from "@/lib/metadata";
 import { TOC } from "@/components/TOC";
+import { TableOfContents } from "@/components/MagicToc";
+import { getTableOfContents } from "@/lib/toc";
+import BlurFade from "@/components/magicui/blur-fade";
 
 interface PostPageProps {
   params: {
@@ -45,9 +48,10 @@ export default async function PostPage({ params }: PostPageProps) {
     notFound();
   }
 
+  const toc = await getTableOfContents(post.body.raw);
+
   return (
     <article className="relative">
-      <TOC content={post.body.raw} />
       <div>
         <div className="space-y-2 mb-12">
           <h1 className="text-4xl font-extrabold tracking-tight">
@@ -63,6 +67,14 @@ export default async function PostPage({ params }: PostPageProps) {
           )}
         </div>
       </div>
+      <BlurFade>
+        <TableOfContents toc={toc} />
+        <section id="separator">
+          <div className="flex justify-center">
+            <hr className=" my-12 h-[1.5px] w-full border-t-0 bg-foreground/10 "></hr>
+          </div>
+        </section>
+      </BlurFade>
       <Mdx code={post.body.code} />
     </article>
   );
