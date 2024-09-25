@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-
+import { useRouter } from "next/navigation";
 import type { TableOfContents } from "@/lib/toc";
 import { useMounted } from "@/lib/use-mounted";
 import { cn } from "@/lib/utils";
@@ -47,7 +47,7 @@ export function TableOfContents({ toc }: TocProps) {
   }
 
   return (
-    <div className="space-y-2 mb-16">
+    <div className="space-y-2 mb-20">
       <p className="font-medium">On This Page</p>
       <Tree tree={refinedToc} activeItem={activeHeading} />
     </div>
@@ -96,6 +96,8 @@ interface TreeProps {
 }
 
 function Tree({ tree, level = 1, activeItem }: TreeProps) {
+  const router = useRouter();
+
   const handleClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
     href: string,
@@ -105,11 +107,12 @@ function Tree({ tree, level = 1, activeItem }: TreeProps) {
     const targetElement = document.getElementById(targetId);
     if (targetElement) {
       targetElement.scrollIntoView({ behavior: "smooth" });
+      router.push(href, { scroll: false });
     }
   };
 
   return tree?.items?.length && level < 3 ? (
-    <ul className={cn("m-0 list-none", { "pl-4": level !== 1 })}>
+    <ul className={cn("ml-4 list-none", { "pl-4": level !== 1 })}>
       {tree.items.map((item, index) => {
         return (
           <li key={index} className={cn("mt-0 pt-2")}>

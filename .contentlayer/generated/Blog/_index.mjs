@@ -2,10 +2,10 @@
 
 import blogs__90pcUselessMdx from './blogs__90pc-useless.mdx.json' assert { type: 'json' }
 import blogs__endOfJeMdx from './blogs__end-of-je.mdx.json' assert { type: 'json' }
-import blogs__fakeMinimalismMdx from './blogs__fake-minimalism.mdx.json' assert { type: 'json' }
 import blogs__healthForDevMdx from './blogs__health-for-dev.mdx.json' assert { type: 'json' }
 import blogs__helloWorldMdx from './blogs__hello-world.mdx.json' assert { type: 'json' }
 import blogs__pairProgSucksMdx from './blogs__pair-prog-sucks.mdx.json' assert { type: 'json' }
 import blogs__windowCrash_190724Mdx from './blogs__window-crash-190724.mdx.json' assert { type: 'json' }
+import blogs__fakeMinimalismMdx from './blogs__fake-minimalism.mdx.json' assert { type: 'json' }
 
-export const allBlogs = [blogs__90pcUselessMdx, blogs__endOfJeMdx, blogs__fakeMinimalismMdx, blogs__healthForDevMdx, blogs__helloWorldMdx, blogs__pairProgSucksMdx, blogs__windowCrash_190724Mdx]
+export const allBlogs = [blogs__90pcUselessMdx, blogs__endOfJeMdx, blogs__healthForDevMdx, blogs__helloWorldMdx, blogs__pairProgSucksMdx, blogs__windowCrash_190724Mdx, blogs__fakeMinimalismMdx]
