@@ -5,6 +5,7 @@ import React from "react";
 import { Mdx } from "@/components/mdx-components";
 import { formatDate } from "@/lib/utils";
 import { generateMetadata as genMeta } from "@/lib/metadata";
+import { TOC } from "@/components/TOC";
 
 interface NotePageProps {
   params: {
@@ -46,6 +47,7 @@ export default async function NotePage({ params }: NotePageProps) {
 
   return (
     <article className="">
+      <TOC content={note.body.raw} />
       <div>
         <div className="space-y-2 mb-12">
           <h1 className="text-4xl font-extrabold tracking-tight">

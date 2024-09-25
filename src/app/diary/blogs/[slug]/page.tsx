@@ -5,6 +5,7 @@ import React from "react";
 import { Mdx } from "@/components/mdx-components";
 import { formatDate } from "@/lib/utils";
 import { generateMetadata as genMeta } from "@/lib/metadata";
+import { TOC } from "@/components/TOC";
 
 interface PostPageProps {
   params: {
@@ -45,7 +46,8 @@ export default async function PostPage({ params }: PostPageProps) {
   }
 
   return (
-    <article className="">
+    <article className="relative">
+      <TOC content={post.body.raw} />
       <div>
         <div className="space-y-2 mb-12">
           <h1 className="text-4xl font-extrabold tracking-tight">
