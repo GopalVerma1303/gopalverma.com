@@ -75,11 +75,11 @@ export default async function NotePage({ params }: NotePageProps) {
       </div>
       <BlurFade>
         <TableOfContents toc={toc} />
-        <section id="separator">
-          <div className="flex justify-center">
-            <hr className=" my-12 h-[1.5px] w-full border-t-0 bg-foreground/10 "></hr>
-          </div>
-        </section>
+        {/* <section id="separator"> */}
+        {/*   <div className="flex justify-center"> */}
+        {/*     <hr className=" my-12 h-[1.5px] w-full border-t-0 bg-foreground/10 "></hr> */}
+        {/*   </div> */}
+        {/* </section> */}
       </BlurFade>
       <Mdx code={note.body.code} />
     </article>

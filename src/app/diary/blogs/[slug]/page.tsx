@@ -69,12 +69,12 @@ export default async function PostPage({ params }: PostPageProps) {
       </div>
       <BlurFade>
         <TableOfContents toc={toc} />
-        <section id="separator">
-          <div className="flex justify-center">
-            <hr className=" my-12 h-[1.5px] w-full border-t-0 bg-foreground/10 "></hr>
-          </div>
-        </section>
       </BlurFade>
+      {/* <section id="separator"> */}
+      {/*   <div className="flex justify-center"> */}
+      {/*     <hr className=" my-12 h-[1.5px] w-full border-t-0 bg-foreground/10 "></hr> */}
+      {/*   </div> */}
+      {/* </section> */}
       <Mdx code={post.body.code} />
     </article>
   );
