@@ -1,13 +1,6 @@
-"use client";
-
-import { useEffect, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useMemo } from "react";
 import type { TableOfContents } from "@/lib/toc";
-import { useMounted } from "@/lib/use-mounted";
-import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
-import { HiOutlineMenuAlt1 } from "react-icons/hi";
-import { motion, AnimatePresence } from "framer-motion";
+import { TableOfContentsClient } from "@/components/toc-client";
 
 interface TocProps {
   toc: TableOfContents;
@@ -30,7 +23,7 @@ export function TableOfContents({ toc }: TocProps) {
     return toc;
   }, [toc]);
 
-  const itemIds: string[] = useMemo(
+  const itemIds = useMemo(
     () =>
       refinedToc.items
         ? refinedToc.items
@@ -42,138 +35,9 @@ export function TableOfContents({ toc }: TocProps) {
     [refinedToc],
   ) as string[];
 
-  const activeHeading = useActiveItem(itemIds);
-  const mounted = useMounted();
-  const [isVisible, setIsVisible] = useState(false);
-
-  if (!toc?.items || !mounted) {
+  if (!toc?.items) {
     return null;
   }
 
-  return (
-    <div className="relative">
-      <Button
-        variant="outline"
-        size="icon"
-        className="xl:fixed xl:left-7 xl:top-20 z-50 border-none bg-transparent hover:bg-transparent transition-all duration-300 ease-in-out mb-4 xl:mb-0 p-0 flex  justify-start items-center"
-        onClick={() => setIsVisible(!isVisible)}
-        aria-label="Toggle Table of Contents"
-      >
-        <HiOutlineMenuAlt1
-          className={`h-[23px] w-[23px] transition-all duration-300 ease-in-out ${
-            !isVisible ? "text-foreground/30" : "text-foreground/50"
-          }`}
-        />
-      </Button>
-      <AnimatePresence>
-        {isVisible && (
-          <motion.nav
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.5, ease: "easeInOut" }}
-            className="xl:fixed xl:left-4 xl:top-28 z-50 w-full xl:w-64 xl:p-3 shadow-lg rounded-lg bg-transparent backdrop-blur-xl xl:mb-0 overflow-hidden"
-            aria-label="Table of Contents"
-          >
-            <motion.div
-              initial={{ height: 0 }}
-              animate={{ height: "auto" }}
-              exit={{ height: 0 }}
-              transition={{ duration: 0.5, ease: "easeInOut" }}
-              className="xl:!h-auto"
-            >
-              <div className="max-h-[calc(100vh-8rem)] pb-12 overflow-y-auto ">
-                <Tree tree={refinedToc} activeItem={activeHeading} />
-              </div>
-            </motion.div>
-          </motion.nav>
-        )}
-      </AnimatePresence>
-    </div>
-  );
-}
-
-function useActiveItem(itemIds: string[]): string | null {
-  const [activeId, setActiveId] = useState<string | null>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveId(entry.target.id);
-          }
-        });
-      },
-      { rootMargin: `0% 0% -80% 0%` },
-    );
-
-    itemIds?.forEach((id) => {
-      const element = document.getElementById(id);
-      if (element) {
-        observer.observe(element);
-      }
-    });
-
-    return () => {
-      itemIds?.forEach((id) => {
-        const element = document.getElementById(id);
-        if (element) {
-          observer.unobserve(element);
-        }
-      });
-    };
-  }, [itemIds]);
-
-  return activeId;
-}
-
-interface TreeProps {
-  tree: TableOfContents;
-  level?: number;
-  activeItem?: string | null;
-}
-
-function Tree({ tree, level = 1, activeItem }: TreeProps) {
-  const router = useRouter();
-
-  const handleClick = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    href: string,
-  ) => {
-    e.preventDefault();
-    const targetId = href.split("#")[1];
-    const targetElement = document.getElementById(targetId);
-    if (targetElement) {
-      targetElement.scrollIntoView({ behavior: "smooth" });
-      router.push(href, { scroll: false });
-    }
-  };
-
-  return tree?.items?.length && level < 3 ? (
-    <ul className={cn("list-none ml-0", { "pl-4": level !== 1 })}>
-      {tree.items.map((item, index) => {
-        return (
-          <li key={index} className={cn("mt-0 pt-1")}>
-            <a
-              href={item.url}
-              className=" border-b text-sm no-underline text-foreground/50 pb-[0px] transition-all duration-500 ease-in-out hover:border-current"
-              // className={cn(
-              //   "inline-block no-underline transition-colors hover:text-foreground text-sm",
-              //   item.url === `#${activeItem}`
-              //     ? "font-medium text-foreground"
-              //     : "text-muted-foreground",
-              // )}
-              onClick={(e) => handleClick(e, item.url)}
-            >
-              {item.title}
-            </a>
-            {item.items?.length ? (
-              <Tree tree={item} level={level + 1} activeItem={activeItem} />
-            ) : null}
-          </li>
-        );
-      })}
-    </ul>
-  ) : null;
+  return <TableOfContentsClient toc={refinedToc} itemIds={itemIds} />;
 }
