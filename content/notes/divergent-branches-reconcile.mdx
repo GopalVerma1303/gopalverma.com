@@ -6,6 +6,7 @@ subject: "Git & GitHub"
 duration: 2min
 ---
 
+## Introduction
 When working with local and remote branches in Git, you might encounter this error when pushing or pulling from the remote (GitHub).
 
 ```bash
@@ -24,19 +25,19 @@ hint: invocation.
 fatal: Need to specify how to reconcile divergent branches.
 ```
 
-### What happened?
+## What happened?
 
  - Your local branch and the branch on GitHub (remote branch) have different changes.
  - Git doesn't know how to combine (reconcile) these changes.
 
-### Why it matters?
+## Why it matters?
 
  - You need to decide how to merge these changes so both branches are up to date.
 
-### How to fix?
+## How to fix?
 
-1. **Merge**: Combine changes and keep all commits (default strategy).
-
+### 1. Merge 
+Combine changes and keep all commits (default strategy).
 ```bash
 git pull --no-rebase origin main
 
@@ -45,17 +46,17 @@ git pull --no-rebase origin main
 git pull origin main
 ```
 
-2. **Rebase**: Move your changes on top of the remote changes, creating a straight line of commits.
-
+### 2. Rebase
+Move your changes on top of the remote changes, creating a straight line of commits.
 ```bash
 git pull --rebase origin main
 ```
 
-3. **Fast-forward**: Only update if there are no new local changes.
-
+### 3. Fast-forward
+Only update if there are no new local changes.
 ```bash
 git pull --ff-only origin main
 ```
 
-### Summary
+## Summary
 Choose a strategy (merge, rebase, or fast-forward) to update your branch.

@@ -6,7 +6,11 @@ subject: "Git & GitHub"
 duration: 5min
 ---
 
+## How it Works?
 Templates provide a structured format for consistently capturing key information needed for common software development tasks like bug reports, commits, issues, pull requests (PRs), and enhancement/feature requests. Using templates ensures all relevant details are provided, streamlining the process and making it easier to prioritize, reproduce, and resolve the reported issues or requested changes.
+
+## Templates
+Following are the templates for bug reports, commits, issues, PRs, enhancement/feature requests.
 
 ### Bug-Report Template
 
@@ -65,21 +69,21 @@ A commit message consists of a **header**, **body** and **footer**. The header h
 
 The **header** is mandatory and the **scope** of the header is optional.
 
-### Revert
+#### Revert
 
 If the commit reverts a previous commit, it should begin with `revert:`, followed by the header of the reverted commit. In the body, it should say: `This reverts commit <hash>.`, where the hash is the SHA of the commit being reverted.
 
-### Type
+#### Type
 
 If the prefix is `feat`, `fix` or `perf`, it will appear in the changelog. However, if there is any [BREAKING CHANGE](#footer), the commit will always appear in the changelog.
 
 Other prefixes are up to your discretion. Suggested prefixes are `docs`, `chore`, `style`, `refactor`, and `test` for non-changelog related tasks.
 
-### Scope
+#### Scope
 
 The scope could be anything specifying the place of the commit change.
 
-### Subject
+#### Subject
 
 The subject contains a succinct description of the change:
 
@@ -87,12 +91,12 @@ The subject contains a succinct description of the change:
 - don't capitalize the first letter
 - no dot (.) at the end
 
-### Body
+#### Body
 
 Just as in the **subject**, use the imperative, present tense: "change" not "changed" nor "changes".
 The body should include the motivation for the change and contrast this with previous behavior.
 
-### Footer
+#### Footer
 
 The footer should contain any information about **Breaking Changes** and is also the place to
 reference GitHub issues that this commit **Closes**.
@@ -243,3 +247,10 @@ Please answer the following questions for yourself before submitting an issue. *
 
 **By submitting this enhancement or feature request, I confirm that I have read and understood the project's guidelines, and I believe this is not a duplicate of an existing request.**
 ```
+
+## Conclusion
+
+Using these templates for bug reports, commits, issues, pull requests, and enhancement/feature requests can significantly improve the efficiency and clarity of your development process. They provide a structured approach to communication within your team and with external contributors, ensuring that all necessary information is captured consistently. By adopting these templates, you can streamline your workflow, reduce misunderstandings, and ultimately deliver better software more quickly.
+
+Remember to adapt these templates to fit your specific project needs and team preferences. Regular reviews and updates of these templates can help keep them relevant and effective as your project evolves.
+
