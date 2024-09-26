@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "next lint",
     "rss": "bun run src/scripts/rss.ts",
-    "postbuild": "bun run rss"
+    "postbuild": "next-sitemap && bun run rss"
   },
   "dependencies": {
     "@calcom/embed-react": "^1.5.1",
@@ -36,6 +36,7 @@
     "mdast-util-toc": "^7.1.0",
     "next": "14.2.4",
     "next-contentlayer": "^0.3.4",
+    "next-sitemap": "^4.2.3",
     "next-themes": "^0.3.0",
     "nextjs-toploader": "^3.6.15",
     "react": "^18",

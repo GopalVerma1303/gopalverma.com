@@ -1,0 +1,10 @@
+# *
+User-agent: *
+Allow: /
+
+# Host
+Host: https://gopx.dev
+
+# Sitemaps
+Sitemap: https://gopx.dev/sitemap.xml
+Sitemap: https://gopx.dev/server-sitemap.xml

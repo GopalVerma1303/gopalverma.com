@@ -47,7 +47,7 @@ export function TableOfContents({ toc }: TocProps) {
   }
 
   return (
-    <div className="space-y-2 mb-20">
+    <div className="space-y-2 py-6 mb-12 border-b border-t">
       <p className="font-medium">On This Page</p>
       <Tree tree={refinedToc} activeItem={activeHeading} />
     </div>

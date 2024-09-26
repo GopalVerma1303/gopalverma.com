@@ -1,0 +1,21 @@
+import { MetadataRoute } from "next";
+import { allBlogs, allNotes } from "contentlayer/generated";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const blogs = allBlogs.map((post) => ({
+    url: `https://gopx.dev/diary/${post.slug}`,
+    lastModified: post.publishedAt,
+  }));
+
+  const notes = allNotes.map((note) => ({
+    url: `https://gopx.dev/diary/${note.slug}`,
+    lastModified: note.publishedAt,
+  }));
+
+  const routes = ["", "/diary/blog", "/diary/notes"].map((route) => ({
+    url: `https://gopx.dev${route}`,
+    lastModified: new Date().toISOString(),
+  }));
+
+  return [...routes, ...blogs, ...notes];
+}

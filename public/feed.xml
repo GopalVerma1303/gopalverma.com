@@ -4,7 +4,7 @@
         <title>Gopal Verma</title>
         <link>https://gopx.dev</link>
         <description>Gopal Verma's Portfolio</description>
-        <lastBuildDate>Wed, 25 Sep 2024 12:21:41 GMT</lastBuildDate>
+        <lastBuildDate>Thu, 26 Sep 2024 09:25:12 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <image>
@@ -19,13 +19,14 @@
             <link>https://gopx.dev/diary/notes/notes-world</link>
             <guid>https://gopx.dev/diary/notes/notes-world</guid>
             <pubDate>Sat, 21 Sep 2024 00:00:00 GMT</pubDate>
-            <content:encoded><![CDATA[<p>This page demonstrates various MDX components and syntax to help you understand MDX parsing.</p>
-<h3>Text Formatting</h3>
+            <content:encoded><![CDATA[<h2>Why this page?</h2>
+<p>This page demonstrates various MDX components and syntax to help you understand MDX parsing.</p>
+<h2>Text Formatting</h2>
 <p>You can use <em>italic</em>, <strong>bold</strong>, and <em><strong>bold italic</strong></em> text.</p>
 <p>You can also use <s>strikethrough</s> and <code>inline code</code>.</p>
-<h3>Links</h3>
+<h2>Links</h2>
 <p>Here's a <a href="https://mdxjs.com/">link to MDX documentation</a>.</p>
-<h3>Lists</h3>
+<h2>Lists</h2>
 <p>Unordered list:</p>
 <ul>
 <li>Item 1</li>
@@ -43,12 +44,12 @@
 <li>Second item</li>
 <li>Third item</li>
 </ol>
-<h3>Blockquotes</h3>
+<h2>Blockquotes</h2>
 <blockquote>
 <p>This is a blockquote.<br>
 It can span multiple lines.</p>
 </blockquote>
-<h3>Code Blocks</h3>
+<h2>Code Blocks</h2>
 <p>Inline code: <code>console.log(&quot;Hello, MDX!&quot;);</code></p>
 <p>JavaScript code block:</p>
 <pre><code class="language-jsx">const greeting = &quot;Hello, MDX!&quot;;
@@ -57,7 +58,7 @@ console.log(greeting);
 <p>Python code block:</p>
 <pre><code class="language-python">print(&quot;Hello, MDX!&quot;)
 </code></pre>
-<h3>Tables</h3>
+<h2>Tables</h2>
 <table>
 <thead>
 <tr>
@@ -84,20 +85,20 @@ console.log(greeting);
 </tr>
 </tbody>
 </table>
-<h3>Task Lists</h3>
+<h2>Task Lists</h2>
 <ul>
 <li>[x] Learn MDX basics</li>
 <li>[ ] Master advanced MDX concepts</li>
 <li>[ ] Build an MDX-powered website</li>
 </ul>
-<h3>Horizontal Rule</h3>
+<h2>Horizontal Rule</h2>
 <hr>
-<h3>Math Equations</h3>
+<h2>Math Equations</h2>
 <p>$y = mx + b$</p>
-<h3>Footnotes</h3>
+<h2>Footnotes</h2>
 <p>Here's a sentence with a footnote.[^1]</p>
 <p>[^1]: This is the footnote content.</p>
-<h3>Conclusion</h3>
+<h2>Conclusion</h2>
 <p>This page showcases various MDX components and syntax. Happy MDX parsing!</p>
 ]]></content:encoded>
             <author>hi@gopx.dev (Gopal Verma)</author>
@@ -107,13 +108,14 @@ console.log(greeting);
             <link>https://gopx.dev/diary/blogs/window-crash-190724</link>
             <guid>https://gopx.dev/diary/blogs/window-crash-190724</guid>
             <pubDate>Sat, 20 Jul 2024 00:00:00 GMT</pubDate>
-            <content:encoded><![CDATA[<p>On July 19, 2024, a significant global outage occurred affecting Microsoft Windows users, primarily triggered by a problematic update from <a href="%22https://www.crowdstrike.com%22">CrowdStrike</a>, a cybersecurity company. This incident led to widespread instances of the &quot;Blue Screen of Death&quot; (BSOD), a critical error screen displayed by Windows when it encounters a system failure. The repercussions of this outage were felt across various sectors, including airlines, banks, telecommunications, and emergency services, causing operational disruptions and significant public concern.</p>
-<h3>Overview of the Incident</h3>
+            <content:encoded><![CDATA[<h2>The Incident</h2>
+<p>On July 19, 2024, a significant global outage occurred affecting Microsoft Windows users, primarily triggered by a problematic update from <a href="%22https://www.crowdstrike.com%22">CrowdStrike</a>, a cybersecurity company. This incident led to widespread instances of the &quot;Blue Screen of Death&quot; (BSOD), a critical error screen displayed by Windows when it encounters a system failure. The repercussions of this outage were felt across various sectors, including airlines, banks, telecommunications, and emergency services, causing operational disruptions and significant public concern.</p>
+<h2>Overview of the Incident</h2>
 <p>The BSOD incidents began surfacing early on July 19, with users reporting their systems crashing and displaying error messages indicating that the device had encountered a problem and needed to restart. This situation escalated quickly as more users across multiple countries, including the United States, Australia, India, and Japan, experienced similar issues. As the day progressed, reports indicated that the outage had grounded flights, disrupted banking services, and caused chaos in supermarkets and other essential services.</p>
-<h3>Causes of the outage</h3>
+<h2>Causes of the outage</h2>
 <p>The root cause of the BSOD was identified as a recent update to the <a href="https://www.crowdstrike.com/blog/statement-on-falcon-content-update-for-windows-hosts">CrowdStrike Falcon Sensor</a>, which is designed to provide endpoint protection and cybersecurity solutions. According to CrowdStrike, the update inadvertently led to stability issues in Windows systems, resulting in the BSOD errors. The company acknowledged the problem and stated that their engineering team was actively working to resolve the issue by reverting the changes made by the update</p>
 <p>The National Cyber Security Coordinator of Australia confirmed that the outage was due to a technical issue with a third-party software platform, ruling out the possibility of a cyber-attack. Microsoft also confirmed that they were in contact with CrowdStrike to address the situation and mitigate the impact on users globally.</p>
-<h3>Impact of the Outage</h3>
+<h2>Impact of the Outage</h2>
 <p>The outage's impact was extensive, with reports indicating that critical services were severely disrupted:</p>
 <ul>
 <li><strong>Airlines</strong>: Numerous flights were grounded or canceled, particularly in the United States and Australia, as airport systems became inoperable, preventing check-ins and other essential operations.</li>
@@ -121,14 +123,14 @@ console.log(greeting);
 <li><strong>Telecommunications</strong>: Major telecom companies reported outages, affecting communication services for millions of users.</li>
 <li><strong>Emergency Services</strong>: Critical services, including hospitals and emergency response teams, experienced difficulties due to the reliance on Windows systems for operational management.</li>
 </ul>
-<h3>Technical Analysis of the Windows Crash</h3>
-<h4>1. Understanding the Blue Screen of Death (BSOD)</h4>
+<h2>Technical Analysis of the Windows Crash</h2>
+<h3>1. Understanding the Blue Screen of Death (BSOD)</h3>
 <p>The BSOD is a critical failure screen that Windows displays when it encounters a fatal system error. This error can occur due to various reasons, including hardware failures, driver issues, or corrupted system files. The BSOD typically includes a stop code that helps identify the source of the problem.</p>
 <p>Example of a BSOD Error Code:</p>
 <pre><code class="language-shell">STOP: 0x0000007E (0xFFFFFFFFC0000005, 0xFFFFF8024A123456, 0xFFFFF8024A123456, 0xFFFFF8024A123456)
 </code></pre>
 <p>In this case, the stop code <code>0x0000007E</code> indicates a <code>SYSTEM_THREAD_EXCEPTION_NOT_HANDLED</code> error, often associated with driver problems. The parameters that follow provide additional context for debugging.</p>
-<h4>2. Memory Management and Pointer Issues</h4>
+<h3>2. Memory Management and Pointer Issues</h3>
 <p>One of the prevalent causes of BSODs is improper memory management, particularly when dealing with pointers. As discussed in a recent Twitter thread by Zach Vorhies, a Google whistleblower, the misuse of pointers can lead to catastrophic failures. For example, consider the following C++ structure:</p>
 <pre><code class="language-cpp">struct Obj {
     int a;
@@ -151,10 +153,10 @@ console.log(greeting);
 <pre><code class="language-cpp">print(obj-&gt;a); // This will cause a crash
 </code></pre>
 <p>The program attempts to read from an invalid memory address, leading to a BSOD. This scenario highlights the critical importance of null pointer checks before dereferencing pointers, especially in system-level programming.</p>
-<h4>3. The Role of Drivers</h4>
+<h3>3. The Role of Drivers</h3>
 <p>In the case of the CrowdStrike Falcon Sensor update, the driver responsible for system security likely interacted with the Windows kernel in a way that introduced instability. Drivers operate at a high privilege level, meaning that any bugs can lead to system-wide failures. As Vorhies pointed out, if a programmer forgets to check for null pointers, it can lead to accessing invalid memory regions, causing the operating system to crash out of caution.</p>
 <p>When a system driver encounters an error, it cannot simply terminate like a user-mode application; instead, the operating system must crash to prevent further damage. This is why 95% of BSODs are attributed to issues within system drivers, as noted by Vorhies.</p>
-<h4>4. Error Handling and Exception Management</h4>
+<h3>4. Error Handling and Exception Management</h3>
 <p>Proper error handling is crucial in preventing crashes. In languages like C/C++, developers often use structured exception handling (SEH) to catch exceptions and handle them gracefully. Here's an example:</p>
 <pre><code class="language-cpp">__try {
     int *ptr = NULL;
@@ -164,7 +166,7 @@ console.log(greeting);
 }
 </code></pre>
 <p>In the case of the CrowdStrike update, if the driver did not handle exceptions correctly, it could lead to a system crash.</p>
-<h4>5. Computational Analysis of the Update Process</h4>
+<h3>5. Computational Analysis of the Update Process</h3>
 <p>When an update is deployed, it often involves downloading and installing new drivers. This process can be mathematically modeled to understand its impact on system stability. Let’s define some variables:</p>
 <ul>
 <li><strong>U</strong>: The update size (in MB)</li>
@@ -175,7 +177,7 @@ console.log(greeting);
 <p>A simple model can be expressed as:</p>
 <p>$ R = f(U, D, I) = k \cdot \left(\frac{U}{D + I}\right) $</p>
 <p>Here, <strong>k</strong> is a constant representing the system's resilience to updates. A higher <strong>R</strong> indicates a greater risk of failure, highlighting the need for careful management of update processes.</p>
-<h4>6. Recovery Steps and Best Practices</h4>
+<h3>6. Recovery Steps and Best Practices</h3>
 <p>In response to the crisis, CrowdStrike outlined recovery steps for affected users. These include booting into Safe Mode, navigating to the CrowdStrike driver directory, and removing the problematic driver file. This process is critical for restoring functionality but poses challenges, especially for cloud environments and remote users.</p>
 <p>Example Recovery Steps:</p>
 <ol>
@@ -185,11 +187,11 @@ console.log(greeting);
 <li>Boot the host normally.</li>
 </ol>
 <p>For cloud environments like AWS and Azure, specific commands and procedures are required to revert to stable states.</p>
-<h3>Conclusion</h3>
+<h2>Conclusion</h2>
 <p>The Windows crash on July 19, 2024, serves as a stark reminder of the vulnerabilities inherent in software updates, particularly in critical systems. The incident can be attributed to a combination of factors, including improper memory management, inadequate error handling, and the complexities of driver interactions.</p>
 <p>By understanding these computational principles and examining the underlying code, developers can appreciate the importance of rigorous testing and validation in software updates. As organizations increasingly rely on interconnected systems, the need for robust cybersecurity measures and contingency plans becomes paramount to mitigate the impact of such outages in the future.</p>
 <p>This incident not only highlights the challenges faced by software developers but also emphasizes the critical role of thorough testing and validation in ensuring system stability and security.</p>
-<h4>References</h4>
+<h2>References</h2>
 <ol>
 <li>
 <p><strong>Blue Screen of Death (BSOD)</strong>:</p>
@@ -244,41 +246,39 @@ console.log(greeting);
             <link>https://gopx.dev/diary/blogs/end-of-je</link>
             <guid>https://gopx.dev/diary/blogs/end-of-je</guid>
             <pubDate>Tue, 09 Jul 2024 00:00:00 GMT</pubDate>
-            <content:encoded><![CDATA[<p>In a dimly lit office, a fresh-faced junior engineer named Alex stared at the computer screen, watching in disbelief as lines of code wrote themselves. The once bustling room, filled with the hum of eager conversations and the clatter of keyboards, had fallen eerily silent. In the corner, an AI-driven robot arm effortlessly assembled circuit boards, a task that Alex and his colleagues used to handle. The transformation was swift and ruthless, as artificial intelligence (AI) had not just joined the workforce but had begun to dominate it. The promise of innovation had turned into a dystopian reality where entry-level engineering jobs were vanishing at an alarming rate. This blog delves into the unsettling reality of why AI is poised to wipe out these jobs, supported by chilling statistics, real-life horror stories, and unsettling daily news.</p>
-<h3>The AI Invasion in Engineering</h3>
+            <content:encoded><![CDATA[<h2>The Story</h2>
+<p>In a dimly lit office, a fresh-faced junior engineer named Alex stared at the computer screen, watching in disbelief as lines of code wrote themselves. The once bustling room, filled with the hum of eager conversations and the clatter of keyboards, had fallen eerily silent. In the corner, an AI-driven robot arm effortlessly assembled circuit boards, a task that Alex and his colleagues used to handle. The transformation was swift and ruthless, as artificial intelligence (AI) had not just joined the workforce but had begun to dominate it. The promise of innovation had turned into a dystopian reality where entry-level engineering jobs were vanishing at an alarming rate. This blog delves into the unsettling reality of why AI is poised to wipe out these jobs, supported by chilling statistics, real-life horror stories, and unsettling daily news.</p>
+<h2>The AI Invasion in Engineering</h2>
 <p>AI is infiltrating every aspect of engineering, from design and simulation to predictive maintenance and quality control. Machine learning algorithms can analyze massive datasets, spot patterns, and make decisions with a speed and accuracy that humans cannot match. While this might seem like progress, it poses a significant threat to those just starting their engineering careers.</p>
-<h3>Alarming Statistics</h3>
-<ol>
-<li><strong>Automation and Job Loss</strong>: According to the World Economic Forum's 2020 report, AI and automation could displace 85 million jobs by 2025. While 97 million new roles may be created, these often require advanced skills that most junior engineers currently lack . As Martin Ford mentions in his book &quot;Rise of the Robots: Technology and the Threat of a Jobless Future,&quot;</li>
-</ol>
+<h2>Alarming Statistics</h2>
+<h3>1. <strong>Automation and Job Loss</strong></h3>
+<p>According to the World Economic Forum's 2020 report, AI and automation could displace 85 million jobs by 2025. While 97 million new roles may be created, these often require advanced skills that most junior engineers currently lack . As Martin Ford mentions in his book &quot;Rise of the Robots: Technology and the Threat of a Jobless Future,&quot;</p>
 <blockquote>
 <p>&quot;As technology advances, it eliminates the need for many types of jobs, particularly those that involve routine tasks&quot;.</p>
 </blockquote>
-<ol start="2">
-<li><strong>Decline in Entry-Level Positions</strong>: A 2022 McKinsey study revealed a 15% decrease in entry-level engineering positions over the past five years, primarily due to automation and AI technologies . Erik Brynjolfsson and Andrew McAfee, in &quot;The Second Machine Age,&quot; argue that</li>
-</ol>
+<h3>2. <strong>Decline in Entry-Level Positions</strong></h3>
+<p>A 2022 McKinsey study revealed a 15% decrease in entry-level engineering positions over the past five years, primarily due to automation and AI technologies . Erik Brynjolfsson and Andrew McAfee, in &quot;The Second Machine Age,&quot; argue that</p>
 <blockquote>
 <p>&quot;technological progress is going to leave behind some people, perhaps even a lot of people, as it races ahead&quot; .</p>
 </blockquote>
-<ol start="3">
-<li><strong>AI in Manufacturing</strong>: In the automotive industry, giants like Tesla and BMW have embraced AI in their manufacturing processes. PwC estimates AI could boost productivity by up to 40%, but at the cost of human jobs, particularly those of junior engineers who handle routine tasks . Jerry Kaplan states in &quot;Humans Need Not Apply,&quot;</li>
-</ol>
+<h3>3. <strong>AI in Manufacturing</strong></h3>
+<p>In the automotive industry, giants like Tesla and BMW have embraced AI in their manufacturing processes. PwC estimates AI could boost productivity by up to 40%, but at the cost of human jobs, particularly those of junior engineers who handle routine tasks . Jerry Kaplan states in &quot;Humans Need Not Apply,&quot;</p>
 <blockquote>
 <p>&quot;AI and robotics are accelerating the automation of routine tasks, which were once the domain of junior engineers and other entry-level professionals&quot; .</p>
 </blockquote>
-<h3>Real-Life Nightmares</h3>
+<h2>Real-Life Nightmares</h2>
 <ol>
 <li><strong>Automotive Industry</strong>: Tesla's Gigafactories are a dystopian glimpse into our future. AI runs the show, from quality control to predictive maintenance and even design. The result? Fewer jobs for junior engineers, as machines outpace human capabilities.</li>
 <li><strong>Software Development</strong>: AI tools like GitHub Copilot are taking over coding. Junior software engineers, who used to spend their days writing and debugging code, now find these tasks increasingly automated. Efficiency is up, but the opportunities for hands-on learning and growth are vanishing.</li>
 <li><strong>Construction</strong>: AI-driven project management tools are becoming the norm in construction. These tools can predict timelines, manage resources, and identify risks better than any human. The fallout? A reduced need for junior engineers who once handled these tasks.</li>
 </ol>
-<h3>Daily News and Trends</h3>
+<h2>Daily News and Trends</h2>
 <ol>
 <li><strong>AI in Recruitment</strong>: Companies are using AI-driven recruitment tools to screen candidates, quickly weeding out those without advanced skills. Entry-level candidates must now have a deep understanding of AI and machine learning to even stand a chance.</li>
 <li><strong>Upskilling Initiatives</strong>: Companies like IBM and Google are pushing upskilling programs to help employees adapt. Junior engineers must scramble to develop new skills to stay relevant in an AI-dominated job market.</li>
 <li><strong>Educational Shifts</strong>: Universities are frantically updating their curricula to include AI and machine learning. For example, MIT's comprehensive AI program prepares students for this new world, underscoring the necessity of AI literacy for future engineers.</li>
 </ol>
-<h3>The Grim Future for Junior Engineers</h3>
+<h2>The Grim Future for Junior Engineers</h2>
 <p>While AI is casting a long, dark shadow over junior engineering jobs, there are still a few glimmers of hope. Here's how junior engineers can try to survive:</p>
 <ol>
 <li><strong>Embrace Continuous Learning</strong>: In an AI-driven world, staying still is falling behind. Junior engineers must constantly expand their skill sets by diving into AI, machine learning, and data science.</li>
@@ -286,9 +286,9 @@ console.log(greeting);
 <li><strong>Use AI to Your Advantage</strong>: Rather than fighting the inevitable, junior engineers should learn to work alongside AI tools to enhance their productivity. Understanding AI can provide a crucial edge.</li>
 <li><strong>Seek Mentorship</strong>: Finding mentors experienced in AI and related fields is vital. Mentors can help junior engineers navigate this treacherous landscape and find opportunities for growth.</li>
 </ol>
-<h3>Conclusion</h3>
+<h2>Conclusion</h2>
 <p>AI is not just reshaping the engineering landscape; it's threatening the very existence of junior engineers. To survive this transition, junior engineers must embrace continuous learning, focus on soft skills, leverage AI tools, and seek mentorship. Viewing AI not as a replacement but as an enabler might be the only way to avoid being left behind in this relentless march of technology. The question remains: will junior engineers adapt quickly enough, or will they be swept away by the AI tide?</p>
-<h4>References</h4>
+<h2>References</h2>
 <ol>
 <li>World Economic Forum. (2020). <a href="https://www.weforum.org/reports/the-future-of-jobs-report-2020">The Future of Jobs Report 2020</a>.</li>
 <li>McKinsey &amp; Company. (2022). <a href="https://www.mckinsey.com/featured-insights/future-of-work/the-future-of-work-after-covid-19">The Future of Work after COVID-19</a>.</li>
@@ -308,11 +308,19 @@ console.log(greeting);
             <link>https://gopx.dev/diary/blogs/fake-minimalism</link>
             <guid>https://gopx.dev/diary/blogs/fake-minimalism</guid>
             <pubDate>Mon, 08 Jul 2024 00:00:00 GMT</pubDate>
-            <content:encoded><![CDATA[<p>In the world of programming, minimalism is a highly valued principle. However, there's a fine line between a programmer who practices minimalism artfully and one who uses it as a facade to cover a lack of skill. This blog will help you identify the key differences between a minimalistic artist programmer and a noob programmer who fakes minimalism, using examples from React and Tailwind CSS.</p>
-<h3>Understanding Minimalism in Programming</h3>
+            <content:encoded><![CDATA[<h2>The Problem</h2>
+<p>In the world of programming, minimalism is a highly valued principle. However, there's a fine line between a programmer who practices minimalism artfully and one who uses it as a facade to cover a lack of skill. This blog will help you identify the key differences between a minimalistic artist programmer and a noob programmer who fakes minimalism, using examples from React and Tailwind CSS.</p>
+<h2>Understanding Minimalism in Programming</h2>
 <p>Minimalism in programming means using only what is necessary to achieve the desired functionality, without overcomplicating the code. It involves clean, efficient, and readable code. Let's look at how this principle applies to React and Tailwind CSS.</p>
-<h4>Minimalistic Artist Programmer</h4>
-<p>A minimalistic artist programmer embraces minimalism without compromising functionality or readability. Here are some examples:</p>
+<h3>Minimalistic Artist Programmer</h3>
+<p>A minimalistic artist programmer embraces minimalism without compromising functionality or readability. They focus on writing clean, efficient code that's easy to maintain. Here are some characteristics and examples:</p>
+<ol>
+<li>Efficient use of language features</li>
+<li>Clear and descriptive naming conventions</li>
+<li>Modular and reusable code structures</li>
+<li>Thoughtful state management</li>
+<li>Optimal use of libraries and frameworks</li>
+</ol>
 <p><strong>React Example:</strong></p>
 <p>A minimalistic artist will use React hooks and concise state management techniques.</p>
 <pre><code class="language-jsx">import { useState } from 'react';
@@ -329,17 +337,30 @@ function Counter() {
     &lt;/div&gt;
   );
 }
-
-In this example, the useState hook is used effectively to manage the state of the counter. The code is clear, concise, and easy to understand.
 </code></pre>
+<p>In this example, the useState hook is used effectively to manage the state of the counter. The code is clear, concise, and easy to understand. Notice how:</p>
+<ol>
+<li>The state is declared with a meaningful name (count)</li>
+<li>The setCount function is used correctly within the onClick handler</li>
+<li>The component's logic is straightforward and focused on a single responsibility</li>
+</ol>
 <p><strong>Tailwind CSS Example:</strong></p>
 <p>A minimalistic artist uses Tailwind CSS classes to style components efficiently.</p>
 <pre><code class="language-html">&lt;button className=&quot;bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded&quot;&gt;
   Button
 &lt;/button&gt;
 </code></pre>
-<p>Here, the button is styled using Tailwind CSS utility classes, achieving a modern look with minimal code.</p>
-<pre><code class="language-jsx">function Counter() {
+<p>Here, the button is styled using Tailwind CSS utility classes, achieving a modern look with minimal code. This approach:</p>
+<ol>
+<li>Eliminates the need for separate CSS files</li>
+<li>Provides a consistent design system</li>
+<li>Allows for quick adjustments and responsive design</li>
+<li>Reduces the overall file size by only including used styles</li>
+</ol>
+<h3>Noob Programmer Faking Minimalism</h3>
+<p>A noob programmer might misunderstand minimalism, leading to oversimplified or non-functional code. Here are some examples:</p>
+<p><strong>React Example:</strong></p>
+<pre><code class="language-tsx">function Counter() {
   let count = 0;
 
   return (
@@ -351,17 +372,75 @@ In this example, the useState hook is used effectively to manage the state of th
     &lt;/div&gt;
   );
 }
-
 </code></pre>
-<p>In this example, the programmer avoided using useState for state management, resulting in a non-functional component because React does not re-render the component when <code>count</code> changes.</p>
+<p>In this example, the programmer avoided using useState for state management, resulting in a non-functional component because React does not re-render the component when <code>count</code> changes. This demonstrates:</p>
+<ol>
+<li>Lack of understanding of React's rendering mechanism</li>
+<li>Misuse of component-level variables instead of state</li>
+<li>Ineffective event handling that doesn't trigger re-renders</li>
+</ol>
 <p><strong>Tailwind CSS Example:</strong></p>
+<p>A noob programmer might misuse Tailwind CSS classes, leading to redundant or ineffective styles.</p>
 <p>A noob programmer might misuse Tailwind CSS classes, leading to redundant or ineffective styles.</p>
 <pre><code class="language-html">&lt;button className=&quot;text-center p-2&quot;&gt;
   Button
 &lt;/button&gt;
 </code></pre>
-<p>Here, the button lacks essential styling to differentiate it from plain text. The minimal classes used do not achieve the desired effect.</p>
-<h3>Conclusion</h3>
+<p>Here, the button lacks essential styling to differentiate it from plain text. The minimal classes used do not achieve the desired effect. This shows:</p>
+<ol>
+<li>Insufficient understanding of Tailwind's utility classes</li>
+<li>Lack of consideration for user experience and visual hierarchy</li>
+<li>Missed opportunities for responsive design and interactive states</li>
+</ol>
+<h3>The Real Pro Programmer Approach</h3>
+<p>A real pro programmer takes minimalism to the next level, combining efficiency, readability, and maintainability. Here's how they might approach our examples:</p>
+<p><strong>React Example:</strong></p>
+<pre><code class="language-jsx">import { useCallback, useState } from 'react';
+
+const Counter = () =&gt; {
+  const [count, setCount] = useState(0);
+  const increment = useCallback(() =&gt; setCount(prev =&gt; prev + 1), []);
+
+  return (
+    &lt;div&gt;
+      &lt;p&gt;You clicked {count} times&lt;/p&gt;
+      &lt;button onClick={increment}&gt;Click me&lt;/button&gt;
+    &lt;/div&gt;
+  );
+};
+</code></pre>
+<p>In this pro version:</p>
+<ol>
+<li>The component is defined as an arrow function for consistency.</li>
+<li><code>useCallback</code> is used to memoize the increment function, optimizing performance.</li>
+<li>The state update uses a functional update to ensure accuracy with rapid clicks.</li>
+</ol>
+<p><strong>Tailwind CSS Example:</strong></p>
+<pre><code class="language-jsx">const Button = ({ children, onClick }) =&gt; (
+  &lt;button
+    className=&quot;bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline transition duration-300 ease-in-out&quot;
+    onClick={onClick}
+  &gt;
+    {children}
+  &lt;/button&gt;
+);
+</code></pre>
+<p>Here, the pro programmer:</p>
+<ol>
+<li>Creates a reusable Button component for consistency across the application.</li>
+<li>Adds focus and transition styles for better accessibility and user experience.</li>
+<li>Uses props to make the button flexible and reusable.</li>
+</ol>
+<h2>Best Practices for Minimalistic Programming</h2>
+<p>To truly embrace minimalism in programming, consider these best practices:</p>
+<ol>
+<li><strong>Understand the tools</strong>: Gain a deep understanding of the frameworks and libraries you're using.</li>
+<li><strong>Prioritize readability</strong>: Write code that's easy for others (and your future self) to understand.</li>
+<li><strong>Use built-in features</strong>: Leverage language and framework features instead of reinventing the wheel.</li>
+<li><strong>Optimize for performance</strong>: Consider the performance implications of your code choices.</li>
+<li><strong>Refactor regularly</strong>: Continuously improve your code to maintain its minimalistic nature.</li>
+</ol>
+<h2>Conclusion</h2>
 <p>Distinguishing between a minimalistic artist programmer and a noob programmer faking minimalism requires looking at the effectiveness and clarity of their code. A true minimalistic programmer will use minimal code to achieve maximum functionality and readability, while a noob programmer might use minimalism as a cover for lack of skill, resulting in incomplete or ineffective code.</p>
 <p>By examining examples in React and Tailwind CSS, you can better understand how to identify true minimalism in programming. Remember, minimalism is about simplicity and efficiency, not cutting corners.</p>
 ]]></content:encoded>
@@ -372,21 +451,22 @@ In this example, the useState hook is used effectively to manage the state of th
             <link>https://gopx.dev/diary/blogs/pair-prog-sucks</link>
             <guid>https://gopx.dev/diary/blogs/pair-prog-sucks</guid>
             <pubDate>Sat, 06 Jul 2024 00:00:00 GMT</pubDate>
-            <content:encoded><![CDATA[<p>Pair programming has long been touted as a panacea for improving code quality and reducing bugs. The idea of having two developers collaborating on a single task seems intuitive - more minds working together should lead to better results, right? However, the reality paints a different picture. Numerous studies and real-world experiences suggest that pair programming, in fact, lowers the overall quality of the codebase.</p>
-<h3>The Negative Impact on Code Quality</h3>
+            <content:encoded><![CDATA[<h2>Story of Pair Programming</h2>
+<p>Pair programming has long been touted as a panacea for improving code quality and reducing bugs. The idea of having two developers collaborating on a single task seems intuitive - more minds working together should lead to better results, right? However, the reality paints a different picture. Numerous studies and real-world experiences suggest that pair programming, in fact, lowers the overall quality of the codebase.</p>
+<h2>The Negative Impact on Code Quality</h2>
 <p>Contrary to popular belief, pair programming has been shown to have a detrimental effect on code quality. A study conducted by the University of Utah found that code produced through pair programming exhibited 15% more defects compared to code written by individual developers. This surprising result challenges the notion that pair programming leads to higher-quality code.</p>
-<h3>Lack of Individual Accountability</h3>
+<h2>Lack of Individual Accountability</h2>
 <p>When working in pairs, developers may feel less accountable for the quality of their code. The presence of a partner can create a false sense of security, leading to a more casual approach to coding and a higher tolerance for technical debt. Developers may be more inclined to take shortcuts or implement suboptimal solutions, knowing that their partner will likely not catch or challenge these decisions.</p>
-<h3>Increased Cognitive Load</h3>
+<h2>Increased Cognitive Load</h2>
 <p>Pair programming places a significant cognitive load on developers. Constantly communicating, explaining their thought process, and navigating the codebase together can be mentally exhausting. This fatigue can lead to reduced focus, increased errors, and a lower overall quality of the code produced during pair programming sessions.</p>
-<h3>Personality Clashes and Communication Issues</h3>
+<h2>Personality Clashes and Communication Issues</h2>
 <p>Pair programming requires effective communication and collaboration between developers. However, personality clashes, differences in coding styles, and communication breakdowns can hinder this process. When developers struggle to work together harmoniously, the quality of the code suffers as a result.</p>
-<h3>The Myth of Faster Development</h3>
+<h2>The Myth of Faster Development</h2>
 <p>Another common misconception about pair programming is that it leads to faster development cycles. While pair programming may initially seem more efficient, with two developers working on a single task, studies have shown that this is not always the case.</p>
 <p>A research experiment conducted by NASA found that pair programming took 15% more time to complete compared to individual programming. This is likely due to the increased overhead of communication, coordination, and the need to reach consensus on design decisions.</p>
-<h3>The Importance of Individual Skill Development</h3>
+<h2>The Importance of Individual Skill Development</h2>
 <p>While pair programming can be a valuable tool for knowledge sharing and mentorship, it should not be the sole focus of a development team's efforts. Developers need to have opportunities to work independently, hone their skills, and take ownership of their code. Overreliance on pair programming can stifle individual growth and lead to a team of developers who are overly dependent on their partners.</p>
-<h3>Conclusion</h3>
+<h2>Conclusion</h2>
 <p>The idea of pair programming improving code quality is a myth that has been perpetuated by the software development community for far too long. While pair programming can have its benefits, such as knowledge sharing and reduced bus factor, it should not be seen as a silver bullet for improving code quality. Developers need to focus on building their individual skills, taking responsibility for their code, and communicating effectively with their teammates. By striking a balance between collaborative and individual work, development teams can produce high-quality code that meets the needs of their</p>
 ]]></content:encoded>
             <author>hi@gopx.dev (Gopal Verma)</author>
@@ -396,7 +476,10 @@ In this example, the useState hook is used effectively to manage the state of th
             <link>https://gopx.dev/diary/notes/gh-templates</link>
             <guid>https://gopx.dev/diary/notes/gh-templates</guid>
             <pubDate>Fri, 05 Jul 2024 00:00:00 GMT</pubDate>
-            <content:encoded><![CDATA[<p>Templates for bug reports, commits, issues, PRs, enhancement/feature requests.</p>
+            <content:encoded><![CDATA[<h2>How it Works?</h2>
+<p>Templates provide a structured format for consistently capturing key information needed for common software development tasks like bug reports, commits, issues, pull requests (PRs), and enhancement/feature requests. Using templates ensures all relevant details are provided, streamlining the process and making it easier to prioritize, reproduce, and resolve the reported issues or requested changes.</p>
+<h2>Templates</h2>
+<p>Following are the templates for bug reports, commits, issues, PRs, enhancement/feature requests.</p>
 <h3>Bug-Report Template</h3>
 <pre><code class="language-markdown">### Overview
 
@@ -442,24 +525,24 @@ A commit message consists of a **header**, **body** and **footer**. The header h
 &lt;footer&gt;
 </code></pre>
 <p>The <strong>header</strong> is mandatory and the <strong>scope</strong> of the header is optional.</p>
-<h3>Revert</h3>
+<h4>Revert</h4>
 <p>If the commit reverts a previous commit, it should begin with <code>revert:</code>, followed by the header of the reverted commit. In the body, it should say: <code>This reverts commit &lt;hash&gt;.</code>, where the hash is the SHA of the commit being reverted.</p>
-<h3>Type</h3>
+<h4>Type</h4>
 <p>If the prefix is <code>feat</code>, <code>fix</code> or <code>perf</code>, it will appear in the changelog. However, if there is any <a href="#footer">BREAKING CHANGE</a>, the commit will always appear in the changelog.</p>
 <p>Other prefixes are up to your discretion. Suggested prefixes are <code>docs</code>, <code>chore</code>, <code>style</code>, <code>refactor</code>, and <code>test</code> for non-changelog related tasks.</p>
-<h3>Scope</h3>
+<h4>Scope</h4>
 <p>The scope could be anything specifying the place of the commit change.</p>
-<h3>Subject</h3>
+<h4>Subject</h4>
 <p>The subject contains a succinct description of the change:</p>
 <ul>
 <li>use the imperative, present tense: &quot;change&quot; not &quot;changed&quot; nor &quot;changes&quot;</li>
 <li>don't capitalize the first letter</li>
 <li>no dot (.) at the end</li>
 </ul>
-<h3>Body</h3>
+<h4>Body</h4>
 <p>Just as in the <strong>subject</strong>, use the imperative, present tense: &quot;change&quot; not &quot;changed&quot; nor &quot;changes&quot;.<br>
 The body should include the motivation for the change and contrast this with previous behavior.</p>
-<h3>Footer</h3>
+<h4>Footer</h4>
 <p>The footer should contain any information about <strong>Breaking Changes</strong> and is also the place to<br>
 reference GitHub issues that this commit <strong>Closes</strong>.</p>
 <p><strong>Breaking Changes</strong> should start with the word <code>BREAKING CHANGE:</code> with a space or two newlines. The rest of the commit message is then used for this.</p>
@@ -597,6 +680,9 @@ Please answer the following questions for yourself before submitting an issue. *
 
 **By submitting this enhancement or feature request, I confirm that I have read and understood the project's guidelines, and I believe this is not a duplicate of an existing request.**
 </code></pre>
+<h2>Conclusion</h2>
+<p>Using these templates for bug reports, commits, issues, pull requests, and enhancement/feature requests can significantly improve the efficiency and clarity of your development process. They provide a structured approach to communication within your team and with external contributors, ensuring that all necessary information is captured consistently. By adopting these templates, you can streamline your workflow, reduce misunderstandings, and ultimately deliver better software more quickly.</p>
+<p>Remember to adapt these templates to fit your specific project needs and team preferences. Regular reviews and updates of these templates can help keep them relevant and effective as your project evolves.</p>
 ]]></content:encoded>
             <author>hi@gopx.dev (Gopal Verma)</author>
         </item>
@@ -605,7 +691,7 @@ Please answer the following questions for yourself before submitting an issue. *
             <link>https://gopx.dev/diary/notes/ollama-external</link>
             <guid>https://gopx.dev/diary/notes/ollama-external</guid>
             <pubDate>Fri, 21 Jun 2024 00:00:00 GMT</pubDate>
-            <content:encoded><![CDATA[<h3>Why run LLMs locally?</h3>
+            <content:encoded><![CDATA[<h2>Why run LLMs locally?</h2>
 <ol>
 <li>
 <p><strong>Data security:</strong><br>
@@ -628,7 +714,7 @@ Local deployment gives users complete control over their hardware, data, and the
 Local deployment can also provide greater flexibility than working with third-party servers, which may limit businesses to pre-defined models and functionality.</p>
 </li>
 </ol>
-<h3>But why Ollama?</h3>
+<h2>But why Ollama?</h2>
 <p>Ollama bridges the gap between large language models (LLMs) and local development, allowing you to run powerful LLMs directly on your machine. Here’s how Ollama empowers you:</p>
 <ol>
 <li>
@@ -644,18 +730,18 @@ Access a curated collection of ready-to-use LLM models, saving you time and effo
 Fine-tune models to your specific needs, customize prompts, or import models from various sources for greater control.</p>
 </li>
 </ol>
-<h3>How to setup?</h3>
-<h4>1. Download Ollama for your OS from <a href="https://www.ollama.com/download">here</a>.</h4>
+<h2>How to setup?</h2>
+<h3>1. Download Ollama for your OS from <a href="https://www.ollama.com/download">here</a>.</h3>
 <blockquote>
 <p>To checkout the code base and community integrations, check out the <a href="https://github.com/ollama/ollama">Ollama GitHub repository</a>.</p>
 </blockquote>
-<h4>2. After downloading, run your first model.</h4>
+<h3>2. After downloading, run your first model.</h3>
 <p>This will install the model at <code>~/.ollama/models/</code> and allow you to interact with it.</p>
 <pre><code class="language-bash">ollama run llama3 # or any other model you want
 </code></pre>
-<h4>3. How to install models in an external drive?</h4>
+<h3>3. How to install models in an external drive?</h3>
 <p>For this, follow these steps after connecting your hard drive to your machine.</p>
-<h5>1. Execute this command to create a models directory in your external drive:</h5>
+<h4>1. Execute this command to create a models directory in your external drive:</h4>
 <pre><code class="language-bash">mkdir -p ai_models/ollama/models
 </code></pre>
 <p>This will generate a directory structure like this in your external drive:</p>
@@ -663,7 +749,7 @@ Fine-tune models to your specific needs, customize prompts, or import models fro
 └── ollama/
     └── models/
 </code></pre>
-<h5>2. Creating a symlink in your ~/.ollama/models directory to your external drive:</h5>
+<h4>2. Creating a symlink in your ~/.ollama/models directory to your external drive:</h4>
 <p>The Ollama is designed to search for its models in the <code>~/.ollama/models</code> directory by default. However, if you want to store your Ollama models on an external drive (in this case, <code>~/Volumes/drive/ai_models/ollama/models</code>), you can create a symlink to redirect the library's search to the external location.</p>
 <ol>
 <li>Remove the default models directory in your <code>~/.ollama</code> directory.</li>
@@ -702,6 +788,17 @@ lrwxr-xr-x    1 root        staff    41 Jun 19 16:32 models -&gt; /Volumes/Gopal
 ollama run llama3
 </code></pre>
 <p>This will install the model at <code>/Volumes/drive/ai_models/ollama/models</code> and allow you to interact with it. Use it!</p>
+<h2>Conclusion</h2>
+<p>Running LLMs locally with Ollama on an external drive offers numerous benefits, including enhanced data security, reduced latency, and greater control over your AI models. By following the steps outlined in this guide, you can easily set up Ollama to use models stored on an external drive, giving you the flexibility to manage large model files without consuming your main system's storage.</p>
+<p>This approach not only allows you to leverage the power of LLMs locally but also provides a scalable solution for storing and accessing multiple models. As AI continues to evolve, having a setup that allows for easy expansion and management of your model library will become increasingly valuable.</p>
+<p>Remember, the key advantages of this setup include:</p>
+<ul>
+<li>Improved data privacy and security</li>
+<li>Reduced dependency on cloud services</li>
+<li>Flexibility in model selection and customization</li>
+<li>Efficient use of storage resources</li>
+</ul>
+<p>By mastering the use of Ollama with external storage, you're well-positioned to explore and experiment with various LLMs while maintaining full control over your AI environment.</p>
 ]]></content:encoded>
             <author>hi@gopx.dev (Gopal Verma)</author>
         </item>
@@ -710,7 +807,8 @@ ollama run llama3
             <link>https://gopx.dev/diary/notes/divergent-branches-reconcile</link>
             <guid>https://gopx.dev/diary/notes/divergent-branches-reconcile</guid>
             <pubDate>Wed, 19 Jun 2024 00:00:00 GMT</pubDate>
-            <content:encoded><![CDATA[<p>When working with local and remote branches in Git, you might encounter this error when pushing or pulling from the remote (GitHub).</p>
+            <content:encoded><![CDATA[<h2>Introduction</h2>
+<p>When working with local and remote branches in Git, you might encounter this error when pushing or pulling from the remote (GitHub).</p>
 <pre><code class="language-bash">hint: You have divergent branches and need to specify how to reconcile them.
 hint: You can do so by running one of the following commands sometime before
 hint: your next pull:
@@ -725,36 +823,33 @@ hint: or --ff-only on the command line to override the configured default per
 hint: invocation.
 fatal: Need to specify how to reconcile divergent branches.
 </code></pre>
-<h3>What happened?</h3>
+<h2>What happened?</h2>
 <ul>
 <li>Your local branch and the branch on GitHub (remote branch) have different changes.</li>
 <li>Git doesn't know how to combine (reconcile) these changes.</li>
 </ul>
-<h3>Why it matters?</h3>
+<h2>Why it matters?</h2>
 <ul>
 <li>You need to decide how to merge these changes so both branches are up to date.</li>
 </ul>
-<h3>How to fix?</h3>
-<ol>
-<li><strong>Merge</strong>: Combine changes and keep all commits (default strategy).</li>
-</ol>
+<h2>How to fix?</h2>
+<h3>1. Merge</h3>
+<p>Combine changes and keep all commits (default strategy).</p>
 <pre><code class="language-bash">git pull --no-rebase origin main
 
 #or
 
 git pull origin main
 </code></pre>
-<ol start="2">
-<li><strong>Rebase</strong>: Move your changes on top of the remote changes, creating a straight line of commits.</li>
-</ol>
+<h3>2. Rebase</h3>
+<p>Move your changes on top of the remote changes, creating a straight line of commits.</p>
 <pre><code class="language-bash">git pull --rebase origin main
 </code></pre>
-<ol start="3">
-<li><strong>Fast-forward</strong>: Only update if there are no new local changes.</li>
-</ol>
+<h3>3. Fast-forward</h3>
+<p>Only update if there are no new local changes.</p>
 <pre><code class="language-bash">git pull --ff-only origin main
 </code></pre>
-<h3>Summary</h3>
+<h2>Summary</h2>
 <p>Choose a strategy (merge, rebase, or fast-forward) to update your branch.</p>
 ]]></content:encoded>
             <author>hi@gopx.dev (Gopal Verma)</author>
@@ -764,13 +859,14 @@ git pull origin main
             <link>https://gopx.dev/diary/blogs/hello-world</link>
             <guid>https://gopx.dev/diary/blogs/hello-world</guid>
             <pubDate>Tue, 18 Jun 2024 00:00:00 GMT</pubDate>
-            <content:encoded><![CDATA[<p>This page demonstrates various MDX components and syntax to help you understand MDX parsing.</p>
-<h3>Text Formatting</h3>
+            <content:encoded><![CDATA[<h2>Why this page?</h2>
+<p>This page demonstrates various MDX components and syntax to help you understand MDX parsing.</p>
+<h2>Text Formatting</h2>
 <p>You can use <em>italic</em>, <strong>bold</strong>, and <em><strong>bold italic</strong></em> text.</p>
 <p>You can also use <s>strikethrough</s> and <code>inline code</code>.</p>
-<h3>Links</h3>
+<h2>Links</h2>
 <p>Here's a <a href="https://mdxjs.com/">link to MDX documentation</a>.</p>
-<h3>Lists</h3>
+<h2>Lists</h2>
 <p>Unordered list:</p>
 <ul>
 <li>Item 1</li>
@@ -788,12 +884,12 @@ git pull origin main
 <li>Second item</li>
 <li>Third item</li>
 </ol>
-<h3>Blockquotes</h3>
+<h2>Blockquotes</h2>
 <blockquote>
 <p>This is a blockquote.<br>
 It can span multiple lines.</p>
 </blockquote>
-<h3>Code Blocks</h3>
+<h2>Code Blocks</h2>
 <p>Inline code: <code>console.log(&quot;Hello, MDX!&quot;);</code></p>
 <p>JavaScript code block:</p>
 <pre><code class="language-jsx">const greeting = &quot;Hello, MDX!&quot;;
@@ -802,7 +898,7 @@ console.log(greeting);
 <p>Python code block:</p>
 <pre><code class="language-python">print(&quot;Hello, MDX!&quot;)
 </code></pre>
-<h3>Tables</h3>
+<h2>Tables</h2>
 <table>
 <thead>
 <tr>
@@ -829,20 +925,20 @@ console.log(greeting);
 </tr>
 </tbody>
 </table>
-<h3>Task Lists</h3>
+<h2>Task Lists</h2>
 <ul>
 <li>[x] Learn MDX basics</li>
 <li>[ ] Master advanced MDX concepts</li>
 <li>[ ] Build an MDX-powered website</li>
 </ul>
-<h3>Horizontal Rule</h3>
+<h2>Horizontal Rule</h2>
 <hr>
-<h3>Math Equations</h3>
+<h2>Math Equations</h2>
 <p>$y = mx + b$</p>
-<h3>Footnotes</h3>
+<h2>Footnotes</h2>
 <p>Here's a sentence with a footnote.[^1]</p>
 <p>[^1]: This is the footnote content.</p>
-<h3>Conclusion</h3>
+<h2>Conclusion</h2>
 <p>This page showcases various MDX components and syntax. Happy MDX parsing!</p>
 ]]></content:encoded>
             <author>hi@gopx.dev (Gopal Verma)</author>
@@ -852,8 +948,12 @@ console.log(greeting);
             <link>https://gopx.dev/diary/notes/renaming-git-remote</link>
             <guid>https://gopx.dev/diary/notes/renaming-git-remote</guid>
             <pubDate>Sat, 01 Jun 2024 00:00:00 GMT</pubDate>
-            <content:encoded><![CDATA[<p>Let’s say that your current remote name is “origin_1”. And now you want to change the remote name to  “origin_2”.</p>
-<p><strong>1. Confirm the name of your current remote by running the following command:</strong></p>
+            <content:encoded><![CDATA[<h2>The Problem</h2>
+<p>Let’s say that your current remote name is “origin_1”. And now you want to change the remote name to  “origin_2”.</p>
+<h2>The Solution</h2>
+<ol>
+<li>Confirm the name of your current remote by running the following command:**</li>
+</ol>
 <pre><code class="language-bash">git remote -v
 </code></pre>
 <p>You should see an output like the following</p>
@@ -879,16 +979,17 @@ origin_2  https://github.com/username/repository.git (push)
             <link>https://gopx.dev/diary/blogs/90pc-useless</link>
             <guid>https://gopx.dev/diary/blogs/90pc-useless</guid>
             <pubDate>Sat, 16 Dec 2023 00:00:00 GMT</pubDate>
-            <content:encoded><![CDATA[<p>It's a bold statement, but one that many experienced developers would likely agree with: the majority of programmers out there are not particularly skilled or talented. While the field of software engineering has grown exponentially in recent years, the quality of code and programming ability has not kept pace.</p>
-<h3>Why So Many Programmers Underperform</h3>
+            <content:encoded><![CDATA[<h2>Bitter Truth</h2>
+<p>It's a bold statement, but one that many experienced developers would likely agree with: the majority of programmers out there are not particularly skilled or talented. While the field of software engineering has grown exponentially in recent years, the quality of code and programming ability has not kept pace.</p>
+<h2>Why So Many Programmers Underperform</h2>
 <p>There are a few key reasons why so many programmers fall short of expectations:</p>
-<p><strong>1. Lack of Fundamental Skills</strong></p>
+<h3>1. Lack of Fundamental Skills</h3>
 <p>Many programmers, especially those new to the field, lack a strong grasp of core computer science concepts like data structures, algorithms, and software design principles. They may be able to piece together working code, but their solutions are often inefficient, buggy, and difficult to maintain.</p>
-<p><strong>2. Overreliance on Tutorials and Stack Overflow</strong></p>
+<h3>2. Overreliance on Tutorials and Stack Overflow</h3>
 <p>In the age of the internet, it's easy for programmers to find pre-written code snippets and solutions online. While this can be a helpful learning tool, too many developers simply copy-paste code without understanding how or why it works. This leads to a shallow knowledge base and an inability to solve novel problems.</p>
-<p><strong>3. Insufficient Practice and Experience</strong></p>
+<h3>3. Insufficient Practice and Experience</h3>
 <p>Programming is a skill that requires consistent, deliberate practice to master. Many programmers, however, are content to coast on the bare minimum, rarely challenging themselves with new technologies or complex projects. As a result, their skills stagnate, and they fail to develop the depth of experience needed to become truly proficient.</p>
-<h3>The Importance of Raising the Bar</h3>
+<h2>The Importance of Raising the Bar</h2>
 <p>The prevalence of mediocre programmers has serious consequences for the tech industry and the quality of software products. Poorly written code leads to bugs, security vulnerabilities, and technical debt that can haunt a project for years.</p>
 <p>To address this issue, the programming community needs to raise the bar for what constitutes acceptable skill and expertise. This means:</p>
 <ul>
@@ -906,8 +1007,9 @@ origin_2  https://github.com/username/repository.git (push)
             <link>https://gopx.dev/diary/blogs/health-for-dev</link>
             <guid>https://gopx.dev/diary/blogs/health-for-dev</guid>
             <pubDate>Wed, 13 Dec 2023 00:00:00 GMT</pubDate>
-            <content:encoded><![CDATA[<p>As a software developer, it's easy to get caught up in the demands of your work - long hours hunched over a computer, deadlines looming, and the constant pressure to deliver new features and updates. However, neglecting your physical and mental health can have serious consequences, both for your career and your overall well-being.</p>
-<h3>The Risks of an Unhealthy Lifestyle</h3>
+            <content:encoded><![CDATA[<h2>importance</h2>
+<p>As a software developer, it's easy to get caught up in the demands of your work - long hours hunched over a computer, deadlines looming, and the constant pressure to deliver new features and updates. However, neglecting your physical and mental health can have serious consequences, both for your career and your overall well-being.</p>
+<h2>The Risks of an Unhealthy Lifestyle</h2>
 <p>Many software developers fall into unhealthy patterns, such as:</p>
 <ul>
 <li>Sitting for extended periods without breaks</li>
@@ -924,7 +1026,7 @@ origin_2  https://github.com/username/repository.git (push)
 <li>Burnout, depression, and anxiety</li>
 </ul>
 <p>Maintaining good health is not only important for your personal well-being, but it can also positively impact your professional performance and career trajectory.</p>
-<h3>Developing Healthy Habits</h3>
+<h2>Developing Healthy Habits</h2>
 <p>Fortunately, there are several steps software developers can take to prioritize their health:</p>
 <ol>
 <li><strong>Incorporate Regular Exercise</strong>: Even a brief daily walk or a few minutes of stretching can make a significant difference. Consider joining a gym or trying out activities like cycling, swimming, or rock climbing.</li>
