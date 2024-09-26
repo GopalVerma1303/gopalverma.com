@@ -47,8 +47,8 @@ export function TableOfContents({ toc }: TocProps) {
   }
 
   return (
-    <div className="space-y-2 py-6 mb-12 border-b border-t">
-      <p className="font-medium">On This Page</p>
+    <div className="space-y-2 py-7 mb-12 border-t border-b ">
+      <p className="font-medium">Table Of Contents</p>
       <Tree tree={refinedToc} activeItem={activeHeading} />
     </div>
   );
@@ -118,7 +118,7 @@ function Tree({ tree, level = 1, activeItem }: TreeProps) {
           <li key={index} className={cn("mt-0 pt-2")}>
             <a
               href={item.url}
-              className="text-sm border-b no-underline text-muted-foreground pb-[1px] transition-all duration-500 ease-in-out hover:border-current"
+              className="text-sm border-b  no-underline text-muted-foreground pb-[1px] transition-all duration-500 ease-in-out hover:border-current"
               // className={cn(
               //   "inline-block no-underline transition-colors hover:text-foreground text-sm",
               //   item.url === `#${activeItem}`
