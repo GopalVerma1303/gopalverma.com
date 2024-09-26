@@ -68,6 +68,11 @@ export default async function PostPage({ params }: PostPageProps) {
         </div>
       </div>
       <BlurFade>
+        <p className="leading-7 text-muted-foreground [&:not(:first-child)]:mt-6">
+          {post.summary}
+        </p>
+      </BlurFade>
+      <BlurFade>
         <TableOfContents toc={toc} />
       </BlurFade>
       {/* <section id="separator"> */}
