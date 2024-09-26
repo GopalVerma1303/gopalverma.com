@@ -74,6 +74,12 @@ export default async function NotePage({ params }: NotePageProps) {
         </div>
       </div>
       <BlurFade>
+        <p className="leading-7 text-muted-foreground [&:not(:first-child)]:mt-6">
+          {note.summary}
+        </p>
+      </BlurFade>
+
+      <BlurFade>
         <TableOfContents toc={toc} />
         {/* <section id="separator"> */}
         {/*   <div className="flex justify-center"> */}
