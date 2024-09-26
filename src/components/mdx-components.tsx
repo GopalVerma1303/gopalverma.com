@@ -13,7 +13,7 @@ const components = {
   h1: ({ className, ...props }) => (
     <h1
       className={cn(
-        "mt-2 scroll-m-20 text-4xl font-bold tracking-tight",
+        "mt-2 scroll-m-20 text-4xl font-extrabold tracking-tight",
         className,
       )}
       {...props}
@@ -22,7 +22,7 @@ const components = {
   h2: ({ className, ...props }) => (
     <h2
       className={cn(
-        "border-b mt-10 scroll-m-20 pb-1 text-2xl font-bold tracking-tight first:mt-0",
+        "mt-10 scroll-m-20 pb-1 text-2xl font-extrabold tracking-tight first:mt-0",
         className,
       )}
       {...props}
@@ -31,7 +31,7 @@ const components = {
   h3: ({ className, ...props }) => (
     <h3
       className={cn(
-        "mt-8 scroll-m-20 text-xl font-semibold tracking-tight",
+        "mt-8 scroll-m-20 text-xl font-bold tracking-tight",
         className,
       )}
       {...props}
@@ -40,7 +40,7 @@ const components = {
   h4: ({ className, ...props }) => (
     <h4
       className={cn(
-        "mt-8 scroll-m-20 text-lg font-semibold tracking-tight",
+        "mt-8 scroll-m-20 text-lg font-bold tracking-tight",
         className,
       )}
       {...props}

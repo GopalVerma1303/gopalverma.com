@@ -32,7 +32,7 @@ export function TableOfContentsClient({ toc, itemIds }: TocClientProps) {
     >
       <Button
         size="icon"
-        className="xl:fixed absolute -mt-10 xl:mt-0 xl:left-[30px] xl:top-20 z-50 border-none bg-transparent hover:bg-transparent transition-all duration-300 ease-in-out xl:mb-0 p-0 flex  justify-start items-center shadow-none xl:w-[300px] xl:h-full items-start"
+        className="xl:fixed absolute -mt-10 xl:mt-0 xl:left-[31px] xl:top-20 z-50 border-none bg-transparent hover:bg-transparent transition-all duration-300 ease-in-out xl:mb-0 p-0 flex  justify-start items-center shadow-none xl:w-[300px] xl:h-full items-start"
         onClick={() => setIsVisible(!isVisible)}
         aria-label="Toggle Table of Contents"
       >
