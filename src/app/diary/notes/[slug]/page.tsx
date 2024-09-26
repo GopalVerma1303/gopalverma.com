@@ -52,6 +52,7 @@ export default async function NotePage({ params }: NotePageProps) {
 
   return (
     <article className="relative">
+      <TableOfContents toc={toc} />
       <div>
         <div className="space-y-2 mb-12">
           <h1 className="text-4xl font-extrabold tracking-tight">
@@ -73,20 +74,14 @@ export default async function NotePage({ params }: NotePageProps) {
           )}
         </div>
       </div>
-      <BlurFade>
-        <p className="leading-7 text-muted-foreground [&:not(:first-child)]:mt-6">
-          {note.summary}
-        </p>
-      </BlurFade>
-
-      <BlurFade>
-        <TableOfContents toc={toc} />
-        {/* <section id="separator"> */}
-        {/*   <div className="flex justify-center"> */}
-        {/*     <hr className=" my-12 h-[1.5px] w-full border-t-0 bg-foreground/10 "></hr> */}
-        {/*   </div> */}
-        {/* </section> */}
-      </BlurFade>
+      {/* <BlurFade> */}
+      {/*   <p className="leading-7 text-muted-foreground [&:not(:first-child)]:mt-6"> */}
+      {/*     {note.summary} */}
+      {/*   </p> */}
+      {/* </BlurFade> */}
+      {/* <BlurFade> */}
+      {/*   <TableOfContents toc={toc} /> */}
+      {/* </BlurFade> */}
       <Mdx code={note.body.code} />
     </article>
   );
