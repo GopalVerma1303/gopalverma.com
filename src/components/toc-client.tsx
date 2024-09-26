@@ -51,7 +51,7 @@ export function TableOfContentsClient({ toc, itemIds }: TocClientProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.5, ease: "easeInOut" }}
-            className="xl:fixed xl:left-[17px] xl:top-[118px] z-50 w-full xl:w-64 xl:p-3 rounded-lg bg-transparent backdrop-blur-xl xl:mb-0 overflow-hidden"
+            className="xl:fixed xl:left-[18px] xl:top-[118px] z-50 w-full xl:w-64 xl:p-3 rounded-lg bg-transparent backdrop-blur-xl xl:mb-0 overflow-hidden"
             aria-label="Table of Contents"
           >
             <motion.div
