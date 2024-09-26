@@ -71,7 +71,7 @@ export function TableOfContents({ toc }: TocProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.7, ease: "easeInOut" }}
+            transition={{ duration: 0.5, ease: "easeInOut" }}
             className="xl:fixed xl:left-4 xl:top-28 z-50 w-full xl:w-64 xl:p-3 shadow-lg rounded-lg bg-transparent backdrop-blur-xl xl:mb-0 overflow-hidden"
             aria-label="Table of Contents"
           >
