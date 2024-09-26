@@ -25,17 +25,21 @@ export function TableOfContentsClient({ toc, itemIds }: TocClientProps) {
   }
 
   return (
-    <div className="relative">
+    <div
+      className="relative"
+      onMouseEnter={() => window.innerWidth >= 1280 && setIsVisible(true)}
+      onMouseLeave={() => window.innerWidth >= 1280 && setIsVisible(false)}
+    >
       <Button
         size="icon"
-        className="xl:fixed absolute -mt-12 xl:mt-0 xl:left-[30px] xl:top-20 z-50 border-none bg-transparent hover:bg-transparent transition-all duration-300 ease-in-out xl:mb-0 p-0 flex  justify-start items-center shadow-none"
+        className="xl:fixed absolute -mt-10 xl:mt-0 xl:left-[30px] xl:top-20 z-50 border-none bg-transparent hover:bg-transparent transition-all duration-300 ease-in-out xl:mb-0 p-0 flex  justify-start items-center shadow-none xl:w-[300px] xl:h-full items-start"
         onClick={() => setIsVisible(!isVisible)}
         aria-label="Toggle Table of Contents"
       >
         <BlurFade delay={0} yOffset={0}>
           <HiOutlineMenuAlt1
             className={`-ml-[2.5px] h-[23px] w-[23px] transition-all duration-300 ease-in-out ${
-              !isVisible ? "text-foreground/30" : "text-foreground/50"
+              !isVisible ? "text-foreground/25" : "text-foreground/60"
             }`}
           />
         </BlurFade>
@@ -57,7 +61,7 @@ export function TableOfContentsClient({ toc, itemIds }: TocClientProps) {
               transition={{ duration: 0.5, ease: "easeInOut" }}
               className="xl:!h-auto"
             >
-              <div className="max-h-[calc(100vh-8rem)] pb-12 overflow-y-auto ">
+              <div className="max-h-[calc(100vh-8rem)] pb-11 overflow-y-auto ">
                 <Tree tree={toc} activeItem={activeHeading} />
               </div>
             </motion.div>
@@ -129,10 +133,10 @@ function Tree({ tree, level = 1, activeItem }: TreeProps) {
     <ul className={cn("list-none ml-0", { "pl-4": level !== 1 })}>
       {tree.items.map((item, index) => {
         return (
-          <li key={index} className={cn("mt-0 pt-1")}>
+          <li key={index} className={cn("mt-0 pb-1")}>
             <a
               href={item.url}
-              className="border-b text-sm no-underline text-foreground/50 pb-[0px] transition-all duration-500 ease-in-out hover:border-current"
+              className="border-b text-sm no-underline text-foreground/60 pb-[0px] transition-all duration-500 ease-in-out hover:border-current"
               onClick={(e) => handleClick(e, item.url)}
             >
               {item.title}
