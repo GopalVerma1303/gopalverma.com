@@ -5,6 +5,9 @@ import { useRouter } from "next/navigation";
 import type { TableOfContents } from "@/lib/toc";
 import { useMounted } from "@/lib/use-mounted";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { HiOutlineMenuAlt1 } from "react-icons/hi";
+import { motion, AnimatePresence } from "framer-motion";
 
 interface TocProps {
   toc: TableOfContents;
@@ -41,17 +44,51 @@ export function TableOfContents({ toc }: TocProps) {
 
   const activeHeading = useActiveItem(itemIds);
   const mounted = useMounted();
+  const [isVisible, setIsVisible] = useState(false);
 
   if (!toc?.items || !mounted) {
     return null;
   }
 
   return (
-    <div className="space-y-5 my-10">
-      <h2 className="mt-10 scroll-m-20 pb-1 text-2xl font-semibold tracking-tight first:mt-0 border-b">
-        Table Of Contents
-      </h2>
-      <Tree tree={refinedToc} activeItem={activeHeading} />
+    <div className="relative">
+      <Button
+        variant="outline"
+        size="icon"
+        className="xl:fixed xl:left-7 xl:top-20 z-50 border-none bg-transparent hover:bg-transparent transition-all duration-300 ease-in-out mb-4 xl:mb-0 p-0 flex  justify-start items-center"
+        onClick={() => setIsVisible(!isVisible)}
+        aria-label="Toggle Table of Contents"
+      >
+        <HiOutlineMenuAlt1
+          className={`h-[23px] w-[23px] transition-all duration-300 ease-in-out ${
+            !isVisible ? "text-foreground/30" : "text-foreground/50"
+          }`}
+        />
+      </Button>
+      <AnimatePresence>
+        {isVisible && (
+          <motion.nav
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.7, ease: "easeInOut" }}
+            className="xl:fixed xl:left-4 xl:top-28 z-50 w-full xl:w-64 xl:p-3 shadow-lg rounded-lg bg-transparent backdrop-blur-xl xl:mb-0 overflow-hidden"
+            aria-label="Table of Contents"
+          >
+            <motion.div
+              initial={{ height: 0 }}
+              animate={{ height: "auto" }}
+              exit={{ height: 0 }}
+              transition={{ duration: 0.7, ease: "easeInOut" }}
+              className="xl:!h-auto"
+            >
+              <div className="max-h-[calc(100vh-8rem)] pb-12 overflow-y-auto ">
+                <Tree tree={refinedToc} activeItem={activeHeading} />
+              </div>
+            </motion.div>
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
@@ -117,10 +154,10 @@ function Tree({ tree, level = 1, activeItem }: TreeProps) {
     <ul className={cn("list-none ml-0", { "pl-4": level !== 1 })}>
       {tree.items.map((item, index) => {
         return (
-          <li key={index} className={cn("mt-0 pt-2")}>
+          <li key={index} className={cn("mt-0 pt-1")}>
             <a
               href={item.url}
-              className=" border-b text-md no-underline text-foreground pb-[1px] transition-all duration-500 ease-in-out hover:border-current"
+              className=" border-b text-sm no-underline text-foreground/50 pb-[0px] transition-all duration-500 ease-in-out hover:border-current"
               // className={cn(
               //   "inline-block no-underline transition-colors hover:text-foreground text-sm",
               //   item.url === `#${activeItem}`
