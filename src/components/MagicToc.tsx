@@ -79,7 +79,7 @@ export function TableOfContents({ toc }: TocProps) {
               initial={{ height: 0 }}
               animate={{ height: "auto" }}
               exit={{ height: 0 }}
-              transition={{ duration: 0.7, ease: "easeInOut" }}
+              transition={{ duration: 0.5, ease: "easeInOut" }}
               className="xl:!h-auto"
             >
               <div className="max-h-[calc(100vh-8rem)] pb-12 overflow-y-auto ">
