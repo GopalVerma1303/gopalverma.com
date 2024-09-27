@@ -59,8 +59,16 @@
     scrollbar-color: hsl(var(--border)) transparent;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-normal;
   }
+  /* body { */
+  /*   @apply bg-background text-foreground font-normal; */
+  /* } */
+  /* @media (min-width: 768px) { */
+  /*   body { */
+  /*     @apply font-medium; */
+  /*   } */
+  /* } */
   /* New styles for all <a> tags */
   .prose a,
   .prose-like-link {
