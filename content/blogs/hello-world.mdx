@@ -83,4 +83,33 @@ Here's a sentence with a footnote.[^1]
 
 This page showcases various MDX components and syntax. Happy MDX parsing!
 
+## Random Code Demo
+
+```js
+for (const el of enterElements) {
+  el.classList.add('transition-enter')
+  el.classList.add('transition-enter-from')
+}
+
+// Replace the children of the container with
+// elements from the new code
+container.replaceChildren(...newChildren)
+// Force layout reflow
+forceReflow()
+
+for (const el of enterElements) {
+  el.classList.remove('transition-enter-from')
+  el.classList.add('transition-enter-to')
+}
+
+// Here the transition starts
+// from `.transition-enter-from` to `.transition-enter-to`
+
+for (const el of enterElements) {
+  // Transition Finished
+  el.addEventListener('transitionend', () => {
+    el.classList.remove('transition-enter-to')
+  })
+}
+```
 

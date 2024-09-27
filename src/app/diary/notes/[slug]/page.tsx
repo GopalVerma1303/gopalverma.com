@@ -61,7 +61,7 @@ export default async function NotePage({ params }: NotePageProps) {
           {note.publishedAt && (
             <time
               dateTime={note.publishedAt}
-              className="block text-muted-foreground/60 font-semibold "
+              className="block text-muted-foreground/60 font-bold"
             >
               {formatDate(note.publishedAt)} &middot; {note.duration} &middot;{" "}
               {note.subject}

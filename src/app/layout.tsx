@@ -4,7 +4,12 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { Inter as FontSans, Roboto_Condensed } from "next/font/google";
+import {
+  Inter as FontSans,
+  Roboto_Condensed,
+  DM_Mono,
+  Fira_Code,
+} from "next/font/google";
 import "./globals.css";
 import Footer from "@/components/footer";
 import NextTopLoader from "nextjs-toploader";
@@ -12,22 +17,29 @@ import { Anton } from "next/font/google";
 import DynamicWidth from "@/components/DynamicWidth";
 
 const fontAnton = Anton({
-  weight: "400",
+  weight: ["400"],
   subsets: ["latin"],
   display: "swap",
   variable: "--font-anton",
 });
 
 const fontRoboto = Roboto_Condensed({
-  weight: ["400"],
+  weight: ["500"],
   subsets: ["latin"],
   display: "swap",
   variable: "--font-roboto",
 });
 
 const fontSans = FontSans({
+  weight: ["500", "600", "700", "800", "900"],
   subsets: ["latin"],
   variable: "--font-sans",
+});
+
+const fontDMMono = DM_Mono({
+  subsets: ["latin"],
+  weight: ["300", "400", "500"],
+  variable: "--font-dm-mono",
 });
 
 export const metadata: Metadata = {
@@ -95,6 +107,7 @@ export default function RootLayout({
           fontSans.variable,
           fontAnton.variable,
           fontRoboto.variable,
+          fontDMMono.variable,
         )}
       >
         <ThemeProvider attribute="class" defaultTheme="dark">

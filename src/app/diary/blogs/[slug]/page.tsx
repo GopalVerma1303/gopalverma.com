@@ -62,7 +62,7 @@ export default async function PostPage({ params }: PostPageProps) {
           {post.publishedAt && (
             <time
               dateTime={post.publishedAt}
-              className="block text-muted-foreground/60 font-semibold"
+              className="block text-muted-foreground/60 font-bold"
             >
               {formatDate(post.publishedAt)} &middot; {post.duration}
             </time>

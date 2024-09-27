@@ -29,6 +29,7 @@ const config = {
         sans: ["var(--font-sans)", ...fontFamily.sans],
         anton: ["var(--font-anton)", ...fontFamily.sans],
         roboto: ["var(--font-roboto)", ...fontFamily.sans],
+        mono: ["var(--font-dm-mono)", ...fontFamily.mono],
       },
       colors: {
         border: "hsl(var(--border))",

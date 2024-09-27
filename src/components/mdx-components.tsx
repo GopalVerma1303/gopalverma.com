@@ -114,18 +114,21 @@ const components = {
     <ul className={cn("my-6 ml-6 list-disc", className)} {...props} />
   ),
   ol: ({ className, ...props }) => (
-    <ol
-      className={cn("my-6 ml-6 list-decimal text-muted-foreground", className)}
-      {...props}
-    />
+    <ol className={cn("my-6 ml-6 list-decimal ", className)} {...props} />
   ),
   li: ({ className, ...props }) => (
-    <li className={cn("mt-2 text-muted-foreground", className)} {...props} />
+    <li
+      className={cn(
+        "leading-7 text-muted-foreground [&:not(:first-child)]:mt-6 ",
+        className,
+      )}
+      {...props}
+    />
   ),
   blockquote: ({ className, ...props }) => (
     <blockquote
       className={cn(
-        "mt-6 border-l-2 pl-6 italic [&>*]:text-muted-foreground/70",
+        "mt-6 border-l-4 pl-6 italic [&>*]:text-muted-foreground/70",
         className,
       )}
       {...props}
@@ -182,10 +185,7 @@ const components = {
   ),
   code: ({ className, ...props }: React.HTMLAttributes<HTMLElement>) => (
     <code
-      className={cn(
-        "relative text-foreground rounded font-mono text-sm",
-        className,
-      )}
+      className={cn("relative text-foreground rounded text-sm", className)}
       {...props}
     />
   ),
