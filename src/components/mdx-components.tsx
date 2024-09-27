@@ -1,4 +1,5 @@
 //@ts-nocheck
+"use client";
 
 import * as React from "react";
 import Image from "next/image";
@@ -9,60 +10,78 @@ import { MdxCard } from "@/components/mdx-card";
 import BlurFade from "@/components/magicui/blur-fade";
 import { CalCom } from "@/components/CalCom";
 
+const createHeaderComponent = (
+  tag: "h1" | "h2" | "h3" | "h4" | "h5" | "h6",
+  baseClassName: string,
+) => {
+  const HeaderComponent = ({
+    className,
+    ...props
+  }: React.HTMLAttributes<HTMLHeadingElement>) => {
+    const [isHovered, setIsHovered] = React.useState(false);
+    const Tag = tag;
+    const id =
+      props.id || props.children?.toString().toLowerCase().replace(/\s+/g, "-");
+
+    const handleClick = (e: React.MouseEvent) => {
+      e.preventDefault();
+      const element = document.getElementById(id as string);
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth" });
+        window.history.pushState(null, "", `#${id}`);
+      }
+    };
+
+    return (
+      <Tag
+        id={id}
+        className={cn(baseClassName, className, "group relative")}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+        {...props}
+      >
+        <a
+          href={`#${id}`}
+          onClick={handleClick}
+          className={cn(
+            "absolute -left-5 text-muted-foreground opacity-0 transition-opacity no-underline",
+            isHovered && "opacity-100",
+          )}
+          aria-hidden="true"
+        >
+          #
+        </a>
+        {props.children}
+      </Tag>
+    );
+  };
+  return HeaderComponent;
+};
+
 const components = {
-  h1: ({ className, ...props }) => (
-    <h1
-      className={cn(
-        "mt-2 scroll-m-20 text-4xl font-extrabold tracking-tight",
-        className,
-      )}
-      {...props}
-    />
+  h1: createHeaderComponent(
+    "h1",
+    "mt-2 scroll-m-20 text-4xl font-extrabold tracking-tight",
   ),
-  h2: ({ className, ...props }) => (
-    <h2
-      className={cn(
-        "mt-10 scroll-m-20 pb-1 text-2xl font-extrabold tracking-tight first:mt-0",
-        className,
-      )}
-      {...props}
-    />
+  h2: createHeaderComponent(
+    "h2",
+    "mt-10 scroll-m-20 pb-1 text-2xl font-extrabold tracking-tight first:mt-0",
   ),
-  h3: ({ className, ...props }) => (
-    <h3
-      className={cn(
-        "mt-8 scroll-m-20 text-xl font-semibold tracking-tight",
-        className,
-      )}
-      {...props}
-    />
+  h3: createHeaderComponent(
+    "h3",
+    "mt-8 scroll-m-20 text-xl font-semibold tracking-tight",
   ),
-  h4: ({ className, ...props }) => (
-    <h4
-      className={cn(
-        "mt-8 scroll-m-20 text-lg font-semibold tracking-tight",
-        className,
-      )}
-      {...props}
-    />
+  h4: createHeaderComponent(
+    "h4",
+    "mt-8 scroll-m-20 text-lg font-semibold tracking-tight",
   ),
-  h5: ({ className, ...props }) => (
-    <h5
-      className={cn(
-        "mt-8 scroll-m-20 text-md font-semibold tracking-tight",
-        className,
-      )}
-      {...props}
-    />
+  h5: createHeaderComponent(
+    "h5",
+    "mt-8 scroll-m-20 text-md font-semibold tracking-tight",
   ),
-  h6: ({ className, ...props }) => (
-    <h6
-      className={cn(
-        "mt-8 scroll-m-20 text-base font-semibold tracking-tight",
-        className,
-      )}
-      {...props}
-    />
+  h6: createHeaderComponent(
+    "h6",
+    "mt-8 scroll-m-20 text-base font-semibold tracking-tight",
   ),
   a: ({ className, ...props }) => (
     <a
@@ -109,7 +128,6 @@ const components = {
       {...props}
     />
   ),
-
   ul: ({ className, ...props }) => (
     <ul className={cn("my-6 ml-6 list-disc", className)} {...props} />
   ),
@@ -159,7 +177,7 @@ const components = {
   th: ({ className, ...props }) => (
     <th
       className={cn(
-        " px-4 py-2 border-b text-sm text-foreground text-left font-bold [&[align=center]]:text-center [&[align=right]]:text-right",
+        "px-4 py-2 border-b text-sm text-foreground text-left font-bold [&[align=center]]:text-center [&[align=right]]:text-right",
         className,
       )}
       {...props}
