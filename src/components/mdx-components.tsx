@@ -67,7 +67,7 @@ const components = {
   a: ({ className, ...props }) => (
     <a
       className={cn(
-        "font-medium border-b no-underline text-foreground pb-[1px] transition-all duration-500 ease-in-out hover:border-current",
+        "border-b no-underline text-foreground pb-[1px] transition-all duration-500 ease-in-out hover:border-current",
         className,
       )}
       {...props}
@@ -128,7 +128,7 @@ const components = {
   blockquote: ({ className, ...props }) => (
     <blockquote
       className={cn(
-        "mt-6 border-l-4 pl-6 italic [&>*]:text-muted-foreground/70",
+        "mt-6 border-l-4 pl-6 [&>*]:text-muted-foreground/80",
         className,
       )}
       {...props}
