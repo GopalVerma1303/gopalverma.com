@@ -32,11 +32,11 @@ export function TableOfContentsClient({ toc, itemIds }: TocClientProps) {
     >
       <Button
         size="icon"
-        className="xl:fixed absolute -mt-10 xl:mt-0 xl:left-[31px] xl:top-24 z-50 border-none bg-transparent hover:bg-transparent transition-all duration-300 ease-in-out xl:mb-0 p-0 flex  justify-start items-center shadow-none xl:w-[300px] xl:h-full items-start"
+        className="xl:fixed absolute -mt-10 xl:mt-0 xl:left-[31px] xl:top-24 z-50 border-none bg-transparent hover:bg-transparent transition-all duration-300 ease-in-out xl:mb-0 p-0 flex  justify-start shadow-none xl:w-[300px] xl:h-full items-start rounded-none cursor-default"
         onClick={() => setIsVisible(!isVisible)}
         aria-label="Toggle Table of Contents"
       >
-        <BlurFade delay={0} yOffset={0}>
+        <BlurFade delay={0} yOffset={0} className="hover:cursor-pointer">
           <HiOutlineMenuAlt1
             className={`-ml-[2.5px] h-[23px] w-[23px] transition-all duration-300 ease-in-out ${
               !isVisible ? "text-foreground/25" : "text-foreground/60"
@@ -51,7 +51,7 @@ export function TableOfContentsClient({ toc, itemIds }: TocClientProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.5, ease: "easeInOut" }}
-            className="xl:fixed xl:left-[18px] xl:top-[118px] z-50 w-full xl:w-64 xl:p-3 rounded-lg bg-transparent backdrop-blur-xl xl:mb-0 overflow-hidden"
+            className="xl:fixed xl:left-[18px] xl:top-[118px] z-50 w-full xl:w-64 xl:p-3 rounded-lg bg-transparent backdrop-blur-xl xl:mb-0 overflow-hidden "
             aria-label="Table of Contents"
           >
             <motion.div
