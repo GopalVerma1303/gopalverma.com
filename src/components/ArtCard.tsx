@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback } from "react";
+import React, { useCallback, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { RiMapPin2Fill } from "react-icons/ri";
@@ -25,12 +25,32 @@ interface ArtCardProps {
   onItemClick: (index: number) => void;
 }
 
+const shimmer = (w: number, h: number) => `
+<svg width="${w}" height="${h}" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <linearGradient id="g">
+      <stop stop-color="#333" offset="20%" />
+      <stop stop-color="#222" offset="50%" />
+      <stop stop-color="#333" offset="70%" />
+    </linearGradient>
+  </defs>
+  <rect width="${w}" height="${h}" fill="#333" />
+  <rect id="r" width="${w}" height="${h}" fill="url(#g)" />
+  <animate xlink:href="#r" attributeName="x" from="-${w}" to="${w}" dur="1s" repeatCount="indefinite"  />
+</svg>`;
+
+const toBase64 = (str: string) =>
+  typeof window === "undefined"
+    ? Buffer.from(str).toString("base64")
+    : window.btoa(str);
+
 export default function ArtCard({
   item,
   index,
   isActive,
   onItemClick,
 }: ArtCardProps) {
+  const [imageLoaded, setImageLoaded] = useState(false);
   const formattedDate = format(parseISO(item.date), "MMM yyyy");
 
   const handleItemClick = useCallback(() => {
@@ -47,9 +67,12 @@ export default function ArtCard({
           src={`/arts/${item.imgUrl}.png`}
           alt={item.name}
           fill
-          className={`object-cover transition-transform ease-in-out duration-500 ${
+          className={`object-cover transition-all ease-in-out duration-500 ${
             isActive ? "scale-105" : "scale-100"
-          }`}
+          } ${imageLoaded ? "opacity-100" : "opacity-0"}`}
+          onLoadingComplete={() => setImageLoaded(true)}
+          placeholder="blur"
+          blurDataURL={`data:image/svg+xml;base64,${toBase64(shimmer(700, 475))}`}
         />
       </div>
 
