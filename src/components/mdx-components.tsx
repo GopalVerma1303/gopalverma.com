@@ -161,7 +161,7 @@ const components = {
     <img className={cn("rounded-md border", className)} alt={alt} {...props} />
   ),
   hr: ({ ...props }) => (
-    <hr className="my-4 w-[100px] mx-auto md:my-8" {...props} />
+    <hr className="my-4 w-[50px] mx-auto md:my-8" {...props} />
   ),
   table: ({ className, ...props }: React.HTMLAttributes<HTMLTableElement>) => (
     <div className="my-6 w-full overflow-y-auto">
