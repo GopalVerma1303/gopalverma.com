@@ -24,7 +24,7 @@ const fontAnton = Anton({
 });
 
 const fontRoboto = Roboto_Condensed({
-  weight: ["400", "500"],
+  weight: ["400"],
   subsets: ["latin"],
   display: "swap",
   variable: "--font-roboto",

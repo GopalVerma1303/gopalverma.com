@@ -71,7 +71,7 @@ export default function ArtCard({
               <h3 className="text-foreground leading-[0.9] text-md font-bold">
                 {item.name}
               </h3>
-              <p className="text-sm font-semibold text-muted-foreground mt-1">
+              <p className="text-sm font-medium text-muted-foreground mt-1">
                 {item.desc}
               </p>
               <div className="flex flex-col mt-8 gap-1 text-muted-foreground">

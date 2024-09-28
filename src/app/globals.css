@@ -110,7 +110,7 @@ pre [data-line] {
   @apply px-4;
 }
 code {
-  @apply text-sm md:text-base !leading-normal rounded px-1 font-bold break-words;
+  @apply text-sm md:text-base !leading-normal rounded px-1 break-words;
   &::before,
   &::after {
     content: "`";
