@@ -26,7 +26,7 @@ import Link from "next/link";
 import Markdown from "react-markdown";
 import BrandLink from "@/components/BrandLink";
 
-const BLUR_FADE_DELAY = 0.04;
+const BLUR_FADE_DELAY = 0;
 
 export const metadata = {
   title: "Gopal Verma",
