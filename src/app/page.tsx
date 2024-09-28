@@ -39,12 +39,15 @@ export default function Page() {
         <div className="mx-auto w-full max-w-2xl space-y-8">
           <div className="gap-2 flex justify-between items-center">
             <div className="flex-col flex flex-1 space-y-9">
-              <BlurFadeText
-                delay={BLUR_FADE_DELAY}
-                className="text-4xl font-extrabold tracking-tight"
-                yOffset={8}
-                text={`${DATA.name}`}
-              />
+              <h1 className="text-4xl font-extrabold tracking-tight">
+                {DATA.name}
+              </h1>
+              {/* <BlurFadeText */}
+              {/*   delay={BLUR_FADE_DELAY} */}
+              {/*   className="text-4xl font-extrabold tracking-tight" */}
+              {/*   yOffset={8} */}
+              {/*   text={`${DATA.name}`} */}
+              {/* /> */}
               <BlurFade delay={BLUR_FADE_DELAY * 2}>
                 <Markdown className="prose max-w-full text-pretty font-sans text-muted-foreground dark:prose-invert">
                   {DATA.mdDescription}
