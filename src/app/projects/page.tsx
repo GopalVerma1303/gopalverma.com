@@ -75,7 +75,7 @@ export default async function ProjectsPage({ params }: PostPageProps) {
         </div>
       </section>
       {post.projects.map((category, categoryIndex) => (
-        <BlurFade delay={BLUR_FADE_DELAY} key={categoryIndex} duration={0.5}>
+        <BlurFade key={categoryIndex}>
           <div key={category.name} className="relative my-40">
             <p className="overflow-hidden overscroll-none text-[100px] leading-[0.95] font-semibold font-anton opacity-[7%] absolute -inset-y-[130px] -inset-x-[24px]">
               {category.category}

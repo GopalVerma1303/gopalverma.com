@@ -113,7 +113,7 @@ const components = {
   em: ({ className, ...props }) => (
     <em
       className={cn(
-        "text-muted-foreground [&:not(:first-child)]:mt-6",
+        "text-muted-foreground/70 [&:not(:first-child)]:mt-6",
         className,
       )}
       {...props}

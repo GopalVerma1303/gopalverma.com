@@ -60,7 +60,7 @@ export default function Navbar() {
     <>
       <Link href="/" className="xl:fixed absolute top-[26.5px] left-6 z-50">
         <Avatar className="size-8 border rounded-full bg-foreground">
-          <BlurFade duration={0.5} yOffset={0}>
+          <BlurFade yOffset={0}>
             <AvatarImage alt={"Gopal Verma"} src={"/me-icon.png"} />
             {/* <AvatarFallback>{"GV"}</AvatarFallback> */}
           </BlurFade>
