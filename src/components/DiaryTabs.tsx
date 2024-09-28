@@ -29,7 +29,14 @@ const LinkItem: React.FC<LinkItemProps> = ({ href, label, isActive }) => {
 export default function DiaryTabs() {
   const pathname = usePathname();
 
-  const activeTab = pathname.startsWith("/diary/blogs") ? "blogs" : "notes";
+  // Show tabs only on main blog and notes pages
+  const showTabs = pathname === "/diary/blogs" || pathname === "/diary/notes";
+
+  if (!showTabs) {
+    return null;
+  }
+
+  const activeTab = pathname === "/diary/blogs" ? "blogs" : "notes";
 
   return (
     <nav className="flex md:flex-row flex-col gap-x-4 mb-16">
