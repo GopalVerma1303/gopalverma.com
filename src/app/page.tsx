@@ -39,7 +39,7 @@ export default function Page() {
         <div className="mx-auto w-full max-w-2xl space-y-8">
           <div className="gap-2 flex justify-between items-center">
             <div className="flex-col flex flex-1 space-y-9">
-              <h1 className="text-4xl font-extrabold tracking-tight">
+              <h1 className="mb-2 -mt-2 text-4xl font-extrabold tracking-tight">
                 {DATA.name}
               </h1>
               {/* <BlurFadeText */}

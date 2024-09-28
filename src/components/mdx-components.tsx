@@ -222,7 +222,7 @@ export function Mdx({ code }: MdxProps) {
 
   return (
     <div className="mdx">
-      <BlurFade duration={0.5} delay={0.04}>
+      <BlurFade>
         <Component components={components} />
       </BlurFade>
     </div>
