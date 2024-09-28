@@ -29,14 +29,6 @@ const LinkItem: React.FC<LinkItemProps> = ({ href, label, isActive }) => {
 export default function DiaryTabs() {
   const pathname = usePathname();
 
-  // Determine if the tabs should be displayed
-  const showTabs =
-    pathname.startsWith("/diary/blogs") || pathname.startsWith("/diary/notes");
-
-  if (!showTabs) {
-    return null;
-  }
-
   const activeTab = pathname.startsWith("/diary/blogs") ? "blogs" : "notes";
 
   return (
