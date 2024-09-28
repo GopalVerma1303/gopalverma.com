@@ -75,28 +75,24 @@ export default async function ProjectsPage({ params }: PostPageProps) {
         </div>
       </section>
       {post.projects.map((category, categoryIndex) => (
-        <div key={category.name} className="relative my-40">
-          <BlurFade delay={BLUR_FADE_DELAY}>
+        <BlurFade delay={BLUR_FADE_DELAY} key={categoryIndex} duration={0.5}>
+          <div key={category.name} className="relative my-40">
             <p className="overflow-hidden overscroll-none text-[100px] leading-[0.95] font-semibold font-anton opacity-[7%] absolute -inset-y-[130px] -inset-x-[24px]">
               {category.category}
             </p>
-          </BlurFade>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-12">
-            {category.items.map((project, projectIndex) => (
-              <BlurFade
-                delay={
-                  BLUR_FADE_DELAY * 2 +
-                  (categoryIndex * category.items.length + projectIndex) * 0.05
-                }
-                key={project.name}
-                className="flex justify-center items-center flex-col"
-              >
-                <ProjectRow project={project} />
-              </BlurFade>
-            ))}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-12">
+              {category.items.map((project, projectIndex) => (
+                <div
+                  key={project.name}
+                  className="flex justify-center items-center flex-col"
+                >
+                  <ProjectRow project={project} />
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
+        </BlurFade>
       ))}
     </section>
   );

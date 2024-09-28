@@ -39,25 +39,28 @@ export default function NotePage() {
     <section className="space-y-16">
       {Object.entries(postsBySubject).map(
         ([subject, subjectPosts], subjectIndex) => (
-          <BlurFade key={subject} delay={subjectIndex * 0.5}>
-            <div className="relative">
-              <BlurFade delay={BLUR_FADE_DELAY * 2}>
-                <h2 className="text-2xl font-semibold mb-8 relative z-10 border-b tracking-tight">
-                  {subject}
-                </h2>
-              </BlurFade>
-              <div className="space-y-4">
-                {subjectPosts.map((post, postIndex) => (
-                  <BlurFade
-                    key={post.slug}
-                    delay={BLUR_FADE_DELAY * 2 + postIndex * 0.05}
-                  >
-                    <NoteRow page={post} />
-                  </BlurFade>
-                ))}
-              </div>
+          <div key={subject} className="relative">
+            <BlurFade delay={BLUR_FADE_DELAY * 2 + subjectIndex * 0.05}>
+              <h2 className="text-2xl font-semibold mb-8 relative z-10 border-b tracking-tight">
+                {subject}
+              </h2>
+              {/* <div className="overflow-hidden overscroll-none text-[100px] leading-[0.95] font-semibold font-anton opacity-[5%] absolute -top-12 -left-4 -right-4"> */}
+              {/*   {subject} */}
+              {/* </div> */}
+            </BlurFade>
+            <div className="space-y-4">
+              {subjectPosts.map((post, postIndex) => (
+                <BlurFade
+                  key={post.slug}
+                  delay={
+                    BLUR_FADE_DELAY * 2 + subjectIndex * 0.05 + postIndex * 0.02
+                  }
+                >
+                  <NoteRow page={post} />
+                </BlurFade>
+              ))}
             </div>
-          </BlurFade>
+          </div>
         ),
       )}
     </section>
