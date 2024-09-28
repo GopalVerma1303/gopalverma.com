@@ -37,20 +37,25 @@ export default async function BlogPage() {
 
   return (
     <section>
-      {years.map((year) => (
-        <div key={year} className="relative mt-40">
-          <GhostLabel
-            blurFadeDuration={BLUR_FADE_DELAY * 10}
-            text={year.toString()}
-          />
-          <div className="space-y-4">
-            {blogsByYear[year].map((post, id) => (
-              <BlurFade delay={BLUR_FADE_DELAY * 2 + id * 0.05} key={post.slug}>
-                <BlogRow page={post} />
-              </BlurFade>
-            ))}
+      {years.map((year, yearIndex) => (
+        <BlurFade key={year} delay={yearIndex * 0.5}>
+          <div className="relative mt-40">
+            <GhostLabel
+              blurFadeDuration={BLUR_FADE_DELAY * 10}
+              text={year.toString()}
+            />
+            <div className="space-y-4">
+              {blogsByYear[year].map((post, id) => (
+                <BlurFade
+                  delay={BLUR_FADE_DELAY * 2 + id * 0.05}
+                  key={post.slug}
+                >
+                  <BlogRow page={post} />
+                </BlurFade>
+              ))}
+            </div>
           </div>
-        </div>
+        </BlurFade>
       ))}
     </section>
   );
