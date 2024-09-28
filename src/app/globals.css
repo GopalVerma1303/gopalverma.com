@@ -152,3 +152,34 @@ code {
 ::selection {
   background: #8884;
 }
+
+@keyframes slide-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mdx > * {
+    --enter-stage: 0;
+    --enter-step: 90ms;
+    --enter-initial: 0ms;
+    animation: slide-enter 0.8s both 1;
+    animation-delay: calc(
+      var(--enter-initial) + var(--enter-stage) * var(--enter-step)
+    );
+  }
+
+  .mdx > * {
+    animation-delay: calc(
+      var(--enter-initial) + (var(--animation-order, 0) / 2) * var(--enter-step)
+    );
+  }
+}

@@ -9,6 +9,7 @@ import { Callout } from "@/components/callout";
 import { MdxCard } from "@/components/mdx-card";
 import BlurFade from "@/components/magicui/blur-fade";
 import { CalCom } from "@/components/CalCom";
+import { MdxWrapper } from "@/components/mdx-wrapper";
 
 const createHeaderComponent = (
   tag: "h1" | "h2" | "h3" | "h4" | "h5" | "h6",
@@ -219,10 +220,8 @@ export function Mdx({ code }: MdxProps) {
   const Component = useMDXComponent(code);
 
   return (
-    <div className="mdx">
-      <BlurFade>
-        <Component components={components} />
-      </BlurFade>
-    </div>
+    <MdxWrapper>
+      <Component components={components} />
+    </MdxWrapper>
   );
 }

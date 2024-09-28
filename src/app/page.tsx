@@ -26,10 +26,11 @@ import Link from "next/link";
 import Markdown from "react-markdown";
 import BrandLink from "@/components/BrandLink";
 
-const BLUR_FADE_DELAY = 0;
+const BLUR_FADE_DELAY = 0.09;
 
 export const metadata = {
   title: "Gopal Verma",
+  description: "Gopal Verma's Personal",
 };
 
 export default function Page() {
@@ -48,7 +49,7 @@ export default function Page() {
               {/*   yOffset={8} */}
               {/*   text={`${DATA.name}`} */}
               {/* /> */}
-              <BlurFade delay={BLUR_FADE_DELAY * 2}>
+              <BlurFade delay={BLUR_FADE_DELAY * 1}>
                 <Markdown className="prose max-w-full text-pretty font-sans text-muted-foreground dark:prose-invert">
                   {DATA.mdDescription}
                 </Markdown>
@@ -58,7 +59,7 @@ export default function Page() {
         </div>
       </section>
       <section id="current">
-        <BlurFade delay={BLUR_FADE_DELAY * 3}>
+        <BlurFade delay={BLUR_FADE_DELAY * 2}>
           <div className="prose max-w-full text-pretty font-sans text-muted-foreground dark:prose-invert flex flex-col gap-1">
             {DATA["current"].map((item, index) => (
               <div key={index} className="flex flex-wrap items-center">
@@ -80,21 +81,21 @@ export default function Page() {
       </section>
 
       <section id="about-projects">
-        <BlurFade delay={BLUR_FADE_DELAY * 4}>
+        <BlurFade delay={BLUR_FADE_DELAY * 3}>
           <Markdown className="prose max-w-full text-pretty font-sans text-muted-foreground dark:prose-invert">
             {DATA["about-projects"]}
           </Markdown>
         </BlurFade>
       </section>
       <section id="about-diary">
-        <BlurFade delay={BLUR_FADE_DELAY * 5}>
+        <BlurFade delay={BLUR_FADE_DELAY * 4}>
           <Markdown className="prose max-w-full text-pretty font-sans text-muted-foreground dark:prose-invert">
             {DATA["about-diary"]}
           </Markdown>
         </BlurFade>
       </section>
       <section id="about-hobbies">
-        <BlurFade delay={BLUR_FADE_DELAY * 6}>
+        <BlurFade delay={BLUR_FADE_DELAY * 5}>
           <Markdown className="prose max-w-full text-pretty font-sans text-muted-foreground dark:prose-invert">
             {DATA["about-hobbies"]}
           </Markdown>
@@ -102,7 +103,7 @@ export default function Page() {
       </section>
 
       <section id="about-gears">
-        <BlurFade delay={BLUR_FADE_DELAY * 7}>
+        <BlurFade delay={BLUR_FADE_DELAY * 6}>
           <Markdown className="prose max-w-full text-pretty font-sans text-muted-foreground dark:prose-invert">
             {DATA["about-gears"]}
           </Markdown>
@@ -110,26 +111,26 @@ export default function Page() {
       </section>
 
       <section id="separator">
-        <BlurFade delay={BLUR_FADE_DELAY * 8}>
+        <BlurFade delay={BLUR_FADE_DELAY * 7}>
           <hr className="my-2 w-[50px] mx-auto"></hr>
         </BlurFade>
       </section>
 
       <section id="timeline">
-        <BlurFade delay={BLUR_FADE_DELAY * 8}>
+        <BlurFade delay={BLUR_FADE_DELAY * 7}>
           <p className="text-muted-foreground pb-2">Bio</p>
           <Timeline events={DATA.timeline} />
         </BlurFade>
       </section>
 
       <section id="separator">
-        <BlurFade delay={BLUR_FADE_DELAY * 9}>
+        <BlurFade delay={BLUR_FADE_DELAY * 8}>
           <hr className="my-2 w-[50px] mx-auto"></hr>
         </BlurFade>
       </section>
 
       <section id="find-me-on">
-        <BlurFade delay={BLUR_FADE_DELAY * 9}>
+        <BlurFade delay={BLUR_FADE_DELAY * 8}>
           <p className="text-muted-foreground pb-2">Find me on</p>
           <p className="flex gap-2 flex-wrap">
             <Link
@@ -205,12 +206,12 @@ export default function Page() {
         </BlurFade>
       </section>
       <section id="separator">
-        <BlurFade delay={BLUR_FADE_DELAY * 10}>
+        <BlurFade delay={BLUR_FADE_DELAY * 9}>
           <hr className="my-2 w-[50px] mx-auto"></hr>
         </BlurFade>
       </section>
       <section id="thankyou">
-        <BlurFade delay={BLUR_FADE_DELAY * 10}>
+        <BlurFade delay={BLUR_FADE_DELAY * 9}>
           <Markdown className="prose max-w-full text-pretty font-sans text-muted-foreground dark:prose-invert">
             {DATA["thankyou"]}
           </Markdown>

@@ -4,8 +4,8 @@ import BlurFade from "@/components/magicui/blur-fade";
 
 const Footer: React.FC = () => {
   return (
-    <footer className="mt-10 mb-6 prose m-auto ">
-      <BlurFade delay={0.04}>
+    <footer className="mt-10 mx-auto mb-6 w-full max-w-2xl ">
+      <BlurFade delay={0.09}>
         <div className="flex flex-col gap-8">
           <GoBack />
           <span className="text-sm text-muted-foreground/50">
