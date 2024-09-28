@@ -1,7 +1,8 @@
-//@ts-nocheck
+"use client";
+
 import React from "react";
 import Link from "next/link";
-import { headers } from "next/headers";
+import { usePathname } from "next/navigation";
 
 interface LinkItemProps {
   href: string;
@@ -9,11 +10,7 @@ interface LinkItemProps {
   isActive: boolean;
 }
 
-const LinkItem: React.FC<LinkItemProps> = ({
-  href,
-  label,
-  isActive,
-}: LinkItemProps) => {
+const LinkItem: React.FC<LinkItemProps> = ({ href, label, isActive }) => {
   return (
     <Link href={href} className="w-fit">
       <p
@@ -30,19 +27,20 @@ const LinkItem: React.FC<LinkItemProps> = ({
 };
 
 export default function DiaryTabs() {
-  const headersList = headers();
-  const pathname = headersList.get("x-invoke-path") || "";
-  const activeTab = pathname.includes("blogs") ? "blogs" : "notes";
+  const pathname = usePathname();
 
   // Determine if the tabs should be displayed
-  const showTabs = pathname === "/diary/blogs" || pathname === "/diary/notes";
+  const showTabs =
+    pathname.startsWith("/diary/blogs") || pathname.startsWith("/diary/notes");
 
   if (!showTabs) {
     return null;
   }
 
+  const activeTab = pathname.startsWith("/diary/blogs") ? "blogs" : "notes";
+
   return (
-    <nav className="flex md:flex-row flex-col gap-x-4 mb-16 ">
+    <nav className="flex md:flex-row flex-col gap-x-4 mb-16">
       <LinkItem
         href="/diary/blogs"
         label="Blogs"
