@@ -10,12 +10,11 @@ import { formatDate } from "@/lib/utils";
 import GhostLabel from "@/components/GhostLabel";
 import BlogRow from "@/components/BlogRow";
 import { generatePageMetadata } from "@/lib/metadata";
+import { MdxWrapper } from "@/components/mdx-wrapper";
 
 export async function generateMetadata(): Promise<Metadata> {
   return generatePageMetadata("Blogs", "Blog posts by me", "blogs");
 }
-
-const BLUR_FADE_DELAY = 0.04;
 
 export default async function BlogPage() {
   const posts = allBlogs
@@ -36,27 +35,19 @@ export default async function BlogPage() {
   const years = Object.keys(blogsByYear).sort((a, b) => b.localeCompare(a));
 
   return (
-    <section>
-      {years.map((year, yearIndex) => (
-        <div key={yearIndex} className="relative mt-40">
-          <GhostLabel
-            blurFadeDelay={BLUR_FADE_DELAY * 2 + yearIndex * 0.05}
-            text={year.toString()}
-          />
-          <div className="space-y-4">
-            {blogsByYear[year].map((post, postIndex) => (
-              <BlurFade
-                delay={
-                  BLUR_FADE_DELAY * 2 + yearIndex * 0.05 + postIndex * 0.02
-                }
-                key={post.slug}
-              >
-                <BlogRow page={post} />
-              </BlurFade>
-            ))}
+    <MdxWrapper>
+      <section>
+        {years.map((year, yearIndex) => (
+          <div key={yearIndex} className="relative mt-40">
+            <GhostLabel text={year.toString()} />
+            <div className="space-y-4">
+              {blogsByYear[year].map((post, postIndex) => (
+                <BlogRow key={postIndex} page={post} />
+              ))}
+            </div>
           </div>
-        </div>
-      ))}
-    </section>
+        ))}
+      </section>
+    </MdxWrapper>
   );
 }

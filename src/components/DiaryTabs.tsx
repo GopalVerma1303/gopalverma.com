@@ -1,8 +1,7 @@
-"use client";
-
-import React, { useEffect, useState } from "react";
+//@ts-nocheck
+import React from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { headers } from "next/headers";
 
 interface LinkItemProps {
   href: string;
@@ -31,23 +30,9 @@ const LinkItem: React.FC<LinkItemProps> = ({
 };
 
 export default function DiaryTabs() {
-  const pathname = usePathname();
-  const router = useRouter();
-  const [isLoading, setIsLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (pathname === "/diary") {
-      router.push("/diary/blogs");
-    } else {
-      setActiveTab(pathname.includes("blogs") ? "blogs" : "notes");
-      setIsLoading(false);
-    }
-  }, [pathname, router]);
-
-  if (isLoading) {
-    return null; // or a loading spinner
-  }
+  const headersList = headers();
+  const pathname = headersList.get("x-invoke-path") || "";
+  const activeTab = pathname.includes("blogs") ? "blogs" : "notes";
 
   // Determine if the tabs should be displayed
   const showTabs = pathname === "/diary/blogs" || pathname === "/diary/notes";

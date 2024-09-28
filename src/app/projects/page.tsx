@@ -9,6 +9,7 @@ import React from "react";
 import GhostLabel from "@/components/GhostLabel";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { generatePageMetadata } from "@/lib/metadata";
+import { MdxWrapper } from "@/components/mdx-wrapper";
 
 export async function generateMetadata(): Promise<Metadata> {
   return generatePageMetadata(
@@ -72,8 +73,8 @@ export default async function ProjectsPage({ params }: PostPageProps) {
           <hr className=" my-3 h-0.5 w-[100px] border-t-0 bg-border "></hr>
         </div>
       </section>
-      {post.projects.map((category, categoryIndex) => (
-        <BlurFade key={categoryIndex}>
+      <MdxWrapper>
+        {post.projects.map((category, categoryIndex) => (
           <div key={category.name} className="relative my-40">
             <p className="overflow-hidden overscroll-none text-[100px] leading-[0.95] font-semibold font-anton opacity-[7%] absolute -inset-y-[130px] -inset-x-[24px]">
               {category.category}
@@ -90,8 +91,8 @@ export default async function ProjectsPage({ params }: PostPageProps) {
               ))}
             </div>
           </div>
-        </BlurFade>
-      ))}
+        ))}
+      </MdxWrapper>
     </section>
   );
 }

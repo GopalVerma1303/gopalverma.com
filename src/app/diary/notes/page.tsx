@@ -3,6 +3,7 @@ import { allNotes } from "contentlayer/generated";
 import React from "react";
 import NoteRow from "@/components/NoteRow";
 import { generatePageMetadata } from "@/lib/metadata";
+import { MdxWrapper } from "@/components/mdx-wrapper";
 
 export async function generateMetadata() {
   return generatePageMetadata("Notes", "I like to learn", "notes");
@@ -36,33 +37,23 @@ export default function NotePage() {
   // Remove the unused postsByPublishedAt
 
   return (
-    <section className="space-y-16">
-      {Object.entries(postsBySubject).map(
-        ([subject, subjectPosts], subjectIndex) => (
-          <div key={subject} className="relative">
-            <BlurFade delay={BLUR_FADE_DELAY * 2 + subjectIndex * 0.05}>
+    <MdxWrapper>
+      <section className="space-y-16">
+        {Object.entries(postsBySubject).map(
+          ([subject, subjectPosts], subjectIndex) => (
+            <div key={subject} className="relative">
               <h2 className="text-2xl font-semibold mb-8 relative z-10 border-b tracking-tight">
                 {subject}
               </h2>
-              {/* <div className="overflow-hidden overscroll-none text-[100px] leading-[0.95] font-semibold font-anton opacity-[5%] absolute -top-12 -left-4 -right-4"> */}
-              {/*   {subject} */}
-              {/* </div> */}
-            </BlurFade>
-            <div className="space-y-4">
-              {subjectPosts.map((post, postIndex) => (
-                <BlurFade
-                  key={post.slug}
-                  delay={
-                    BLUR_FADE_DELAY * 2 + subjectIndex * 0.05 + postIndex * 0.02
-                  }
-                >
-                  <NoteRow page={post} />
-                </BlurFade>
-              ))}
+              <div className="space-y-4">
+                {subjectPosts.map((post, postIndex) => (
+                  <NoteRow key={post._id} page={post} />
+                ))}
+              </div>
             </div>
-          </div>
-        ),
-      )}
-    </section>
+          ),
+        )}
+      </section>
+    </MdxWrapper>
   );
 }

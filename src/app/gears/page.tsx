@@ -2,10 +2,7 @@ import { notFound } from "next/navigation";
 import { allGears } from "contentlayer/generated";
 import React from "react";
 import { Mdx } from "@/components/mdx-components";
-import Image from "next/image";
-import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import BlurFade from "@/components/magicui/blur-fade";
-import Link from "next/link";
 import { Metadata } from "next";
 import { generatePageMetadata } from "@/lib/metadata";
 import GearCard from "@/components/GearCard";
@@ -35,33 +32,6 @@ async function getPostFromParams(slug: string) {
   const post = allGears.find((post) => post._id === "gears.mdx");
   return post || null;
 }
-
-// function GearCard({ item }: { item: GearItem }) {
-//   return (
-//     <Link href={item.link} target="_blank">
-//       <Card className="overflow-hidden">
-//         <CardContent className="p-0">
-//           <div className="relative w-full pt-[52.63%]">
-//             {" "}
-//             {/* 4:3 aspect ratio */}
-//             <Image
-//               src={item.imgUrl}
-//               alt={item.name}
-//               fill
-//               className="object-cover rounded-lg border"
-//             />
-//           </div>
-//         </CardContent>
-//         <CardFooter className="flex flex-col items-center p-4">
-//           <h3 className="font-semibold text-lg">{item.name}</h3>
-//           <p className="text-sm text-muted-foreground">{item.category}</p>
-//         </CardFooter>
-//       </Card>
-//     </Link>
-//   );
-// }
-
-const BLUR_FADE_DELAY = 0.2;
 
 export default async function PostPage({ params }: PostPageProps) {
   const post = await getPostFromParams(params.slug);
