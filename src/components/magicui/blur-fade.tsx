@@ -24,7 +24,7 @@ const BlurFade = ({
   variant,
   duration = 0.6,
   delay = 0,
-  yOffset = 7,
+  yOffset = 6,
   inView = false,
   inViewMargin = "-50px",
   blur = "6px",

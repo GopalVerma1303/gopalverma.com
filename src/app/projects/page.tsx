@@ -18,8 +18,6 @@ export async function generateMetadata(): Promise<Metadata> {
   );
 }
 
-const BLUR_FADE_DELAY = 0.04;
-
 function ProjectRow({ project }) {
   return (
     <Link
