@@ -136,7 +136,7 @@ function Tree({ tree, level = 1, activeItem }: TreeProps) {
           <li key={index} className={cn("mt-0 pb-[2px]")}>
             <a
               href={item.url}
-              className="border-b text-[13px] no-underline text-foreground/50 pb-[0px] transition-all duration-500 ease-in-out hover:border-current"
+              className="border-b text-[13px] no-underline text-muted-foreground pb-[0px] transition-all duration-500 ease-in-out hover:border-current"
               onClick={(e) => handleClick(e, item.url)}
             >
               {item.title}
