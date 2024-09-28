@@ -220,7 +220,10 @@ export default makeSource({
       [
         rehypePrettyCode,
         {
-          theme: "vitesse-dark",
+          theme: {
+            dark: "vitesse-dark",
+            light: "vitesse-light",
+          },
           onVisitLine(node) {
             // Prevent lines from collapsing in `display: grid` mode, and allow empty
             // lines to be copy/pasted

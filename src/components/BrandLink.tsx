@@ -13,7 +13,7 @@ const BrandLink: React.FC<BrandLinkProps> = ({ name, link, logo }) => {
     <Link
       href={link}
       target="_blank"
-      className="inline-flex items-center align-middle gap-[5px] font-roboto rounded-sm px-[6px] text-muted-foreground/80 hover:text-foreground !border-none bg-foreground/10 hover:bg-foreground/15"
+      className="inline-flex items-center align-middle gap-[5px] font-roboto rounded-sm px-[6px] text-muted-foreground/80 hover:text-muted-foreground !border-none bg-foreground/[6%] hover:bg-foreground/[12%]"
     >
       <Avatar className="size-[18px] flex justify-center items-center rounded-sm">
         <AvatarImage src={logo} />

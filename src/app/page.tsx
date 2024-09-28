@@ -111,9 +111,7 @@ export default function Page() {
 
       <section id="separator">
         <BlurFade delay={BLUR_FADE_DELAY * 8}>
-          <div className="flex justify-center">
-            <hr className=" my-3 h-0.5 w-[50px] border-t-0 bg-neutral-100 dark:bg-white/10"></hr>
-          </div>
+          <hr className="my-2 w-[50px] mx-auto"></hr>
         </BlurFade>
       </section>
 
@@ -126,9 +124,7 @@ export default function Page() {
 
       <section id="separator">
         <BlurFade delay={BLUR_FADE_DELAY * 9}>
-          <div className="flex justify-center">
-            <hr className=" my-3 h-0.5 w-[50px] border-t-0 bg-neutral-100 dark:bg-white/10"></hr>
-          </div>
+          <hr className="my-2 w-[50px] mx-auto"></hr>
         </BlurFade>
       </section>
 
@@ -210,9 +206,7 @@ export default function Page() {
       </section>
       <section id="separator">
         <BlurFade delay={BLUR_FADE_DELAY * 10}>
-          <div className="flex justify-center">
-            <hr className=" my-3 h-0.5 w-[50px] border-t-0 bg-neutral-100 dark:bg-white/10"></hr>
-          </div>
+          <hr className="my-2 w-[50px] mx-auto"></hr>
         </BlurFade>
       </section>
       <section id="thankyou">

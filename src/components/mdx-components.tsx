@@ -160,9 +160,7 @@ const components = {
     // eslint-disable-next-line @next/next/no-img-element
     <img className={cn("rounded-md border", className)} alt={alt} {...props} />
   ),
-  hr: ({ ...props }) => (
-    <hr className="my-4 w-[50px] mx-auto md:my-8" {...props} />
-  ),
+  hr: ({ ...props }) => <hr className="my-2 w-[50px] mx-auto" {...props} />,
   table: ({ className, ...props }: React.HTMLAttributes<HTMLTableElement>) => (
     <div className="my-6 w-full overflow-y-auto">
       <table className={cn("w-full", className)} {...props} />
@@ -195,7 +193,7 @@ const components = {
   pre: ({ className, ...props }) => (
     <pre
       className={cn(
-        "mb-4 mt-6 overflow-x-auto rounded-lg border py-4 px-0",
+        "mb-4 mt-6 overflow-x-auto rounded-lg border py-4 px-0 dark:bg-[#121212]",
         className,
       )}
       {...props}
