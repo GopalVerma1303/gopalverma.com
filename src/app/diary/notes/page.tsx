@@ -45,11 +45,12 @@ export default function NotePage() {
     <section>
       {subjects.map((subject, subjectIndex) => (
         <BlurFade key={subject} delay={subjectIndex * BLUR_FADE_DELAY}>
-          <div className="relative mt-32">
-            <GhostLabel
-              text={subject}
-              blurFadeDelay={subjectIndex * BLUR_FADE_DELAY}
-            />
+          <div className="relative mt-20">
+            <BlurFade delay={subjectIndex * BLUR_FADE_DELAY}>
+              <h2 className="text-2xl font-semibold mb-8 relative z-10 border-b tracking-tight">
+                {subject}
+              </h2>
+            </BlurFade>
             <div className="space-y-4">
               {postsBySubject[subject].map((post, postIndex) => (
                 <BlurFade

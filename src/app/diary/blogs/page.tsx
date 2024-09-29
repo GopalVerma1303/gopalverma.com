@@ -38,7 +38,7 @@ export default async function BlogPage() {
     <section>
       {years.map((year, yearIndex) => (
         <BlurFade key={yearIndex} delay={yearIndex * 0.2}>
-          <div className="relative mt-32">
+          <div className="relative mt-36">
             <GhostLabel
               text={year.toString()}
               blurFadeDelay={yearIndex * 0.2}
