@@ -88,7 +88,7 @@ export default function ArtCard({
               stiffness: 200,
               damping: 23,
             }}
-            className="absolute left-1/2 bottom-[0.5rem] transform -translate-x-1/2 rounded-[14px] p-[1rem] w-[95%] flex flex-col gap-[0.5rem] justify-start items-start bg-background/70 bg-opacity-70 backdrop-blur-xl"
+            className="absolute left-1/2 bottom-[0.5rem] transform -translate-x-1/2 rounded-[14px] p-[1rem] w-[95%] flex flex-col gap-[0.5rem] justify-start items-start bg-background/70 backdrop-blur-xl"
           >
             <div className="flex flex-col w-full">
               <h3 className="text-foreground leading-[0.9] text-md font-bold">

@@ -61,7 +61,7 @@ export function TableOfContentsClient({ toc, itemIds }: TocClientProps) {
               transition={{ duration: 0.5, ease: "easeInOut" }}
               className="xl:!h-auto"
             >
-              <div className="xl:max-h-[calc(100vh-9rem)] xl:pb-4 pb-11 overflow-y-auto ">
+              <div className="xl:max-h-[calc(100vh-9rem)] xl:pb-4 pb-5 overflow-y-auto ">
                 <Tree tree={toc} activeItem={activeHeading} />
               </div>
             </motion.div>
