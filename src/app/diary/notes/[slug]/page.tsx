@@ -5,10 +5,8 @@ import React from "react";
 import { Mdx } from "@/components/mdx-components";
 import { formatDate } from "@/lib/utils";
 import { generateMetadata as genMeta } from "@/lib/metadata";
-import { TOC } from "@/components/TOC";
 import { TableOfContents } from "@/components/MagicToc";
 import { getTableOfContents } from "@/lib/toc";
-import BlurFade from "@/components/magicui/blur-fade";
 
 interface NotePageProps {
   params: {
@@ -65,23 +63,10 @@ export default async function NotePage({ params }: NotePageProps) {
             >
               {formatDate(note.publishedAt)} &middot; {note.duration} &middot;{" "}
               {note.subject}
-              {/*   <span key={tag}> */}
-              {/*     <span className="text-muted-foreground/30">#</span> */}
-              {/*     {tag}{" "} */}
-              {/*   </span> */}
-              {/* )) || ""} */}
             </time>
           )}
         </div>
       </div>
-      {/* <BlurFade> */}
-      {/*   <p className="leading-7 text-muted-foreground [&:not(:first-child)]:mt-6"> */}
-      {/*     {note.summary} */}
-      {/*   </p> */}
-      {/* </BlurFade> */}
-      {/* <BlurFade> */}
-      {/*   <TableOfContents toc={toc} /> */}
-      {/* </BlurFade> */}
       <Mdx code={note.body.code} />
     </article>
   );

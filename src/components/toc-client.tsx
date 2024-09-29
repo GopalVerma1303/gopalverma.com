@@ -8,7 +8,6 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { HiOutlineMenuAlt1 } from "react-icons/hi";
 import { motion, AnimatePresence } from "framer-motion";
-import BlurFade from "@/components/magicui/blur-fade";
 
 interface TocClientProps {
   toc: TableOfContents;
@@ -36,13 +35,11 @@ export function TableOfContentsClient({ toc, itemIds }: TocClientProps) {
         onClick={() => setIsVisible(!isVisible)}
         aria-label="Toggle Table of Contents"
       >
-        <BlurFade yOffset={0} className="hover:cursor-pointer">
-          <HiOutlineMenuAlt1
-            className={`-ml-[2.5px] h-[23px] w-[23px] transition-all duration-300 ease-in-out ${
-              !isVisible ? "text-foreground/25" : "text-foreground/60"
-            }`}
-          />
-        </BlurFade>
+        <HiOutlineMenuAlt1
+          className={`-ml-[2.5px] h-[23px] w-[23px] transition-all duration-300 ease-in-out hover:cursor-pointer ${
+            !isVisible ? "text-foreground/0" : "text-foreground/60"
+          }`}
+        />
       </Button>
       <AnimatePresence>
         {isVisible && (
