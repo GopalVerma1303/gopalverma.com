@@ -57,7 +57,7 @@ export default async function PostPage({ params }: PostPageProps) {
       </section>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
         {post.items.map((item: GearItem, index: number) => (
-          <BlurFade key={index}>
+          <BlurFade key={index} delay={index * 0.09}>
             <GearCard key={index} item={item} />
           </BlurFade>
         ))}

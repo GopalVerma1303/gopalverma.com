@@ -34,20 +34,22 @@ export default async function BlogPage() {
 
   const years = Object.keys(blogsByYear).sort((a, b) => b.localeCompare(a));
 
+  const BLUR_FADE_DELAY = 0.3;
+
   return (
     <section>
       {years.map((year, yearIndex) => (
-        <BlurFade key={yearIndex} delay={yearIndex * 0.2}>
+        <BlurFade key={yearIndex} delay={yearIndex * BLUR_FADE_DELAY}>
           <div className="relative mt-36">
             <GhostLabel
               text={year.toString()}
-              blurFadeDelay={yearIndex * 0.2}
+              blurFadeDelay={yearIndex * BLUR_FADE_DELAY}
             />
             <div className="space-y-4">
               {blogsByYear[year].map((post, postIndex) => (
                 <BlurFade
                   key={postIndex}
-                  delay={yearIndex * 0.2 + (postIndex + 1) * 0.1}
+                  delay={yearIndex * BLUR_FADE_DELAY + (postIndex + 1) * 0.1}
                 >
                   <BlogRow page={post} />
                 </BlurFade>

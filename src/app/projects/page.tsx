@@ -57,7 +57,7 @@ async function getPostFromParams(slug: string) {
 
 export default async function ProjectsPage({ params }: PostPageProps) {
   const post = await getPostFromParams(params.slug);
-
+  const BLUR_FADE_DELAY = 0.3;
   return (
     <section className="mx-auto h-full min-h-screen">
       <div className="space-y-2 mb-8 flex flex-col justify-center items-center">
@@ -73,30 +73,30 @@ export default async function ProjectsPage({ params }: PostPageProps) {
           <hr className=" my-3 h-0.5 w-[100px] border-t-0 bg-border "></hr>
         </div>
       </section>
-      <MdxWrapper>
-        {post.projects.map((category, categoryIndex) => (
-          <BlurFade key={category.name} delay={categoryIndex * 0.3}>
-            <div className="relative my-40">
-              <p className="overflow-hidden overscroll-none text-[100px] leading-[0.95] font-semibold font-anton opacity-[6%] absolute -inset-y-[130px] -inset-x-[24px]">
-                {category.category}
-              </p>
+      {post.projects.map((category, categoryIndex) => (
+        <BlurFade key={category.name} delay={categoryIndex * BLUR_FADE_DELAY}>
+          <div className="relative my-40">
+            <p className="overflow-hidden overscroll-none text-[100px] leading-[0.95] font-semibold font-anton opacity-[6%] absolute -inset-y-[130px] -inset-x-[24px]">
+              {category.category}
+            </p>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-12">
-                {category.items.map((project, projectIndex) => (
-                  <BlurFade
-                    key={project.name}
-                    delay={categoryIndex * 0.3 + (projectIndex + 1) * 0.1}
-                  >
-                    <div className="flex justify-center items-center flex-col">
-                      <ProjectRow project={project} />
-                    </div>
-                  </BlurFade>
-                ))}
-              </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-12">
+              {category.items.map((project, projectIndex) => (
+                <BlurFade
+                  key={project.name}
+                  delay={
+                    categoryIndex * BLUR_FADE_DELAY + (projectIndex + 1) * 0.1
+                  }
+                >
+                  <div className="flex justify-center items-center flex-col">
+                    <ProjectRow project={project} />
+                  </div>
+                </BlurFade>
+              ))}
             </div>
-          </BlurFade>
-        ))}
-      </MdxWrapper>
+          </div>
+        </BlurFade>
+      ))}
     </section>
   );
 }
