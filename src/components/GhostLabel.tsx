@@ -3,17 +3,19 @@ import BlurFade from "@/components/magicui/blur-fade";
 
 type GhostLabelProps = {
   text: string;
-  blurFadeDuration: number;
+  blurFadeDelay: number;
 };
 
 const GhostLabel: React.FC<GhostLabelProps> = ({
   text,
-  blurFadeDuration,
+  blurFadeDelay,
 }: GhostLabelProps) => {
   return (
-    <p className="absolute -inset-y-[130px] -inset-x-[24px]  md:-inset-x-[50px] flex text-[150px] font-bold -z-0 opacity-[7%] font-anton">
-      {text}
-    </p>
+    <BlurFade delay={blurFadeDelay}>
+      <p className="absolute -inset-y-[75px] -inset-x-[24px]  md:-inset-x-[35px] flex text-[100px] font-semibold -z-0 opacity-[6%] font-anton">
+        {text}
+      </p>
+    </BlurFade>
   );
 };
 

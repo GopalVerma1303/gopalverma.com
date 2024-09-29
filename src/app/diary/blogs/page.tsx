@@ -35,19 +35,27 @@ export default async function BlogPage() {
   const years = Object.keys(blogsByYear).sort((a, b) => b.localeCompare(a));
 
   return (
-    <MdxWrapper>
-      <section>
-        {years.map((year, yearIndex) => (
-          <div key={yearIndex} className="relative mt-40">
-            <GhostLabel text={year.toString()} />
+    <section>
+      {years.map((year, yearIndex) => (
+        <BlurFade key={yearIndex} delay={yearIndex * 0.2}>
+          <div className="relative mt-32">
+            <GhostLabel
+              text={year.toString()}
+              blurFadeDelay={yearIndex * 0.2}
+            />
             <div className="space-y-4">
               {blogsByYear[year].map((post, postIndex) => (
-                <BlogRow key={postIndex} page={post} />
+                <BlurFade
+                  key={postIndex}
+                  delay={yearIndex * 0.2 + (postIndex + 1) * 0.1}
+                >
+                  <BlogRow page={post} />
+                </BlurFade>
               ))}
             </div>
           </div>
-        ))}
-      </section>
-    </MdxWrapper>
+        </BlurFade>
+      ))}
+    </section>
   );
 }

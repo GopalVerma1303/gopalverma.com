@@ -22,7 +22,7 @@ const BlurFade = ({
   children,
   className,
   variant,
-  duration = 0.5,
+  duration = 0.6,
   delay = 0.09,
   yOffset = 6,
   inView = false,

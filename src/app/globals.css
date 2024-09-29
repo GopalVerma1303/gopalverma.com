@@ -58,15 +58,6 @@
   body {
     @apply bg-background text-foreground font-normal;
   }
-  /* body { */
-  /*   @apply bg-background text-foreground font-normal; */
-  /* } */
-  /* @media (min-width: 768px) { */
-  /*   body { */
-  /*     @apply font-medium; */
-  /*   } */
-  /* } */
-  /* New styles for all <a> tags */
   .prose a,
   .prose-like-link {
     @apply border-b no-underline pb-[1px] transition-all duration-500 ease-in-out;
@@ -153,7 +144,7 @@ code {
 @keyframes slide-enter {
   0% {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(14px);
     filter: blur(6px);
   }
   100% {
@@ -166,7 +157,7 @@ code {
 @media (prefers-reduced-motion: no-preference) {
   .mdx > * {
     --enter-stage: 0;
-    --enter-step: 90ms;
+    --enter-step: 200ms;
     --enter-initial: 0ms;
     animation: slide-enter 0.8s both 1;
     animation-delay: calc(

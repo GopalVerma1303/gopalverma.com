@@ -75,22 +75,26 @@ export default async function ProjectsPage({ params }: PostPageProps) {
       </section>
       <MdxWrapper>
         {post.projects.map((category, categoryIndex) => (
-          <div key={category.name} className="relative my-40">
-            <p className="overflow-hidden overscroll-none text-[100px] leading-[0.95] font-semibold font-anton opacity-[7%] absolute -inset-y-[130px] -inset-x-[24px]">
-              {category.category}
-            </p>
+          <BlurFade key={category.name} delay={categoryIndex * 0.3}>
+            <div className="relative my-40">
+              <p className="overflow-hidden overscroll-none text-[100px] leading-[0.95] font-semibold font-anton opacity-[7%] absolute -inset-y-[130px] -inset-x-[24px]">
+                {category.category}
+              </p>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-12">
-              {category.items.map((project, projectIndex) => (
-                <div
-                  key={project.name}
-                  className="flex justify-center items-center flex-col"
-                >
-                  <ProjectRow project={project} />
-                </div>
-              ))}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-12">
+                {category.items.map((project, projectIndex) => (
+                  <BlurFade
+                    key={project.name}
+                    delay={categoryIndex * 0.3 + (projectIndex + 1) * 0.1}
+                  >
+                    <div className="flex justify-center items-center flex-col">
+                      <ProjectRow project={project} />
+                    </div>
+                  </BlurFade>
+                ))}
+              </div>
             </div>
-          </div>
+          </BlurFade>
         ))}
       </MdxWrapper>
     </section>
