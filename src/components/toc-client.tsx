@@ -36,7 +36,7 @@ export function TableOfContentsClient({ toc, itemIds }: TocClientProps) {
         onClick={() => setIsVisible(!isVisible)}
         aria-label="Toggle Table of Contents"
       >
-        <BlurFade yOffset={0} className="hover:cursor-pointer">
+        <BlurFade delay={0} yOffset={0} className="hover:cursor-pointer">
           <HiOutlineMenuAlt1
             className={`-ml-[2.5px] h-[23px] w-[23px] transition-all duration-300 ease-in-out ${
               !isVisible ? "text-foreground/25" : "text-foreground/60"
