@@ -7,9 +7,11 @@ import { useMDXComponent } from "next-contentlayer/hooks";
 import { cn } from "@/lib/utils";
 import { Callout } from "@/components/callout";
 import { MdxCard } from "@/components/mdx-card";
-import BlurFade from "@/components/magicui/blur-fade";
 import { CalCom } from "@/components/CalCom";
 import { MdxWrapper } from "@/components/mdx-wrapper";
+import BrandLink from "@/components/BrandLink";
+import Timeline from "@/components/Timeline";
+import SocialLink from "@/components/SocialLink";
 
 const createHeaderComponent = (
   tag: "h1" | "h2" | "h3" | "h4" | "h5" | "h6",
@@ -129,6 +131,9 @@ const components = {
       {...props}
     />
   ),
+  br: ({ className, ...props }) => (
+    <br className={cn(className, "my-6")} {...props} />
+  ),
   ul: ({ className, ...props }) => (
     <ul className={cn("my-6 ml-6 list-disc", className)} {...props} />
   ),
@@ -161,7 +166,9 @@ const components = {
     // eslint-disable-next-line @next/next/no-img-element
     <img className={cn("rounded-md border", className)} alt={alt} {...props} />
   ),
-  hr: ({ ...props }) => <hr className="my-2 w-[50px] mx-auto" {...props} />,
+  hr: ({ ...props }) => (
+    <hr className="my-8 h-px w-[50px] mx-auto border-0 bg-border" {...props} />
+  ),
   table: ({ className, ...props }: React.HTMLAttributes<HTMLTableElement>) => (
     <div className="my-6 w-full overflow-y-auto">
       <table className={cn("w-full", className)} {...props} />
@@ -210,6 +217,9 @@ const components = {
   Image,
   Callout,
   Card: MdxCard,
+  BrandLink,
+  Timeline,
+  SocialLink,
 };
 
 interface MdxProps {
