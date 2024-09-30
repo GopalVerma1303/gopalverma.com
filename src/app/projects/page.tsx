@@ -85,7 +85,7 @@ export default async function ProjectsPage({ params }: PostPageProps) {
                 <BlurFade
                   key={project.name}
                   delay={
-                    categoryIndex * BLUR_FADE_DELAY + (projectIndex + 1) * 0.1
+                    categoryIndex * BLUR_FADE_DELAY + (projectIndex + 1) * 0.05
                   }
                 >
                   <div className="flex justify-center items-center flex-col">

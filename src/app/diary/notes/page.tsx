@@ -55,7 +55,9 @@ export default function NotePage() {
               {postsBySubject[subject].map((post, postIndex) => (
                 <BlurFade
                   key={post._id}
-                  delay={subjectIndex * BLUR_FADE_DELAY + (postIndex + 1) * 0.1}
+                  delay={
+                    subjectIndex * BLUR_FADE_DELAY + (postIndex + 1) * 0.05
+                  }
                 >
                   <NoteRow page={post} />
                 </BlurFade>

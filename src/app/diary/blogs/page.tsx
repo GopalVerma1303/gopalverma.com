@@ -49,7 +49,7 @@ export default async function BlogPage() {
               {blogsByYear[year].map((post, postIndex) => (
                 <BlurFade
                   key={postIndex}
-                  delay={yearIndex * BLUR_FADE_DELAY + (postIndex + 1) * 0.1}
+                  delay={yearIndex * BLUR_FADE_DELAY + (postIndex + 1) * 0.05}
                 >
                   <BlogRow page={post} />
                 </BlurFade>
