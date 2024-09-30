@@ -7,7 +7,7 @@ import GhostLabel from "@/components/GhostLabel";
 import BlogRow from "@/components/BlogRow";
 import { generatePageMetadata } from "@/lib/metadata";
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata() {
   return generatePageMetadata("Blogs", "Blog posts by me", "blogs");
 }
 
@@ -34,22 +34,21 @@ export default async function BlogPage() {
       {years.map((year, yearIndex) => (
         <div
           key={year}
-          className="relative mt-36"
-          style={{ "--animation-order": yearIndex * 2 }}
+          className="relative mt-36 slide-enter"
+          style={{ "--enter-stage": yearIndex * 2 }}
         >
           <GhostLabel
             text={year.toString()}
             className="mdx"
-            style={{ "--animation-order": yearIndex * 2 }}
+            style={{ "--enter-stage": yearIndex * 2 }}
           />
           <div className="space-y-4">
             {blogsByYear[year].map((post, postIndex) => (
-              <div
+              <BlogRow
                 key={post.id}
-                style={{ "--animation-order": yearIndex * 2 + postIndex + 2 }}
-              >
-                <BlogRow page={post} />
-              </div>
+                page={post}
+                index={yearIndex * 2 + postIndex + 2}
+              />
             ))}
           </div>
         </div>

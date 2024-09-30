@@ -1,26 +1,6 @@
 //@ts-nocheck
-"use client";
-
-import { useEffect, useRef } from "react";
+import React from "react";
 
 export function MdxWrapper({ children }) {
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (containerRef.current) {
-      const elements = containerRef.current.children;
-      Array.from(elements).forEach((el, index) => {
-        (el as HTMLElement).style.setProperty(
-          "--animation-order",
-          index.toString(),
-        );
-      });
-    }
-  }, [children]);
-
-  return (
-    <div ref={containerRef} className="mdx">
-      {children}
-    </div>
-  );
+  return <div className="slide-enter-content">{children}</div>;
 }

@@ -1,15 +1,21 @@
+//@ts-nocheck
+
 import Link from "next/link";
 import { format, parseISO } from "date-fns";
 
-// @ts-ignore
-export default function BlogRow({ page }) {
+export default function BlogRow({ page, index }) {
   const formattedDate = format(parseISO(page.publishedAt), "MMM dd");
 
   return (
     <Link
       href={`/diary/${page.slug}`}
-      style={{ color: "inherit", textDecoration: "none" }}
-      className="group flex flex-col md:flex-row items-start md:items-center gap-[4px] md:gap-[12px] w-full opacity-70 hover:opacity-100 transition-opacity duration-300 ease-in-out relative"
+      style={{
+        color: "inherit",
+        textDecoration: "none",
+        "--enter-stage": index,
+        "--enter-step": "60ms",
+      }}
+      className="group flex flex-col md:flex-row items-start md:items-center gap-[4px] md:gap-[12px] w-full opacity-70 hover:opacity-100 transition-opacity duration-300 ease-in-out relative slide-enter"
     >
       <div className="flex gap-[5px] items-center">
         <p className="text-lg ">{page.title}</p>
