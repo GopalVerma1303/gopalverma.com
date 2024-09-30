@@ -1,3 +1,5 @@
+//@ts-nocheck
+
 import { allBlogs } from "contentlayer/generated";
 import { compareDesc } from "date-fns";
 import React from "react";

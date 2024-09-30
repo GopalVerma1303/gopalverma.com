@@ -145,12 +145,10 @@ code {
   0% {
     opacity: 0;
     transform: translateY(14px);
-    filter: blur(6px);
   }
   100% {
     opacity: 1;
     transform: translateY(0);
-    filter: blur(0);
   }
 }
 
@@ -171,6 +169,15 @@ code {
 /*     ); */
 /*   } */
 /* } */
+
+@keyframes blur-fade-still {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
 
 @keyframes blur-fade-in {
   0% {
@@ -200,6 +207,12 @@ code {
     );
   }
 }
+
+.blur-fade-still {
+  animation: blur-fade-still 1s both;
+}
+
+/* Optional: Add this if you want to disable the animation for users who prefer reduced motion */
 
 /* Optional: Add this if you want to disable the animation for users who prefer reduced motion */
 @media (prefers-reduced-motion: reduce) {
