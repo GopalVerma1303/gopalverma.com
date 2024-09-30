@@ -4,7 +4,21 @@ import { NextRequest } from "next/server";
 export const runtime = "edge";
 
 export async function GET(req: NextRequest) {
-  const { searchParams } = new URL(req.url);
+  const { searchParams, pathname } = new URL(req.url);
+
+  // Check if it's the root page
+  if (pathname === "/") {
+    // Return the static image for the root page
+    return new Response(null, {
+      status: 307, // Temporary Redirect
+      headers: {
+        Location: "/og.jpg",
+        "Cache-Control": "public, max-age=31536000, immutable",
+      },
+    });
+  }
+
+  // For other pages, continue with dynamic OG image generation
   const title = searchParams.get("title") || "Default Title";
 
   const font = await fetch(

@@ -6,7 +6,22 @@ import { Metadata } from "next";
 import { generatePageMetadata } from "@/lib/metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return generatePageMetadata("Gopal Verma", "Gopal Verma's Portfolio", "home");
+  return {
+    ...generatePageMetadata("Gopal Verma", "Gopal Verma's Portfolio", "home"),
+    openGraph: {
+      images: [
+        {
+          url: "/og.jpg", // This is the static image for the root page
+          width: 1200,
+          height: 630,
+          alt: "Gopal Verma",
+        },
+      ],
+    },
+    twitter: {
+      images: ["/og.jpg"], // Also update Twitter card image
+    },
+  };
 }
 
 async function getPostFromParams() {
