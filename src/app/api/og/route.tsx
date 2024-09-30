@@ -7,7 +7,6 @@ export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
   const title = searchParams.get("title") || "Default Title";
 
-  // Load the font
   const font = await fetch(
     new URL("./Inter-Regular.ttf", import.meta.url),
   ).then((res) => res.arrayBuffer());

@@ -14,7 +14,6 @@ interface ArtItem {
   imgUrl: string;
   date: string;
   loc: string;
-  gears: string[];
   shotOn: string;
 }
 

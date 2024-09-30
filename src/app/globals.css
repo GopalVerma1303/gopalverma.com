@@ -175,7 +175,7 @@ code {
 @keyframes blur-fade-in {
   0% {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(10px);
   }
   100% {
     opacity: 1;
@@ -186,9 +186,9 @@ code {
 @media (prefers-reduced-motion: no-preference) {
   .mdx > * {
     --enter-stage: 0;
-    --enter-step: 200ms;
+    --enter-step: 90ms;
     --enter-initial: 0ms;
-    animation: blur-fade-in 0.6s both 1;
+    animation: blur-fade-in 1s both 1;
     animation-delay: calc(
       var(--enter-initial) + var(--enter-stage) * var(--enter-step)
     );
