@@ -42,7 +42,10 @@ export default async function PostPage({ params }: PostPageProps) {
 
   return (
     <article className="mx-auto h-full min-h-screen">
-      <div className="space-y-2 mb-8 flex flex-col justify-center items-center">
+      <div
+        className="space-y-2 mb-8 flex flex-col justify-center items-center"
+        style={{ "--enter-stage": 0 } as React.CSSProperties}
+      >
         <h1 className="text-4xl font-extrabold tracking-tight">{post.title}</h1>
         {post.description && (
           <p className="text-xl text-muted-foreground text-center">
@@ -50,19 +53,37 @@ export default async function PostPage({ params }: PostPageProps) {
           </p>
         )}
       </div>
-      <section id="separator">
+      <section
+        id="separator"
+        className="slide-enter"
+        style={{ "--enter-stage": 1 } as React.CSSProperties}
+      >
         <div className="flex justify-center">
-          <hr className=" my-3 h-0.5 w-[100px] border-t-0 bg-border "></hr>
+          <hr className="my-3 h-0.5 w-[100px] border-t-0 bg-border"></hr>
         </div>
       </section>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12 mdx">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
         {post.items.map((item: GearItem, index: number) => (
-          <div key={index} style={{ "--animation-order": index }}>
+          <div
+            key={index}
+            className="slide-enter"
+            style={
+              {
+                "--enter-stage": index + 2,
+                "--enter-step": "60ms",
+              } as React.CSSProperties
+            }
+          >
             <GearCard item={item} />
           </div>
         ))}
       </div>
-      <div className="mt-12">
+      <div
+        className="mt-12 slide-enter"
+        style={
+          { "--enter-stage": post.items.length + 2 } as React.CSSProperties
+        }
+      >
         <Mdx code={post.body.code} />
       </div>
     </article>

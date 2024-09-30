@@ -14,12 +14,16 @@ export async function generateMetadata(): Promise<Metadata> {
   );
 }
 
-function ProjectRow({ project }) {
+function ProjectRow({ project, index }) {
   return (
     <Link
       href={project.link}
       target="_blank"
       rel="noopener noreferrer"
+      style={{
+        "--enter-stage": index,
+        "--enter-step": "60ms",
+      }}
       className="group flex items-center space-x-[18px] w-full opacity-70 hover:opacity-100 transition-opacity duration-300 relative"
     >
       <Avatar className="size-14 rounded-md ">
@@ -67,16 +71,16 @@ export default async function ProjectsPage({ params }: PostPageProps) {
           <hr className=" my-3 h-0.5 w-[100px] border-t-0 bg-border "></hr>
         </div>
       </section>
-      <div className="mdx">
+      <div className="mdx slide-enter">
         {post.projects.map((category, categoryIndex) => (
           <div
             key={category.name}
             className="relative my-40"
-            style={{ "--animation-order": categoryIndex * 2 }}
+            style={{ "--enter-stage": categoryIndex * 2 }}
           >
             <p
               className="overflow-hidden overscroll-none text-[100px] leading-[0.95] font-semibold font-anton opacity-[6%] absolute -inset-y-[130px] -inset-x-[24px]"
-              style={{ "--animation-order": categoryIndex * 2 }}
+              style={{ "--enter-stage": categoryIndex * 2 }}
             >
               {category.category}
             </p>
@@ -85,13 +89,15 @@ export default async function ProjectsPage({ params }: PostPageProps) {
               {category.items.map((project, projectIndex) => (
                 <div
                   key={project.name}
+                  className="flex justify-center items-center flex-col"
                   style={{
                     "--animation-order": categoryIndex * 2 + projectIndex + 2,
                   }}
                 >
-                  <div className="flex justify-center items-center flex-col">
-                    <ProjectRow project={project} />
-                  </div>
+                  <ProjectRow
+                    project={project}
+                    index={categoryIndex * 2 + projectIndex + 2}
+                  />
                 </div>
               ))}
             </div>
