@@ -57,7 +57,7 @@ async function getPostFromParams(slug: string) {
 
 export default async function ProjectsPage({ params }: PostPageProps) {
   const post = await getPostFromParams(params.slug);
-  const BLUR_FADE_DELAY = 0.3;
+  const BLUR_FADE_DELAY = 0.09;
   return (
     <section className="mx-auto h-full min-h-screen">
       <div className="space-y-2 mb-8 flex flex-col justify-center items-center">

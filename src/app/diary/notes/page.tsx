@@ -12,7 +12,7 @@ export async function generateMetadata() {
   return generatePageMetadata("Notes", "I like to learn", "notes");
 }
 
-const BLUR_FADE_DELAY = 0.3;
+const BLUR_FADE_DELAY = 0.09;
 
 export default function NotePage() {
   const posts = allNotes

@@ -34,7 +34,7 @@ export default async function BlogPage() {
 
   const years = Object.keys(blogsByYear).sort((a, b) => b.localeCompare(a));
 
-  const BLUR_FADE_DELAY = 0.3;
+  const BLUR_FADE_DELAY = 0.09;
 
   return (
     <section>
