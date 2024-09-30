@@ -53,7 +53,7 @@ export default async function ProjectsPage({ params }: PostPageProps) {
   const post = await getPostFromParams(params.slug);
 
   return (
-    <section className="mx-auto h-full min-h-screen mdx">
+    <section className="mx-auto h-full min-h-screen">
       <div className="space-y-2 mb-8 flex flex-col justify-center items-center">
         <h1 className="text-4xl font-extrabold tracking-tight">{post.title}</h1>
         {post.description && (
@@ -67,35 +67,37 @@ export default async function ProjectsPage({ params }: PostPageProps) {
           <hr className=" my-3 h-0.5 w-[100px] border-t-0 bg-border "></hr>
         </div>
       </section>
-      {post.projects.map((category, categoryIndex) => (
-        <div
-          key={category.name}
-          className="relative my-40"
-          style={{ "--animation-order": categoryIndex * 3 }}
-        >
-          <p
-            className="overflow-hidden overscroll-none text-[100px] leading-[0.95] font-semibold font-anton opacity-[6%] absolute -inset-y-[130px] -inset-x-[24px]"
-            style={{ "--animation-order": categoryIndex * 3 + 1 }}
+      <div className="mdx">
+        {post.projects.map((category, categoryIndex) => (
+          <div
+            key={category.name}
+            className="relative my-40"
+            style={{ "--animation-order": categoryIndex * 3 }}
           >
-            {category.category}
-          </p>
+            <p
+              className="overflow-hidden overscroll-none text-[100px] leading-[0.95] font-semibold font-anton opacity-[6%] absolute -inset-y-[130px] -inset-x-[24px]"
+              style={{ "--animation-order": categoryIndex * 3 + 1 }}
+            >
+              {category.category}
+            </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-12">
-            {category.items.map((project, projectIndex) => (
-              <div
-                key={project.name}
-                style={{
-                  "--animation-order": categoryIndex * 3 + projectIndex + 2,
-                }}
-              >
-                <div className="flex justify-center items-center flex-col">
-                  <ProjectRow project={project} />
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-12">
+              {category.items.map((project, projectIndex) => (
+                <div
+                  key={project.name}
+                  style={{
+                    "--animation-order": categoryIndex * 3 + projectIndex + 2,
+                  }}
+                >
+                  <div className="flex justify-center items-center flex-col">
+                    <ProjectRow project={project} />
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </section>
   );
 }

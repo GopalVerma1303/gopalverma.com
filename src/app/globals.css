@@ -220,24 +220,3 @@ code {
     animation: none;
   }
 }
-
-.ghost-label {
-  opacity: 0;
-  transition: opacity 0.5s ease-in-out;
-}
-
-.ghost-label::before {
-  content: attr(data-text);
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  opacity: var(--ghost-opacity);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .mdx .ghost-label {
-    opacity: 1;
-  }
-}
