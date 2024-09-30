@@ -6,8 +6,7 @@ import { usePathname } from "next/navigation";
 import { ModeToggle } from "@/components/mode-toggle";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import BlurFade from "@/components/magicui/blur-fade";
+import { Avatar, AvatarImage } from "@/components/ui/avatar";
 import {
   ArrowUpIcon,
   LightbulbIcon,
@@ -60,10 +59,11 @@ export default function Navbar() {
     <>
       <Link href="/" className="xl:fixed absolute top-[26.5px] left-6 z-50">
         <Avatar className="size-8 border rounded-full bg-foreground">
-          <BlurFade yOffset={0}>
-            <AvatarImage alt={"Gopal Verma"} src={"/me-icon.png"} />
-            {/* <AvatarFallback>{"GV"}</AvatarFallback> */}
-          </BlurFade>
+          <AvatarImage
+            alt={"Gopal Verma"}
+            src={"/me-icon.png"}
+            className="blur-fade-still"
+          />
         </Avatar>
       </Link>
 

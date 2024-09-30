@@ -1,10 +1,7 @@
-//@ts-nocheck
-
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { allArts } from "contentlayer/generated";
 import React from "react";
-import { Mdx } from "@/components/mdx-components";
 import ArtGalleryClient from "@/components/ArtGalleryClient";
 
 import { generatePageMetadata } from "@/lib/metadata";
@@ -23,7 +20,6 @@ interface ArtItem {
   imgUrl: string;
   date: string;
   loc: string;
-  gears: string[];
   shotOn: string;
 }
 
@@ -33,19 +29,18 @@ interface PostPageProps {
   };
 }
 
-async function getPostFromParams(slug: string) {
+async function getPostFromParams() {
   const post = allArts.find((post) => post._id === "arts.mdx");
   return post || null;
 }
 
 export default async function ArtGalleryPage({ params }: PostPageProps) {
-  const post = await getPostFromParams(params.slug);
+  const post = await getPostFromParams();
 
   if (!post) {
     notFound();
   }
 
-  // Sort the items array from latest to oldest
   const sortedItems = post.items.sort((a: ArtItem, b: ArtItem) => {
     return new Date(b.date).getTime() - new Date(a.date).getTime();
   });
@@ -66,9 +61,6 @@ export default async function ArtGalleryPage({ params }: PostPageProps) {
         </div>
       </section>
       <ArtGalleryClient items={sortedItems} />
-      <div className="mt-12">
-        <Mdx code={post.body.code} />
-      </div>
     </article>
   );
 }

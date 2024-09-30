@@ -1,15 +1,10 @@
 //@ts-nocheck
-
 import { Metadata } from "next";
-import BlurFade from "@/components/magicui/blur-fade";
 import Link from "next/link";
-import Image from "next/image";
 import { allProjects } from "contentlayer/generated";
 import React from "react";
-import GhostLabel from "@/components/GhostLabel";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Avatar, AvatarImage } from "@/components/ui/avatar";
 import { generatePageMetadata } from "@/lib/metadata";
-import { MdxWrapper } from "@/components/mdx-wrapper";
 
 export async function generateMetadata(): Promise<Metadata> {
   return generatePageMetadata(
@@ -31,7 +26,6 @@ function ProjectRow({ project }) {
         <AvatarImage
           alt={"Gopal Verma"}
           src={`/icons/${project.icon}.png`}
-          // className="filter grayscale group-hover:grayscale-0 transition-all duration-300"
           className="filter grayscale"
         />
       </Avatar>
@@ -57,9 +51,9 @@ async function getPostFromParams(slug: string) {
 
 export default async function ProjectsPage({ params }: PostPageProps) {
   const post = await getPostFromParams(params.slug);
-  const BLUR_FADE_DELAY = 0.09;
+
   return (
-    <section className="mx-auto h-full min-h-screen">
+    <section className="mx-auto h-full min-h-screen mdx">
       <div className="space-y-2 mb-8 flex flex-col justify-center items-center">
         <h1 className="text-4xl font-extrabold tracking-tight">{post.title}</h1>
         {post.description && (
@@ -74,28 +68,33 @@ export default async function ProjectsPage({ params }: PostPageProps) {
         </div>
       </section>
       {post.projects.map((category, categoryIndex) => (
-        <BlurFade key={category.name} delay={categoryIndex * BLUR_FADE_DELAY}>
-          <div className="relative my-40">
-            <p className="overflow-hidden overscroll-none text-[100px] leading-[0.95] font-semibold font-anton opacity-[6%] absolute -inset-y-[130px] -inset-x-[24px]">
-              {category.category}
-            </p>
+        <div
+          key={category.name}
+          className="relative my-40"
+          style={{ "--animation-order": categoryIndex * 3 }}
+        >
+          <p
+            className="overflow-hidden overscroll-none text-[100px] leading-[0.95] font-semibold font-anton opacity-[6%] absolute -inset-y-[130px] -inset-x-[24px]"
+            style={{ "--animation-order": categoryIndex * 3 + 1 }}
+          >
+            {category.category}
+          </p>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-12">
-              {category.items.map((project, projectIndex) => (
-                <BlurFade
-                  key={project.name}
-                  delay={
-                    categoryIndex * BLUR_FADE_DELAY + (projectIndex + 1) * 0.05
-                  }
-                >
-                  <div className="flex justify-center items-center flex-col">
-                    <ProjectRow project={project} />
-                  </div>
-                </BlurFade>
-              ))}
-            </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-12">
+            {category.items.map((project, projectIndex) => (
+              <div
+                key={project.name}
+                style={{
+                  "--animation-order": categoryIndex * 3 + projectIndex + 2,
+                }}
+              >
+                <div className="flex justify-center items-center flex-col">
+                  <ProjectRow project={project} />
+                </div>
+              </div>
+            ))}
           </div>
-        </BlurFade>
+        </div>
       ))}
     </section>
   );

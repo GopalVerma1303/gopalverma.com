@@ -1,5 +1,6 @@
 import React from "react";
 import Markdown from "react-markdown";
+import { timeline } from "@/data/timeline";
 
 interface TimelineEvent {
   year: string;
@@ -10,7 +11,7 @@ interface TimelineProps {
   events: TimelineEvent[];
 }
 
-const Timeline: React.FC<TimelineProps> = ({ events }) => {
+const Table: React.FC<TimelineProps> = ({ events }) => {
   return (
     <div className="space-y-2">
       {events.map((event, index) => (
@@ -27,6 +28,10 @@ const Timeline: React.FC<TimelineProps> = ({ events }) => {
       ))}
     </div>
   );
+};
+
+const Timeline: React.FC = () => {
+  return <Table events={timeline} />;
 };
 
 export default Timeline;
