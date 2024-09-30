@@ -1,7 +1,14 @@
 import { Metadata } from "next";
 import { env } from "@/env.mjs";
 
-type PageType = "blogs" | "notes" | "gears" | "projects" | "arts" | "chat";
+type PageType =
+  | "blogs"
+  | "notes"
+  | "gears"
+  | "projects"
+  | "arts"
+  | "chat"
+  | "home";
 
 export function generatePageMetadata(
   title: string,

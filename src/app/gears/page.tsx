@@ -2,7 +2,6 @@ import { notFound } from "next/navigation";
 import { allGears } from "contentlayer/generated";
 import React from "react";
 import { Mdx } from "@/components/mdx-components";
-import BlurFade from "@/components/magicui/blur-fade";
 import { Metadata } from "next";
 import { generatePageMetadata } from "@/lib/metadata";
 import GearCard from "@/components/GearCard";
@@ -55,11 +54,11 @@ export default async function PostPage({ params }: PostPageProps) {
           <hr className=" my-3 h-0.5 w-[100px] border-t-0 bg-border "></hr>
         </div>
       </section>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12 mdx">
         {post.items.map((item: GearItem, index: number) => (
-          <BlurFade key={index} delay={index * 0.09}>
-            <GearCard key={index} item={item} />
-          </BlurFade>
+          <div key={index} style={{ "--animation-order": index }}>
+            <GearCard item={item} />
+          </div>
         ))}
       </div>
       <div className="mt-12">

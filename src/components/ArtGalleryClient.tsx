@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import BlurFade from "@/components/magicui/blur-fade";
 import ArtCard from "@/components/ArtCard";
 
 interface ArtItem {
@@ -36,16 +35,16 @@ function ArtGalleryClient({ items }: { items: ArtItem[] }) {
   }, [handleOutsideClick]);
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-1 mt-12">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-1 mt-12 mdx">
       {items.map((item: ArtItem, index: number) => (
-        <BlurFade key={index} delay={index * 0.09}>
+        <div key={index} style={{ "--animation-order": index }}>
           <ArtCard
             item={item}
             index={index}
             isActive={activeItemIndex === index}
             onItemClick={handleItemClick}
           />
-        </BlurFade>
+        </div>
       ))}
     </div>
   );
