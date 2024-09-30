@@ -72,11 +72,11 @@ export default async function ProjectsPage({ params }: PostPageProps) {
           <div
             key={category.name}
             className="relative my-40"
-            style={{ "--animation-order": categoryIndex * 3 }}
+            style={{ "--animation-order": categoryIndex * 2 }}
           >
             <p
               className="overflow-hidden overscroll-none text-[100px] leading-[0.95] font-semibold font-anton opacity-[6%] absolute -inset-y-[130px] -inset-x-[24px]"
-              style={{ "--animation-order": categoryIndex * 3 + 1 }}
+              style={{ "--animation-order": categoryIndex * 2 }}
             >
               {category.category}
             </p>
@@ -86,7 +86,7 @@ export default async function ProjectsPage({ params }: PostPageProps) {
                 <div
                   key={project.name}
                   style={{
-                    "--animation-order": categoryIndex * 3 + projectIndex + 2,
+                    "--animation-order": categoryIndex * 2 + projectIndex + 2,
                   }}
                 >
                   <div className="flex justify-center items-center flex-col">
