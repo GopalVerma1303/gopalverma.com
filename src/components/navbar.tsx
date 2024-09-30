@@ -62,7 +62,7 @@ export default function Navbar() {
           <AvatarImage
             alt={"Gopal Verma"}
             src={"/me-icon.png"}
-            className="blur-fade-still"
+            className="smooth-appear"
           />
         </Avatar>
       </Link>
