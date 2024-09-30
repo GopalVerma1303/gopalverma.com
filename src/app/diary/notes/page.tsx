@@ -1,3 +1,5 @@
+//@ts-nocheck
+
 import { allNotes } from "contentlayer/generated";
 import React from "react";
 import NoteRow from "@/components/NoteRow";

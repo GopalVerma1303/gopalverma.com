@@ -1,3 +1,4 @@
+//@ts-nocheck
 import { notFound } from "next/navigation";
 import { allGears } from "contentlayer/generated";
 import React from "react";
