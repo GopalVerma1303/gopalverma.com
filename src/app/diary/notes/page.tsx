@@ -42,7 +42,7 @@ export default function NotePage() {
         <div
           key={subject}
           className="relative mt-20 slide-enter"
-          style={{ "--enter-stage": subjectIndex * 2 }}
+          style={{ "--enter-stage": subjectIndex }}
         >
           <h2
             className="text-2xl font-semibold mb-8 relative z-10 border-b tracking-tight mdx"
@@ -50,16 +50,13 @@ export default function NotePage() {
           >
             {subject}
           </h2>
-          <div className="space-y-4">
+          <div className="space-y-4 opacity-70">
             {postsBySubject[subject].map((post, postIndex) => (
-              <div
-                key={post._id}
-                style={{
-                  "--animation-order": subjectIndex * 2 + postIndex + 2,
-                }}
-              >
-                <NoteRow page={post} index={subjectIndex * 2 + postIndex + 2} />
-              </div>
+              <NoteRow
+                key={post.id}
+                page={post}
+                index={subjectIndex * 2 + postIndex + 2}
+              />
             ))}
           </div>
         </div>

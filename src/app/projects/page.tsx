@@ -5,7 +5,7 @@ import { allProjects } from "contentlayer/generated";
 import React from "react";
 import { Avatar, AvatarImage } from "@/components/ui/avatar";
 import { generatePageMetadata } from "@/lib/metadata";
-
+import GhostLabel from "@/components/GhostLabel";
 export async function generateMetadata(): Promise<Metadata> {
   return generatePageMetadata(
     "Projects",
@@ -68,23 +68,22 @@ export default async function ProjectsPage({ params }: PostPageProps) {
       </div>
       <section id="separator">
         <div className="flex justify-center">
-          <hr className=" my-3 h-0.5 w-[100px] border-t-0 bg-border "></hr>
+          <hr className="my-3 h-0.5 w-[100px] border-t-0 bg-border"></hr>
         </div>
       </section>
-      <div className="mdx slide-enter">
+      <div className="mdx">
         {post.projects.map((category, categoryIndex) => (
           <div
             key={category.name}
-            className="relative my-40"
+            className="relative mt-40 slide-enter"
             style={{ "--enter-stage": categoryIndex * 2 }}
           >
             <p
-              className="overflow-hidden overscroll-none text-[100px] leading-[0.95] font-semibold font-anton opacity-[6%] absolute -inset-y-[130px] -inset-x-[24px]"
+              className="mdx overflow-hidden overscroll-none text-[100px] leading-[0.95] font-semibold font-anton opacity-[6%] absolute -inset-y-[130px] -inset-x-[24px]"
               style={{ "--enter-stage": categoryIndex * 2 }}
             >
               {category.category}
             </p>
-
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-12">
               {category.items.map((project, projectIndex) => (
                 <div

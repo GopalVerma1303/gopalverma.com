@@ -16,7 +16,7 @@ export default function NoteRow({ page, index }) {
         "--enter-stage": index,
         "--enter-step": "60ms",
       }}
-      className="group flex flex-col md:flex-row items-start md:items-center gap-[4px] md:gap-[12px] w-full opacity-70 hover:opacity-100 transition-opacity duration-300 ease-in-out relative"
+      className="group flex flex-col md:flex-row items-start md:items-center gap-[4px] md:gap-[12px] w-full hover:opacity-100 transition-opacity duration-300 ease-in-out relative"
     >
       <div className="flex gap-[5px] items-center">
         <p className="text-lg ">{page.title}</p>
