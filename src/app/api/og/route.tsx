@@ -73,7 +73,7 @@ export async function GET(req: NextRequest) {
                 color: "gray",
               }}
             >
-              Gopal Verma
+              Gopal Verma aka Gopx 🪄
             </p>
             <p
               style={{
