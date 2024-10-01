@@ -42,7 +42,7 @@ export default async function BlogPage() {
             className="mdx"
             style={{ "--enter-stage": yearIndex * 2 }}
           />
-          <div className="space-y-4 opacity-70">
+          <div className="space-y-4 ">
             {blogsByYear[year].map((post, postIndex) => (
               <BlogRow
                 key={post.id}

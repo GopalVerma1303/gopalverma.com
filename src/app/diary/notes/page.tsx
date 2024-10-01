@@ -50,7 +50,7 @@ export default function NotePage() {
           >
             {subject}
           </h2>
-          <div className="space-y-4 opacity-70">
+          <div className="space-y-4 ">
             {postsBySubject[subject].map((post, postIndex) => (
               <NoteRow
                 key={post.id}
