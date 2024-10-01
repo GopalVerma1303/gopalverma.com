@@ -8,16 +8,10 @@ export default function GoBackLink() {
     return null;
   }
   return (
-    <button
-      onClick={() => window.history.back()}
-      className="text-muted-foreground/50 flex items-center"
-    >
-      <span className="font-semibold font-mono gap-2 flex justify-center items-center">
-        &gt;{" "}
-        <span className="text-muted-foreground hover:text-muted-foreground transition-colors duration-500 prose-like-link">
-          {" "}
-          cd ..
-        </span>
+    <button onClick={() => window.history.back()} className="flex items-center">
+      <span className="font-medium font-mono gap-2 flex justify-center items-center">
+        <span className="text-muted-foreground">&gt; </span>
+        <span className="prose-like-link"> cd ..</span>
       </span>
     </button>
   );
