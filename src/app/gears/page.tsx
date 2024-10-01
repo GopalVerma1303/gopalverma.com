@@ -53,11 +53,7 @@ export default async function PostPage({ params }: PostPageProps) {
           </p>
         )}
       </div>
-      <section
-        id="separator"
-        className="slide-enter"
-        style={{ "--enter-stage": 1 } as React.CSSProperties}
-      >
+      <section id="separator">
         <div className="flex justify-center">
           <hr className="my-3 h-0.5 w-[100px] border-t-0 bg-border"></hr>
         </div>
