@@ -42,7 +42,7 @@ export default function NotePage() {
         <div
           key={subject}
           className="relative mt-20 slide-enter"
-          style={{ "--enter-stage": subjectIndex * 2 }}
+          style={{ "--enter-stage": subjectIndex * 1 }}
         >
           <h2
             className="text-2xl font-semibold mb-8 relative z-10 border-b tracking-tight mdx"
