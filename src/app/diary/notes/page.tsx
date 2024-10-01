@@ -5,6 +5,7 @@ import { allNotes } from "contentlayer/generated";
 import { generatePageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import { formatDate } from "@/lib/utils";
+import NoteRow from "@/components/NoteRow";
 
 export async function generateMetadata() {
   return generatePageMetadata("Notes", "I like to learn", "notes");
@@ -57,26 +58,7 @@ export default function NotePage() {
               } as React.CSSProperties
             }
           >
-            <Link
-              href={post.slug}
-              className="block font-normal mb-6 mt-2 no-underline"
-            >
-              <div className="flex flex-col md:flex-row md:items-center gap-2">
-                <div className="text-lg leading-tight flex flex-wrap gap-2">
-                  <span>{post.title}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-sm opacity-50 whitespace-nowrap">
-                    {formatDate(post.publishedAt, true)}
-                  </span>
-                  {post.readingTime && (
-                    <span className="text-sm opacity-40 whitespace-nowrap">
-                      · {post.readingTime.text}
-                    </span>
-                  )}
-                </div>
-              </div>
-            </Link>
+            <NoteRow page={post} index={idx} />
           </div>
         </React.Fragment>
       ))}
