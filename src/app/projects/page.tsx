@@ -76,11 +76,19 @@ export default async function ProjectsPage({ params }: PostPageProps) {
           <div
             key={category.name}
             className="relative mt-40 slide-enter"
-            style={{ "--enter-stage": categoryIndex * 2 }}
+            style={
+              {
+                "--enter-stage": categoryIndex - 2,
+              } as React.CSSProperties
+            }
           >
             <p
               className="mdx overflow-hidden overscroll-none text-[100px] leading-[0.95] font-semibold font-anton opacity-[6%] absolute -inset-y-[130px] -inset-x-[24px]"
-              style={{ "--enter-stage": categoryIndex * 2 }}
+              style={
+                {
+                  "--enter-stage": categoryIndex - 2,
+                } as React.CSSProperties
+              }
             >
               {category.category}
             </p>
@@ -89,14 +97,13 @@ export default async function ProjectsPage({ params }: PostPageProps) {
                 <div
                   key={project.name}
                   className="flex justify-center items-center flex-col"
-                  style={{
-                    "--animation-order": categoryIndex * 2 + projectIndex + 2,
-                  }}
+                  style={
+                    {
+                      "--enter-stage": projectIndex,
+                    } as React.CSSProperties
+                  }
                 >
-                  <ProjectRow
-                    project={project}
-                    index={categoryIndex * 2 + projectIndex + 2}
-                  />
+                  <ProjectRow project={project} />
                 </div>
               ))}
             </div>
