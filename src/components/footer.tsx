@@ -5,7 +5,10 @@ import GoBack from "@/components/go-back";
 const Footer: React.FC = () => {
   return (
     <footer className="mt-10 mx-auto mb-6 w-full max-w-2xl mdx">
-      <div className="flex flex-col gap-8" style={{ "--animation-order": 12 }}>
+      <div
+        className="flex flex-col gap-8 slide-enter"
+        style={{ "--enter-stage": 20 }}
+      >
         <GoBack />
         <span className="text-sm text-muted-foreground/50">
           <Link
