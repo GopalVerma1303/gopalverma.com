@@ -42,7 +42,7 @@ export default async function PostPage() {
   }
 
   return (
-    <article className="-mb-20">
+    <article className="-mb-12">
       <div className="space-y-2 mb-8">
         <h1 className="text-4xl font-extrabold tracking-tight">{post.title}</h1>
       </div>
