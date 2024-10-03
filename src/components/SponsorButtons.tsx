@@ -55,7 +55,7 @@ function SponsorButton({
       target="_blank"
       className={cn(
         "inline-flex items-center px-4 py-2 rounded-sm ",
-        "bg-background text-muted-foreground/70 border border-muted/50 w-fit group",
+        "bg-background text-muted-foreground/70 border border-border/80 w-fit group",
         colorVariants[variant],
         className,
       )}
