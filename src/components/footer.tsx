@@ -8,7 +8,7 @@ const Footer: React.FC = () => {
     <footer className="mt-0 mx-auto mb-6 w-full max-w-2xl mdx opacity-50">
       <div
         className="flex flex-col gap-8 slide-enter"
-        style={{ "--enter-stage": 18 }}
+        style={{ "--enter-stage": 20 }}
       >
         <div>
           <CommentOn />

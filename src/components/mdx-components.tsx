@@ -12,6 +12,7 @@ import { MdxWrapper } from "@/components/mdx-wrapper";
 import BrandLink from "@/components/BrandLink";
 import Timeline from "@/components/Timeline";
 import SocialLink from "@/components/SocialLink";
+import { SponsorButton, HomeSponsorButtons } from "@/components/SponsorButtons";
 
 const createHeaderComponent = (
   tag: "h1" | "h2" | "h3" | "h4" | "h5" | "h6",
@@ -220,6 +221,8 @@ const components = {
   BrandLink,
   Timeline,
   SocialLink,
+  SponsorButton,
+  HomeSponsorButtons,
 };
 
 interface MdxProps {
