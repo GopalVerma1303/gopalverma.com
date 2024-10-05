@@ -6,6 +6,7 @@ import {
   HiOutlineBolt,
   HiBolt,
 } from "react-icons/hi2";
+import { BsRocketTakeoff, BsRocketTakeoffFill } from "react-icons/bs";
 import { cn } from "@/lib/utils";
 import { brandsData } from "@/data/brands";
 
@@ -93,6 +94,18 @@ const StatsButton: React.FC = () => {
   );
 };
 
+const RecentPrs: React.FC = () => {
+  return (
+    <SponsorButton
+      href={`https://github.com/search?q=author%3AGopalVerma1303+is%3Apr+is%3Apublic+sort%3Aupdated-desc++&type=pullrequests&state=closed&s=created&o=desc`}
+      variant="rose"
+      label="Recent PRs"
+      icon=<BsRocketTakeoff className="w-4 h-4 mr-1" />
+      hoverIcon=<BsRocketTakeoffFill className="w-4 h-4 mr-1" />
+    />
+  );
+};
+
 interface HomeSponsorButtonsProps {
   variant?: ColorVariant;
 }
@@ -100,8 +113,9 @@ interface HomeSponsorButtonsProps {
 const HomeSponsorButtons = ({}: HomeSponsorButtonsProps) => {
   return (
     <div className="mt-6 flex-wrap flex gap-2">
-      <ResumeButton />
+      <RecentPrs />
       <StatsButton />
+      <ResumeButton />
     </div>
   );
 };
