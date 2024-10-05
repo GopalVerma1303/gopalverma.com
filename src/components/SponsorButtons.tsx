@@ -97,7 +97,7 @@ const StatsButton: React.FC = () => {
 const RecentPrs: React.FC = () => {
   return (
     <SponsorButton
-      href={`https://github.com/search?q=author%3AGopalVerma1303+is%3Apr+is%3Apublic+sort%3Aupdated-desc++&type=pullrequests&state=closed&s=created&o=desc`}
+      href="https://stats.gopx.dev"
       variant="rose"
       label="Recent PRs"
       icon=<BsRocketTakeoff className="w-4 h-4 mr-1" />
