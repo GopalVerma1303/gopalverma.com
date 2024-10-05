@@ -85,7 +85,7 @@ const ResumeButton: React.FC = () => {
 const StatsButton: React.FC = () => {
   return (
     <SponsorButton
-      href="https://old.gopx.dev/stats"
+      href="https://stats.gopx.dev/charts"
       variant="yellow"
       label="Stats and Streaks"
       icon={<HiOutlineBolt className="w-4 h-4 mr-1" />}
