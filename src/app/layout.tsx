@@ -50,6 +50,7 @@ export const metadata: Metadata = {
     template: `%s - ${DATA.name}`,
   },
   description: DATA.description,
+  manifest: "/manifest.webmanifest",
   openGraph: {
     title: {
       default: DATA.name,
