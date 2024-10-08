@@ -20,7 +20,7 @@ function SpotlightGrid({ items }: { items: SpotlightItem[] }) {
     <Masonry
       breakpointCols={breakpointColumnsObj}
       className="flex w-auto mt-6"
-      columnClassName="px-0 md:px-2"
+      columnClassName="px-0 sm:px-2"
     >
       {items.map((item: SpotlightItem, index: number) => {
         const tweetId = item.split("/").pop();
