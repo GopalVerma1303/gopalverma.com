@@ -39,6 +39,7 @@
     "next-sitemap": "^4.2.3",
     "next-themes": "^0.3.0",
     "nextjs-toploader": "^3.6.15",
+    "patch-package": "^8.0.0",
     "react": "^18",
     "react-dom": "^18",
     "react-icons": "^5.3.0",
