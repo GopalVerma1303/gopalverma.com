@@ -1,0 +1,13 @@
+.customTweet {
+  font-size: 0.9rem;
+}
+
+.customTweet :global(.react-tweet-theme) {
+  --tweet-body-font-size: 0.9rem !important;
+  --tweet-header-font-size: 0.95rem !important;
+}
+
+.customTweet :global(video) {
+  max-height: 300px;
+  object-fit: contain;
+}

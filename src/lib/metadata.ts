@@ -8,6 +8,7 @@ type PageType =
   | "projects"
   | "arts"
   | "chat"
+  | "spotlight"
   | "home";
 
 export function generatePageMetadata(

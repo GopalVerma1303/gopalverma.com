@@ -31,7 +31,7 @@ export default function NotePage() {
         <React.Fragment key={post.id}>
           {idx === 0 || !isSameSubject(post.subject, posts[idx - 1].subject) ? (
             <div
-              className="relative mt-20 slide-enter"
+              className="relative mt-16 slide-enter"
               style={
                 {
                   "--enter-stage": idx,
