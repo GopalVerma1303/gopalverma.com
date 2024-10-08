@@ -10,7 +10,6 @@ export function TweetCard(props: TweetProps) {
     video.loop = true;
     video.muted = true;
     video.playsInline = true;
-    video.controls = false;
 
     // Force play the video
     video.play().catch((error) => {
@@ -18,63 +17,25 @@ export function TweetCard(props: TweetProps) {
     });
   };
 
-  const removePlayButton = (element: HTMLElement) => {
-    const selectors = [
-      '[data-testid="playButton"]',
-      ".r-1p0dtai",
-      ".r-1ei5mc7",
-      ".r-1d2f490",
-      ".r-u8s1d",
-      ".r-zchlnj",
-      ".r-ipm5af",
-      '.r-1awozwy[style*="opacity"]',
-      '[role="button"]',
-      ".css-1dbjc4n",
-      ".css-18t94o4",
-      ".css-4rbku5",
-    ];
-
-    selectors.forEach((selector) => {
-      element.querySelectorAll(selector).forEach((el) => {
-        if (el instanceof HTMLElement) {
-          el.style.display = "none";
-          el.style.opacity = "0";
-          el.style.visibility = "hidden";
-          el.style.pointerEvents = "none";
-          el.setAttribute("aria-hidden", "true");
-          el.innerHTML = ""; // Remove any child elements
-        }
-      });
-    });
-
-    // Remove any inline styles that might be showing the play button
-    element.querySelectorAll(".r-1awozwy").forEach((el) => {
-      if (el instanceof HTMLElement) {
-        el.style.removeProperty("opacity");
-      }
-    });
-  };
-
   useEffect(() => {
     const tweetElement = tweetRef.current;
     if (tweetElement) {
       const observer = new MutationObserver((mutations) => {
-        mutations.forEach(() => {
-          removePlayButton(tweetElement);
-          const videos = tweetElement.querySelectorAll("video");
-          videos.forEach(setupVideo);
+        mutations.forEach((mutation) => {
+          if (mutation.type === "childList") {
+            mutation.addedNodes.forEach((node) => {
+              if (node instanceof HTMLElement) {
+                const videos = node.querySelectorAll("video");
+                videos.forEach(setupVideo);
+              }
+            });
+          }
         });
       });
 
-      observer.observe(tweetElement, {
-        childList: true,
-        subtree: true,
-        attributes: true,
-        attributeFilter: ["style", "class"],
-      });
+      observer.observe(tweetElement, { childList: true, subtree: true });
 
-      // Initial setup
-      removePlayButton(tweetElement);
+      // Initial setup for any videos already in the DOM
       const videos = tweetElement.querySelectorAll("video");
       videos.forEach(setupVideo);
 
