@@ -1,0 +1,60 @@
+.customTweet {
+  font-size: 0.9rem;
+}
+
+.customTweet :global(.react-tweet-theme) {
+  --tweet-body-font-size: 0.9rem !important;
+  --tweet-header-font-size: 0.95rem !important;
+}
+
+.customTweet :global(video) {
+  max-height: 300px;
+  object-fit: contain;
+  display: block !important;
+}
+
+.customTweet :global(.react-tweet-media) {
+  position: relative;
+}
+
+.customTweet :global(.react-tweet-media::before),
+.customTweet :global(.react-tweet-media::after),
+.customTweet :global([data-testid="playButton"]),
+.customTweet :global(.r-1p0dtai),
+.customTweet :global(.r-1ei5mc7),
+.customTweet :global(.r-1d2f490),
+.customTweet :global(.r-u8s1d),
+.customTweet :global(.r-zchlnj),
+.customTweet :global(.r-ipm5af),
+.customTweet :global(.r-1awozwy[style*="opacity"]),
+.customTweet :global([role="button"]),
+.customTweet :global(.css-1dbjc4n),
+.customTweet :global(.css-18t94o4),
+.customTweet :global(.css-4rbku5) {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  height: 0 !important;
+  width: 0 !important;
+  overflow: hidden !important;
+  position: absolute !important;
+  top: -9999px !important;
+  left: -9999px !important;
+}
+
+.customTweet :global(.r-1awozwy:not([style*="opacity"])) {
+  opacity: 1 !important;
+}
+
+/* Ensure video container is visible */
+.customTweet :global(.r-1awozwy:has(video)) {
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  height: auto !important;
+  width: auto !important;
+  overflow: visible !important;
+  position: static !important;
+}
