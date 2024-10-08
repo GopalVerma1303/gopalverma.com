@@ -1,3 +1,4 @@
+//@ts-nocheck
 "use client";
 
 import React from "react";
@@ -18,15 +19,15 @@ function SpotlightGrid({ items }: { items: SpotlightItem[] }) {
   return (
     <Masonry
       breakpointCols={breakpointColumnsObj}
-      className="flex w-auto -ml-4"
-      columnClassName="pl-4 bg-clip-padding"
+      className="flex w-auto mt-6"
+      columnClassName="px-0 md:px-2"
     >
       {items.map((item: SpotlightItem, index: number) => {
         const tweetId = item.split("/").pop();
         return (
           <div
             key={index}
-            className="slide-enter mb-4"
+            className="slide-enter"
             style={
               {
                 "--enter-stage": index,

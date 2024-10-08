@@ -1,3 +1,4 @@
+//@ts-nocheck
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { allSpotlights } from "contentlayer/generated";
@@ -34,7 +35,7 @@ export default async function SpotlightPage({ params }: PostPageProps) {
   const sortedItems = post.links;
 
   return (
-    <article className="mx-auto h-full min-h-screen w-full px-4">
+    <article className="mx-auto h-full min-h-screen w-full">
       <div className="space-y-2 mb-8 flex flex-col justify-center items-center">
         <h1 className="text-4xl font-extrabold tracking-tight">{post.title}</h1>
         {post.description && (

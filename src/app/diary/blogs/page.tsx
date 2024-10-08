@@ -29,7 +29,7 @@ export default function BlogPage() {
           {idx === 0 ||
           !isSameYear(post.publishedAt, posts[idx - 1].publishedAt) ? (
             <div
-              className="relative mt-36 slide-enter"
+              className="relative mt-32 slide-enter"
               style={
                 {
                   "--enter-stage": idx - 2,
