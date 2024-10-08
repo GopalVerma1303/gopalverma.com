@@ -12,7 +12,6 @@ import {
   LightbulbIcon,
   RssIcon,
   Notebook,
-  Film,
   Cog,
   MessageSquare,
   TvMinimalPlay,
