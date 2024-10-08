@@ -79,7 +79,7 @@ export default function ArtCard({
         {isActive && (
           <motion.div
             initial={{ bottom: "-15rem" }}
-            animate={{ bottom: "0.55rem" }}
+            animate={{ bottom: "0.50rem" }}
             exit={{ bottom: "-15rem" }}
             transition={{
               duration: 0.3,
