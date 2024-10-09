@@ -7,13 +7,18 @@ import {
   FaYoutube,
   FaPinterest,
   FaDiscord,
+  FaGithub,
 } from "react-icons/fa";
-import { BsTwitter } from "react-icons/bs";
+import { FaXTwitter } from "react-icons/fa6";
 
 export const socials = {
+  github: {
+    link: "https://github.com/GopalVerma1303",
+    icon: FaGithub,
+  },
   twitter: {
     link: "https://twitter.com/bettercallgopal",
-    icon: BsTwitter,
+    icon: FaXTwitter,
   },
   facebook: {
     link: "https://www.facebook.com/profile.php?id=100067485754453",
