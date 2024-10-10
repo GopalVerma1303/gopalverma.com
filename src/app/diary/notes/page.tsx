@@ -39,7 +39,7 @@ export default function NotePage() {
               }
             >
               <h2
-                className="text-2xl font-extrabold mb-8 relative z-10 border-b tracking-tight mdx"
+                className="text-2xl font-extrabold mb-8 pb-1 relative z-10 border-b tracking-tight mdx"
                 style={
                   {
                     "--enter-stage": idx - 2,
