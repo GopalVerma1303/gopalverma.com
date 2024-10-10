@@ -144,7 +144,7 @@ const components = {
   li: ({ className, ...props }) => (
     <li
       className={cn(
-        "leading-7 text-muted-foreground [&:not(:first-child)]:mt-6 ",
+        "text-muted-foreground [&:not(:first-child)]:mt-3",
         className,
       )}
       {...props}
@@ -153,7 +153,7 @@ const components = {
   blockquote: ({ className, ...props }) => (
     <blockquote
       className={cn(
-        "mt-6 border-l-4 pl-6 [&>*]:text-muted-foreground/80",
+        "mt-6 border-l-4 pl-6 [&>*]:text-muted-foreground/50",
         className,
       )}
       {...props}
