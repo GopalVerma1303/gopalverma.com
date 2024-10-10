@@ -69,7 +69,7 @@ const components = {
   ),
   h2: createHeaderComponent(
     "h2",
-    "mt-10 scroll-m-20 pb-1 text-2xl font-extrabold tracking-tight first:mt-0",
+    "mt-14 scroll-m-20 pb-1 text-2xl font-extrabold tracking-tight first:mt-0 border-b",
   ),
   h3: createHeaderComponent(
     "h3",

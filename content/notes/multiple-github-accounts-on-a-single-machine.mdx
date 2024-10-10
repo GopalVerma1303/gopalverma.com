@@ -17,7 +17,6 @@ If you have two GitHub accounts, such as **github.com/gopx-office** and **github
   4. Create an SSH config file with host entries
   5. Clone repositories using the correct account
 
----
 
 ## 1. Generate SSH Keys
 
@@ -34,7 +33,33 @@ ssh-keygen -t rsa -C "office-email@gmail.com" -f "github-gopx-office"
 ssh-keygen -t rsa -C "personal-email@gmail.com" -f "github-gopx-personal"
 ```
 
-This creates both public and private keys (e.g., `github-gopx-office` and `github-gopx-office.pub`).
+After entering the command the terminal will ask for passphrase, leave it empty and proceed.
+
+```bash
+Generating public/private rsa key pair.
+Enter file in which to save the key (/Users/username/.ssh/github-gopx-office): 
+Enter passphrase (empty for no passphrase): 
+Enter same passphrase again: 
+Your identification has been saved in /Users/username/.ssh/github-gopx-office.
+Your public key has been saved in /Users/username/.ssh/github-gopx-office.pub.
+The key fingerprint is:
+SHA256:XXXXXXXXXXXXXX your-office-email@gmail.com
+The key's randomart image is:
++---[RSA 2048]----+
+|       ...       |
+|      .o .       |
+|      o. .       |
+|     ... ..      |
+|      ... .      |
+|     ...  .      |
+|    .o..   .     |
+|   ..o    ..     |
++----[SHA256]-----+
+```
+
+After generating the keys, your `.ssh` folder will contain both the public key `github-gopx-office.pub` and the private key `github-gopx-office`. The public key has a `.pub` extension, while the private key does not.
+
+
 
 ## 2. Add SSH Keys to the Agent
 
