@@ -153,7 +153,7 @@ const components = {
   blockquote: ({ className, ...props }) => (
     <blockquote
       className={cn(
-        "mt-6 border-l-4 pl-6 [&>*]:text-muted-foreground/50",
+        "mt-6 border-l-4 pl-6 [&>*]:text-muted-foreground/60",
         className,
       )}
       {...props}
