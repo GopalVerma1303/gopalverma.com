@@ -202,7 +202,7 @@ const components = {
   pre: ({ className, ...props }) => (
     <pre
       className={cn(
-        "mb-4 mt-6 overflow-x-auto rounded-lg border py-4 px-0 dark:bg-[#121212]",
+        "mb-4 mt-6 overflow-x-auto rounded-lg border py-4 px-0 bg-[#121212]",
         className,
       )}
       {...props}

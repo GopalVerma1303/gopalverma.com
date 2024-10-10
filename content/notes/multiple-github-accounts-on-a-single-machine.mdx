@@ -45,7 +45,7 @@ ssh-add -K ~/.ssh/github-gopx-office
 ssh-add -K ~/.ssh/github-gopx-personal
 ```
 
-Learn more about adding keys to the SSH agent, checkout - [Generating a new SSH key and adding it to the ssh-agent](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent).
+Learn more about adding keys to the SSH agent, check out - [Generating a new SSH key and adding it to the ssh-agent](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent).
 
 ## 3. Add SSH Keys to GitHub
 
@@ -53,7 +53,7 @@ Copy and add your public keys to GitHub:
 
 For doing this we need to:
 
-### i. Copy the public key
+### 1. Copy the public key
 
 We can copy the public key either by opening the github-gopx-office.pub file in vim and then copying the content of it.
 
@@ -71,14 +71,14 @@ pbcopy < ~/.ssh/github-gopx-office.pub
 pbcopy < ~/.ssh/github-gopx-personal.pub
 ```
 
-### ii. Paste the public key on Github
- 1. Sign in to Github Account
+### 2. Paste the public key on GitHub
+ 1. Sign in to GitHub Account
  2. Goto **Settings** > **SSH and GPG keys** > **New SSH Key**
  3. Paste your copied public key and give it a Title of your choice
 
 **OR**
 
- 1. Sign in to Github
+ 1. Sign in to GitHub
  2. Paste this link in your browser https://github.com/settings/keys
  3. Click on New SSH Key and paste your copied key
 
