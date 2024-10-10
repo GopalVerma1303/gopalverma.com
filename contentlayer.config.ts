@@ -260,7 +260,7 @@ export default makeSource({
         {
           theme: {
             dark: "vitesse-dark",
-            light: "vitesse-dark",
+            light: "vitesse-light",
           },
           onVisitLine(node) {
             // Prevent lines from collapsing in `display: grid` mode, and allow empty

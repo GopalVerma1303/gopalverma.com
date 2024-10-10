@@ -117,7 +117,7 @@ pre > code {
 code[data-theme*=" "],
 code[data-theme*=" "] span {
   color: var(--shiki-light);
-  background-color: var(--shiki-light-bg);
+  background-color: #fafbfb;
 }
 
 .dark code[data-theme*=" "],
