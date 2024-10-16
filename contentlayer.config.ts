@@ -123,28 +123,6 @@ export const Art = defineDocumentType(() => ({
   computedFields,
 }));
 
-export const Spotlight = defineDocumentType(() => ({
-  name: "Spotlight",
-  filePathPattern: `spotlight.mdx`,
-  contentType: "mdx",
-  fields: {
-    title: {
-      type: "string",
-      required: true,
-    },
-    description: {
-      type: "string",
-      required: true,
-    },
-    links: {
-      type: "list",
-      of: { type: "string" },
-      required: true,
-    },
-  },
-  computedFields,
-}));
-
 const ProjectItem = defineNestedType(() => ({
   name: "ProjectItem",
   fields: {
@@ -249,7 +227,7 @@ export const Note = defineDocumentType(() => ({
 
 export default makeSource({
   contentDirPath: "./content",
-  documentTypes: [Home, Blog, Note, Chat, Gear, Art, Project, Spotlight],
+  documentTypes: [Home, Blog, Note, Chat, Gear, Art, Project],
   mdx: {
     remarkPlugins: [remarkGfm, codeImport, remarkMath],
     rehypePlugins: [

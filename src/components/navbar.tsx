@@ -14,7 +14,7 @@ import {
   Notebook,
   Cog,
   MessageSquare,
-  Cone,
+  Film,
 } from "lucide-react";
 import { FaXTwitter } from "react-icons/fa6";
 import { FiGithub } from "react-icons/fi";
@@ -22,7 +22,7 @@ import { FiGithub } from "react-icons/fi";
 const NAV_ITEMS = [
   { href: "/diary/blogs", label: "Diary", icon: Notebook },
   { href: "/projects", label: "Projects", icon: LightbulbIcon },
-  { href: "/spotlight", label: "Spotlight", icon: Cone },
+  { href: "/arts", label: "Arts", icon: Film },
   { href: "/gears", label: "Gears", icon: Cog },
   { href: "/chat", label: "Chat", icon: MessageSquare },
 ];

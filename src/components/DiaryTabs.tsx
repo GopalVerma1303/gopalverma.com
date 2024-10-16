@@ -30,21 +30,13 @@ export default function DiaryTabs() {
   const pathname = usePathname();
 
   // Show tabs only on main blog, notes, and arts pages
-  const showTabs =
-    pathname === "/diary/blogs" ||
-    pathname === "/diary/notes" ||
-    pathname === "/diary/arts";
+  const showTabs = pathname === "/diary/blogs" || pathname === "/diary/notes";
 
   if (!showTabs) {
     return null;
   }
 
-  const activeTab =
-    pathname === "/diary/blogs"
-      ? "blogs"
-      : pathname === "/diary/notes"
-        ? "notes"
-        : "arts";
+  const activeTab = pathname === "/diary/blogs" ? "blogs" : "notes";
 
   return (
     <nav className="flex md:flex-row flex-col gap-x-4 mb-16">
@@ -57,11 +49,6 @@ export default function DiaryTabs() {
         href="/diary/notes"
         label="Notes"
         isActive={activeTab === "notes"}
-      />
-      <LinkItem
-        href="/diary/arts"
-        label="Arts"
-        isActive={activeTab === "arts"}
       />
     </nav>
   );

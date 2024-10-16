@@ -9,7 +9,7 @@ export default function DynamicWidth({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  const isWideWidthPage = pathname === "/projects" || pathname === "/spotlight";
+  const isWideWidthPage = pathname === "/projects" || pathname === "/arts";
 
   return (
     <div className={cn("mx-auto", isWideWidthPage ? "max-w-5xl" : "max-w-2xl")}>
