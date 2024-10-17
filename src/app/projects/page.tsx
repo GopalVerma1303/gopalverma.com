@@ -26,7 +26,7 @@ function ProjectRow({ project, index }) {
       }}
       className="group flex items-center space-x-[18px] w-full opacity-70 hover:opacity-100 transition-opacity duration-300 relative"
     >
-      <Avatar className="size-14 rounded-md ">
+      <Avatar className="size-14 rounded-md">
         <AvatarImage
           alt={"Gopal Verma"}
           src={`/icons/${project.icon}.png`}
