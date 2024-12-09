@@ -66,6 +66,9 @@ export default function ArtCard({
           src={`/arts/${item.imgUrl}.png`}
           alt={item.name}
           fill
+          // className={`object-cover transition-all ease-in-out duration-500 ${
+          //   isActive ? "scale-105 blur-[2px]" : "scale-100 blur-0"
+          // } ${imageLoaded ? "opacity-100" : "opacity-0"}`}
           className={`object-cover transition-all ease-in-out duration-500 ${
             isActive ? "scale-105" : "scale-100"
           } ${imageLoaded ? "opacity-100" : "opacity-0"}`}
@@ -79,7 +82,7 @@ export default function ArtCard({
         {isActive && (
           <motion.div
             initial={{ bottom: "-15rem" }}
-            animate={{ bottom: "0.50rem" }}
+            animate={{ bottom: "0.75rem" }}
             exit={{ bottom: "-15rem" }}
             transition={{
               duration: 0.3,
@@ -87,7 +90,7 @@ export default function ArtCard({
               stiffness: 200,
               damping: 23,
             }}
-            className="absolute left-1/2 bottom-[0.5rem] transform -translate-x-1/2 rounded-[14px] p-[1rem] w-[95%] flex flex-col gap-[0.5rem] justify-start items-start bg-background/70 backdrop-blur-xl"
+            className="absolute inset-x-[0.75rem] bottom-[0.75rem] rounded-[14px] p-[1rem] flex flex-col gap-[0.5rem] justify-start items-start bg-background/70 backdrop-blur-xl"
           >
             <div className="flex flex-col w-full">
               <h3 className="text-foreground leading-[0.9] text-md font-bold">
