@@ -1,16 +1,23 @@
 export const brandsData = [
   {
-    "gopx-webui": {
-      name: "GopxWebUI",
-      link: "https://webui.gopx.dev",
-      logo: "/me/gopx-webui.png",
+    "eclair-ui": {
+      name: "Eclair UI",
+      link: "https://eclairui.gopx.dev",
+      logo: "/me/eui.png",
     },
   },
   {
-    "gopx-webui-cli": {
-      name: "gopx-webui-cli",
-      link: "https://www.npmjs.com/package/gopx-webui",
+    "eclairui-cli": {
+      name: "eclairui-cli",
+      link: "https://www.npmjs.com/package/eclair-ui",
       logo: "/icons/npm.png",
+    },
+  },
+  {
+    gnmlabs: {
+      name: "G&M Labs",
+      link: "https://github.com/search?q=org%3Agnmlabs+author%3AGopalVerma1303+is%3Apr",
+      logo: "/me/gnmlabs.png",
     },
   },
   {
@@ -58,7 +65,7 @@ export const brandsData = [
   {
     cds: {
       name: "CDS",
-      link: "https://github.com/codedeployingsquad",
+      link: "https://github.com/search?q=org%3ACodeDeployingSquad+author%3AGopalVerma1303+is%3Apr",
       logo: "/me/cds.png",
     },
   },

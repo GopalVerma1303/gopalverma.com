@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://gopx.dev</id>
     <title>Gopal Verma</title>
-    <updated>2024-10-16T06:40:53.524Z</updated>
+    <updated>2024-12-26T20:29:10.863Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <author>
         <name>Gopal Verma</name>
@@ -16,9 +16,149 @@
     <icon>https://gopx.dev/favicon.ico</icon>
     <rights>CC BY-NC-SA 4.0 2024 © Gopal Verma</rights>
     <entry>
-        <title type="html"><![CDATA[Multiple GitHub accounts on a single machine]]></title>
-        <id>https://gopx.dev/diary/notes/multiple-github-accounts-on-a-single-machine</id>
-        <link href="https://gopx.dev/diary/notes/multiple-github-accounts-on-a-single-machine"/>
+        <title type="html"><![CDATA[Clean my Mac]]></title>
+        <id>https://gopx.dev/diary/notes/clean-my-mac</id>
+        <link href="https://gopx.dev/diary/notes/clean-my-mac"/>
+        <updated>2024-10-28T00:00:00.000Z</updated>
+        <content type="html"><![CDATA[<p>These notes provide a quick guide on how to clean system junk files on your Mac.</p>
+<h2>Why clean your Mac?</h2>
+<p>Regular system cleaning helps:</p>
+<ul>
+<li>Improve your Mac's performance</li>
+<li>Free up valuable storage space</li>
+<li>Remove unnecessary files and applications</li>
+<li>Maintain system stability</li>
+</ul>
+<h2>Common areas to clean</h2>
+<ol>
+<li>User Cache Files</li>
+<li>System Log Files</li>
+<li>Language Files</li>
+<li>User Log Files</li>
+<li>Broken Login Items</li>
+<li>System Cache Files</li>
+</ol>
+<h2>1. User Cache Files</h2>
+<ul>
+<li>
+<p><strong>Why</strong>: Created to speed up apps and processes by storing frequently accessed data.</p>
+</li>
+<li>
+<p><strong>Made of</strong>: Temporary app data, browser caches, preview thumbnails, and downloaded app components.</p>
+</li>
+<li>
+<p><strong>Stored in</strong>: <code>/Library/Caches</code> and <code>/Library/Caches</code></p>
+</li>
+<li>
+<p><strong>Clear Command</strong>:</p>
+<pre><code class="language-bash">rm -rf ~/Library/Caches/* &amp;&amp; sudo rm -rf /Library/Caches/*
+</code></pre>
+</li>
+</ul>
+<h2>2. System Log Files</h2>
+<ul>
+<li>
+<p><strong>Why</strong>: Created to track system events, errors, and activities for troubleshooting.</p>
+</li>
+<li>
+<p><strong>Made of</strong>: System reports, crash logs, diagnostic reports, and installation logs.</p>
+</li>
+<li>
+<p><strong>Stored in</strong>: <code>/var/log</code> and <code>~/Library/Logs</code></p>
+</li>
+<li>
+<p><strong>Clear Command</strong>:</p>
+<pre><code class="language-bash">sudo rm -rf /var/log/* &amp;&amp; rm -rf ~/Library/Logs/*
+</code></pre>
+</li>
+</ul>
+<h2>3. Language Files</h2>
+<ul>
+<li>
+<p><strong>Why</strong>: Stored to support multiple language interfaces in applications.</p>
+</li>
+<li>
+<p><strong>Made of</strong>: Localization files (.lproj folders) for unused languages.</p>
+</li>
+<li>
+<p><strong>Stored in</strong>: <code>/Applications/[AppName]/Contents/Resources</code></p>
+</li>
+<li>
+<p><strong>Clear command</strong>:</p>
+<pre><code class="language-bash">find /Applications -name &quot;*.lproj&quot; -type d ! -name &quot;en.lproj&quot; ! -name &quot;Base.lproj&quot; -exec rm -rf {} \;
+</code></pre>
+</li>
+</ul>
+<h2>4. User Log Files</h2>
+<ul>
+<li>
+<p><strong>Why</strong>: Created to track user-specific application activities and errors.</p>
+</li>
+<li>
+<p><strong>Made of</strong>: App-specific logs, crash reports, and usage data.</p>
+</li>
+<li>
+<p><strong>Stored in</strong>: <code>~/Library/Logs</code> and <code>~/Library/Application Support</code></p>
+</li>
+<li>
+<p><strong>Clear command</strong>:</p>
+<pre><code class="language-bash">rm -rf ~/Library/Logs/* &amp;&amp; rm -rf ~/Library/Application\ Support/*/logs/*
+</code></pre>
+</li>
+</ul>
+<h2>5. Broken Login Items</h2>
+<ul>
+<li>
+<p><strong>Why</strong>: Remnants of uninstalled applications that were set to launch at startup.</p>
+</li>
+<li>
+<p><strong>Made of</strong>: Launch agents, daemons, and login item references.</p>
+</li>
+<li>
+<p><strong>Stored in</strong>: <code>~/Library/LaunchAgents</code> and <code>/Library/LaunchAgents</code></p>
+</li>
+<li>
+<p><strong>Clear command</strong>:</p>
+<pre><code class="language-bash">rm -rf ~/Library/LaunchAgents/* &amp;&amp; sudo rm -rf /Library/LaunchAgents/*
+</code></pre>
+</li>
+</ul>
+<h2>6. System Cache Files</h2>
+<ul>
+<li>
+<p><strong>Why</strong>: Created by macOS to improve system performance and app loading times.</p>
+</li>
+<li>
+<p><strong>Made of</strong>: System-level caches, kernel caches, and framework caches.</p>
+</li>
+<li>
+<p><strong>Stored in</strong>: <code>/System/Library/Caches</code> and <code>/Library/Caches</code></p>
+</li>
+<li>
+<p><strong>Clear command</strong>:</p>
+<pre><code class="language-bash">sudo rm -rf /System/Library/Caches/* &amp;&amp; sudo rm -rf /Library/Caches/*
+</code></pre>
+</li>
+</ul>
+<h2>Important Notes</h2>
+<ul>
+<li>Always backup your data before running these commands</li>
+<li>Some of these commands require administrator privileges (sudo)</li>
+<li>Some system caches will be regenerated automatically after deletion</li>
+<li>Be careful with these commands as they can affect system performance if not used properly</li>
+<li>You can manually delete files by navigating to their respective storage locations using Finder (⌘ + Shift + G to enter the path)</li>
+</ul>
+]]></content>
+        <author>
+            <name>Gopal Verma</name>
+            <email>hi@gopx.dev</email>
+            <uri>https://gopx.dev</uri>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[N accounts on 1 machine]]></title>
+        <id>https://gopx.dev/diary/notes/n-accounts-on-1-machine</id>
+        <link href="https://gopx.dev/diary/notes/n-accounts-on-1-machine"/>
         <updated>2024-10-10T00:00:00.000Z</updated>
         <content type="html"><![CDATA[<p>If you have two GitHub accounts, such as <strong><a href="http://github.com/gopx-office">github.com/gopx-office</a></strong> and <strong><a href="http://github.com/gopx-personal">github.com/gopx-personal</a></strong>, you can easily manage both on the same machine.</p>
 <blockquote>
@@ -69,8 +209,7 @@ ssh-add -K ~/.ssh/github-gopx-personal
 </code></pre>
 <p>Learn more about adding keys to the SSH agent, check out - <a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent">Generating a new SSH key and adding it to the ssh-agent</a>.</p>
 <h2>3. Add SSH Keys to GitHub</h2>
-<p>Copy and add your public keys to GitHub:</p>
-<p>For doing this we need to:</p>
+<p>Copy and add your public keys to GitHub. For doing this we need to:</p>
 <h3>1. Copy the public key</h3>
 <p>We can copy the public key either by opening the github-gopx-office.pub file in vim and then copying the content of it.</p>
 <pre><code class="language-bash">vim ~/.ssh/github-gopx-office.pub
