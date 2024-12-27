@@ -69,11 +69,4 @@ export const brandsData = [
       logo: "/me/cds.png",
     },
   },
-  {
-    resume: {
-      name: "Resume",
-      link: "https://drive.google.com/file/d/1RTgLwFakkKvJUb_96unSw_FmuJJPEpWI/view?usp=sharing",
-      logo: "/me/resume-logo.png",
-    },
-  },
 ];
