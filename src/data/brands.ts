@@ -14,10 +14,10 @@ export const brandsData = [
     },
   },
   {
-    gnmlabs: {
-      name: "G&M Labs",
-      link: "https://github.com/search?q=org%3Agnmlabs+author%3AGopalVerma1303+is%3Apr",
-      logo: "/me/gnmlabs.png",
+    arsanalabs: {
+      name: "Arsana Labs",
+      link: "https://github.com/search?q=org%3Aarsana-labs+author%3AGopalVerma1303+is%3Apr",
+      logo: "/me/arsanalabs.png",
     },
   },
   {
