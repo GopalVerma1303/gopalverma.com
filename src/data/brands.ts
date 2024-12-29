@@ -16,7 +16,7 @@ export const brandsData = [
   {
     arsanalabs: {
       name: "Arsana Labs",
-      link: "https://github.com/search?q=org%3Aarsana-labs+author%3AGopalVerma1303+is%3Apr",
+      link: "https://arsanalabs.com",
       logo: "/me/arsanalabs.png",
     },
   },
