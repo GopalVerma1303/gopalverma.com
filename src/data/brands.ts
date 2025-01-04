@@ -9,7 +9,7 @@ export const brandsData = [
   {
     "eclairui-cli": {
       name: "eclairui-cli",
-      link: "https://www.npmjs.com/package/eclair-ui",
+      link: "https://www.npmjs.com/package/gopx-webui",
       logo: "/icons/npm.png",
     },
   },
