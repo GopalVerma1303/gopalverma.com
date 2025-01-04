@@ -9,6 +9,7 @@ import {
   FaDiscord,
   FaGithub,
 } from "react-icons/fa";
+import { FaBluesky } from "react-icons/fa6";
 import { FaXTwitter } from "react-icons/fa6";
 
 export const socials = {
@@ -52,6 +53,10 @@ export const socials = {
     link: "https://discord.com/users/777003660244418570",
     icon: FaDiscord,
   },
+  bluesky: {
+    link: "https://bsky.app/profile/bettercallgopal.bsky.social",
+    icon: FaBluesky,
+  }
 };
 
 export const email = "hi@gopx.dev";
