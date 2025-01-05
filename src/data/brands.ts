@@ -37,7 +37,7 @@ export const brandsData = [
   {
     quillbook: {
       name: "Quillbook",
-      link: "https://play.google.com/store/apps/details?id=com.quillbook&hl=en",
+      link: "https://www.quillbook.in",
       logo: "/me/quillbook.webp",
     },
   },
