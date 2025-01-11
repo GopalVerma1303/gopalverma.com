@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://gopx.dev</id>
     <title>Gopal Verma</title>
-    <updated>2024-12-27T09:02:48.827Z</updated>
+    <updated>2025-01-11T15:52:05.003Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <author>
         <name>Gopal Verma</name>
@@ -14,7 +14,7 @@
     <subtitle>Gopal Verma's Portfolio</subtitle>
     <logo>https://gopx.dev/og.jpg</logo>
     <icon>https://gopx.dev/favicon.ico</icon>
-    <rights>CC BY-NC-SA 4.0 2024 © Gopal Verma</rights>
+    <rights>CC BY-NC-SA 4.0 2025 © Gopal Verma</rights>
     <entry>
         <title type="html"><![CDATA[Clean my Mac]]></title>
         <id>https://gopx.dev/diary/notes/clean-my-mac</id>
