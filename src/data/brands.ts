@@ -28,6 +28,13 @@ export const brandsData = [
     },
   },
   {
+    "platy-studio": {
+      name: "Platy Studio",
+      link: "https://www.linkedin.com/company/platy-studio/",
+      logo: "/me/platy.png",
+    },
+  },
+  {
     "engineer-codewala": {
       name: "Engineer Codewala",
       link: "https://www.youtube.com/@EngineerCodewala",
