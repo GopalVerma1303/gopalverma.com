@@ -35,6 +35,13 @@ export const brandsData = [
     },
   },
   {
+    ilytics: {
+      name: "Ilytics Technology",
+      link: "https://ilyticstech.com",
+      logo: "/me/ilytics.png",
+    },
+  },
+  {
     "engineer-codewala": {
       name: "Engineer Codewala",
       link: "https://www.youtube.com/@EngineerCodewala",
