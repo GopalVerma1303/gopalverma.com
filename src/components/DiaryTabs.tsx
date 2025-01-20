@@ -4,6 +4,8 @@ import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+type TabType = "blogs" | "notes" | "directory";
+
 interface LinkItemProps {
   href: string;
   label: string;
@@ -30,13 +32,21 @@ export default function DiaryTabs() {
   const pathname = usePathname();
 
   // Show tabs only on main blog, notes, and arts pages
-  const showTabs = pathname === "/diary/blogs" || pathname === "/diary/notes";
+  const showTabs =
+    pathname === "/diary/blogs" ||
+    pathname === "/diary/notes" ||
+    pathname === "/diary/directory";
 
   if (!showTabs) {
     return null;
   }
 
-  const activeTab = pathname === "/diary/blogs" ? "blogs" : "notes";
+  const activeTab =
+    pathname === "/diary/blogs"
+      ? "blogs"
+      : pathname === "/diary/notes"
+        ? "notes"
+        : "directory";
 
   return (
     <nav className="flex md:flex-row flex-col gap-x-4 mb-16">
@@ -49,6 +59,11 @@ export default function DiaryTabs() {
         href="/diary/notes"
         label="Notes"
         isActive={activeTab === "notes"}
+      />
+      <LinkItem
+        href="/diary/directory"
+        label="Directory"
+        isActive={activeTab === "directory"}
       />
     </nav>
   );

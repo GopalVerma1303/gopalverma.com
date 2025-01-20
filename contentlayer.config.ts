@@ -225,9 +225,51 @@ export const Note = defineDocumentType(() => ({
   computedFields,
 }));
 
+const DirectoryItem = defineNestedType(() => ({
+  name: "DirectoryItem",
+  fields: {
+    title: { type: "string", required: true },
+    url: { type: "string", required: true },
+    description: { type: "string", required: true },
+  },
+}));
+
+const DirectoryCategory = defineNestedType(() => ({
+  name: "DirectoryCategory",
+  fields: {
+    category: { type: "string", required: true },
+    items: {
+      type: "list",
+      of: DirectoryItem,
+      required: true,
+    },
+  },
+}));
+
+export const Directory = defineDocumentType(() => ({
+  name: "Directory",
+  filePathPattern: `directory.mdx`,
+  contentType: "mdx",
+  fields: {
+    title: {
+      type: "string",
+      required: true,
+    },
+    description: {
+      type: "string",
+    },
+    links: {
+      type: "list",
+      of: DirectoryCategory,
+      required: true,
+    },
+  },
+  computedFields,
+}));
+
 export default makeSource({
   contentDirPath: "./content",
-  documentTypes: [Home, Blog, Note, Chat, Gear, Art, Project],
+  documentTypes: [Home, Blog, Note, Chat, Gear, Art, Project, Directory],
   mdx: {
     remarkPlugins: [remarkGfm, codeImport, remarkMath],
     rehypePlugins: [
