@@ -47,6 +47,7 @@ export default function DirectoryPage() {
 
   return (
     <div className="relative">
+      {/* <AlphabetNav activeLetters={activeLetters} /> */}
       <section className="mdx pr-10">
         {Object.entries(groupedSections).map(
           ([letter, sections], letterIdx) => (
@@ -109,7 +110,6 @@ export default function DirectoryPage() {
           ),
         )}
       </section>
-      {/* <AlphabetNav activeLetters={activeLetters} /> */}
     </div>
   );
 }

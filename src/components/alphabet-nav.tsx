@@ -18,7 +18,7 @@ export function AlphabetNav({ activeLetters }: AlphabetNavProps) {
   }, []);
 
   return (
-    <nav className="absolute right-0 top-1/2 -translate-y-1/2 flex flex-col gap-0.5 px-2 py-4 text-xs bg-background/80 backdrop-blur-sm rounded-l-lg z-40">
+    <nav className="top-0 w-full flex justify-evenly gap-0.5 py-2 text-xs mb-16">
       {alphabet.map((letter) => (
         <button
           key={letter}
