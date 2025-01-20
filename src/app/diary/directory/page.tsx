@@ -65,9 +65,9 @@ export default function DirectoryPage() {
                     } as React.CSSProperties
                   }
                 >
-                  <h3 className="text-xl font-semibold mb-8 pb-1 relative z-10 border-b tracking-tight">
+                  <h2 className="text-2xl font-extrabold mb-8 pb-1 relative z-10 border-b tracking-tight mdx">
                     {section.category}
-                  </h3>
+                  </h2>
                   <div className="my-6 w-full overflow-y-auto">
                     <table className="w-full">
                       <thead>
