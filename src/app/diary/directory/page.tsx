@@ -1,7 +1,7 @@
 import { allDirectories } from "contentlayer/generated";
 import { generatePageMetadata } from "@/lib/metadata";
 import Link from "next/link";
-import { AlphabetNav } from "@/components/alphabet-nav";
+import { SectionAnchorHeading } from "@/components/section-anchor-heading";
 
 export async function generateMetadata() {
   return generatePageMetadata(
@@ -27,11 +27,6 @@ export default function DirectoryPage() {
       items: [...section.items].sort((a, b) => a.title.localeCompare(b.title)),
     }));
 
-  // Get unique first letters for the alphabet nav
-  const activeLetters = new Set(
-    sortedLinks.map((section) => section.firstLetter),
-  );
-
   // Group sections by first letter
   const groupedSections = sortedLinks.reduce(
     (acc, section) => {
@@ -47,14 +42,10 @@ export default function DirectoryPage() {
 
   return (
     <div className="relative">
-      {/* <AlphabetNav activeLetters={activeLetters} /> */}
-      <section className="mdx pr-10">
+      <section className="mdx">
         {Object.entries(groupedSections).map(
           ([letter, sections], letterIdx) => (
-            <div key={letter} id={`section-${letter}`}>
-              {/* <h2 className="text-3xl font-bold tracking-tight mt-8 mb-6 text-primary sticky top-4 bg-background/80 backdrop-blur-sm z-10"> */}
-              {/*   {letter} */}
-              {/* </h2> */}
+            <div key={letter}>
               {sections.map((section, sectionIdx) => (
                 <div
                   key={section.category}
@@ -65,9 +56,9 @@ export default function DirectoryPage() {
                     } as React.CSSProperties
                   }
                 >
-                  <h2 className="text-2xl font-extrabold mb-8 pb-1 relative z-10 border-b tracking-tight mdx">
+                  <SectionAnchorHeading>
                     {section.category}
-                  </h2>
+                  </SectionAnchorHeading>
                   <div className="my-6 w-full overflow-y-auto">
                     <table className="w-full">
                       <thead>
