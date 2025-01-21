@@ -1,11 +1,8 @@
-//@ts-nocheck
-
 import React from "react";
 import { allNotes } from "contentlayer/generated";
 import { generatePageMetadata } from "@/lib/metadata";
-import Link from "next/link";
-import { formatDate } from "@/lib/utils";
 import NoteRow from "@/components/NoteRow";
+import { SectionAnchorHeading } from "@/components/section-anchor-heading";
 
 export async function generateMetadata() {
   return generatePageMetadata("Notes", "I like to learn", "notes");
@@ -28,7 +25,7 @@ export default function NotePage() {
   return (
     <section className="mdx">
       {posts.map((post, idx) => (
-        <React.Fragment key={post.id}>
+        <React.Fragment key={idx}>
           {idx === 0 || !isSameSubject(post.subject, posts[idx - 1].subject) ? (
             <div
               className="relative mt-16 slide-enter"
@@ -38,7 +35,7 @@ export default function NotePage() {
                 } as React.CSSProperties
               }
             >
-              <h2
+              <SectionAnchorHeading
                 className="text-2xl font-extrabold mb-8 pb-1 relative z-10 border-b tracking-tight mdx"
                 style={
                   {
@@ -47,7 +44,7 @@ export default function NotePage() {
                 }
               >
                 {post.subject}
-              </h2>
+              </SectionAnchorHeading>
             </div>
           ) : null}
           <div
