@@ -30,25 +30,25 @@ export function SectionAnchorHeading({
     <h2
       id={id}
       className={cn(
-        "text-2xl font-extrabold mb-8 pb-1 relative z-10 border-b tracking-tight mdx",
+        "text-2xl font-extrabold mb-8 pb-1 relative z-10 tracking-tight mdx gap-2 flex border-b",
         className,
       )}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       {...props}
     >
+      {children}
       <a
         href={`#${id}`}
         onClick={handleClick}
         className={cn(
-          "absolute -left-5 text-muted-foreground opacity-0 transition-opacity no-underline",
+          "text-muted-foreground opacity-0 transition-opacity no-underline",
           isHovered && "opacity-100",
         )}
         aria-hidden="true"
       >
         #
       </a>
-      {children}
     </h2>
   );
 }

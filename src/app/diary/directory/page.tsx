@@ -56,7 +56,7 @@ export default function DirectoryPage() {
                     } as React.CSSProperties
                   }
                 >
-                  <SectionAnchorHeading>
+                  <SectionAnchorHeading className="border-none">
                     {section.category}
                   </SectionAnchorHeading>
                   <div className="my-6 w-full overflow-y-auto">

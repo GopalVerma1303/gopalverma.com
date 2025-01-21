@@ -36,7 +36,6 @@ export default function NotePage() {
               }
             >
               <SectionAnchorHeading
-                className="text-2xl font-extrabold mb-8 pb-1 relative z-10 border-b tracking-tight mdx"
                 style={
                   {
                     "--enter-stage": idx - 2,
