@@ -72,7 +72,7 @@ const ResumeButton: React.FC = () => {
   return (
     <SponsorButton
       href={
-        "https://drive.google.com/file/d/1UhnQuqESEP7YtVBFiBN5EX1sRatkpdjw/view?usp=sharing"
+        "https://drive.google.com/file/d/12GktmZ_czd-jPY9AexTiF2j8qsFQGq4f/view?usp=sharing"
       }
       variant="blue"
       label="Get my Resume"
