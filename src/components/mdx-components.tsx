@@ -16,7 +16,7 @@ import { SponsorButton, HomeSponsorButtons } from "@/components/SponsorButtons";
 
 const createHeaderComponent = (
   tag: "h1" | "h2" | "h3" | "h4" | "h5" | "h6",
-  baseClassName: string,
+  baseClassName: string
 ) => {
   const HeaderComponent = ({
     className,
@@ -42,7 +42,7 @@ const createHeaderComponent = (
         className={cn(
           baseClassName,
           className,
-          "group relative inline-flex items-center gap-2",
+          "group relative inline-flex items-center gap-2"
         )}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
@@ -54,7 +54,7 @@ const createHeaderComponent = (
           onClick={handleClick}
           className={cn(
             "text-muted-foreground opacity-0 transition-opacity no-underline",
-            isHovered && "opacity-100",
+            isHovered && "opacity-100"
           )}
           aria-hidden="true"
         >
@@ -69,33 +69,33 @@ const createHeaderComponent = (
 const components = {
   h1: createHeaderComponent(
     "h1",
-    "mt-2 scroll-m-20 text-4xl font-extrabold tracking-tight",
+    "mt-2 scroll-m-20 text-4xl font-extrabold tracking-tight"
   ),
   h2: createHeaderComponent(
     "h2",
-    "mt-14 scroll-m-20 text-2xl font-extrabold tracking-tight first:mt-0",
+    "mt-14 scroll-m-20 text-2xl font-extrabold tracking-tight first:mt-0"
   ),
   h3: createHeaderComponent(
     "h3",
-    "mt-8 scroll-m-20 text-xl font-semibold tracking-tight",
+    "mt-8 scroll-m-20 text-xl font-semibold tracking-tight"
   ),
   h4: createHeaderComponent(
     "h4",
-    "mt-8 scroll-m-20 text-lg font-semibold tracking-tight",
+    "mt-8 scroll-m-20 text-lg font-semibold tracking-tight"
   ),
   h5: createHeaderComponent(
     "h5",
-    "mt-8 scroll-m-20 text-md font-semibold tracking-tight",
+    "mt-8 scroll-m-20 text-md font-semibold tracking-tight"
   ),
   h6: createHeaderComponent(
     "h6",
-    "mt-8 scroll-m-20 text-base font-semibold tracking-tight",
+    "mt-8 scroll-m-20 text-base font-semibold tracking-tight"
   ),
   a: ({ className, ...props }) => (
     <a
       className={cn(
         "border-b no-underline text-foreground pb-[1px] transition-all duration-500 ease-in-out hover:border-current",
-        className,
+        className
       )}
       {...props}
     />
@@ -104,7 +104,7 @@ const components = {
     <p
       className={cn(
         "leading-7 text-muted-foreground [&:not(:first-child)]:mt-6",
-        className,
+        className
       )}
       {...props}
     />
@@ -113,7 +113,7 @@ const components = {
     <strong
       className={cn(
         "font-bold text-foreground [&:not(:first-child)]:mt-6",
-        className,
+        className
       )}
       {...props}
     />
@@ -122,7 +122,7 @@ const components = {
     <em
       className={cn(
         "text-muted-foreground/70 [&:not(:first-child)]:mt-6",
-        className,
+        className
       )}
       {...props}
     />
@@ -131,7 +131,7 @@ const components = {
     <del
       className={cn(
         "text-muted-foreground/40 [&:not(:first-child)]:mt-6",
-        className,
+        className
       )}
       {...props}
     />
@@ -149,7 +149,7 @@ const components = {
     <li
       className={cn(
         "text-muted-foreground [&:not(:first-child)]:mt-3",
-        className,
+        className
       )}
       {...props}
     />
@@ -158,7 +158,7 @@ const components = {
     <blockquote
       className={cn(
         "mt-6 border-l-4 pl-6 [&>*]:text-muted-foreground/60",
-        className,
+        className
       )}
       {...props}
     />
@@ -189,7 +189,7 @@ const components = {
     <th
       className={cn(
         "px-4 py-2 border-b text-sm text-foreground text-left font-bold [&[align=center]]:text-center [&[align=right]]:text-right",
-        className,
+        className
       )}
       {...props}
     />
@@ -198,7 +198,7 @@ const components = {
     <td
       className={cn(
         "px-4 py-2 text-left text-sm text-muted-foreground [&[align=center]]:text-center [&[align=right]]:text-right",
-        className,
+        className
       )}
       {...props}
     />
@@ -207,7 +207,7 @@ const components = {
     <pre
       className={cn(
         "mb-4 mt-6 overflow-x-auto rounded-lg border py-4 px-0 dark:bg-[#121212] bg-[#FAFBFB]",
-        className,
+        className
       )}
       {...props}
     />

@@ -10,7 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return generatePageMetadata(
     "Projects",
     "Projects that I created or contributed",
-    "projects",
+    "projects"
   );
 }
 
@@ -28,9 +28,9 @@ function ProjectRow({ project, index }) {
     >
       <Avatar className="size-14 rounded-md">
         <AvatarImage
-          alt={"Gopal Verma"}
+          alt={project.name}
           src={`/icons/${project.icon}.png`}
-          className="filter grayscale"
+          className="filter grayscale group-hover:grayscale-0 transition-all duration-300"
         />
       </Avatar>
 
