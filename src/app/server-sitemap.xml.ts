@@ -12,7 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: note.publishedAt,
   }));
 
-  const routes = ["", "/diary/blog", "/diary/notes"].map((route) => ({
+  const routes = ["", "/diary/blogs", "/diary/notes"].map((route) => ({
     url: `https://gopx.dev${route}`,
     lastModified: new Date().toISOString(),
   }));
