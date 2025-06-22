@@ -11,6 +11,7 @@ import {
 } from "react-icons/fa";
 import { FaBluesky } from "react-icons/fa6";
 import { FaXTwitter } from "react-icons/fa6";
+import { FaThreads } from "react-icons/fa6";
 
 export const socials = {
   github: {
@@ -56,7 +57,11 @@ export const socials = {
   bluesky: {
     link: "https://bsky.app/profile/bettercallgopal.bsky.social",
     icon: FaBluesky,
-  }
+  },
+  threads: {
+    link: "https://www.threads.net/@bettercallgopal",
+    icon: FaThreads,
+  },
 };
 
 export const email = "hi@gopx.dev";

@@ -5,6 +5,8 @@ import {
   HiDocumentCheck,
   HiOutlineBolt,
   HiBolt,
+  HiOutlineHeart,
+  HiHeart,
 } from "react-icons/hi2";
 import { BsRocketTakeoff, BsRocketTakeoffFill } from "react-icons/bs";
 import { cn } from "@/lib/utils";
@@ -58,7 +60,7 @@ function SponsorButton({
         "inline-flex items-center px-4 py-2 rounded-sm ",
         "bg-background text-muted-foreground/70 border border-border/80 w-fit group",
         colorVariants[variant],
-        className,
+        className
       )}
     >
       <span className="group-hover:hidden">{icon}</span>
@@ -68,16 +70,14 @@ function SponsorButton({
   );
 }
 
-const ResumeButton: React.FC = () => {
+const SponsorMeButton: React.FC = () => {
   return (
     <SponsorButton
-      href={
-        "https://drive.google.com/file/d/12GktmZ_czd-jPY9AexTiF2j8qsFQGq4f/view?usp=sharing"
-      }
-      variant="blue"
-      label="Get my Resume"
-      icon={<HiOutlineDocumentCheck className="w-4 h-4 mr-1" />}
-      hoverIcon={<HiDocumentCheck className="w-4 h-4 mr-1" />}
+      href={"https://github.com/sponsors/GopalVerma1303"}
+      variant="rose"
+      label="Sponsor to support Gopal"
+      icon={<FaRegHeart className="w-4 h-4 mr-1" />}
+      hoverIcon={<FaHeart className="w-4 h-4 mr-1" />}
     />
   );
 };
@@ -98,10 +98,10 @@ const RecentPrs: React.FC = () => {
   return (
     <SponsorButton
       href="https://stats.gopx.dev"
-      variant="rose"
+      variant="blue"
       label="Recent PRs"
-      icon=<BsRocketTakeoff className="w-4 h-4 mr-1" />
-      hoverIcon=<BsRocketTakeoffFill className="w-4 h-4 mr-1" />
+      icon={<BsRocketTakeoff className="w-4 h-4 mr-1" />}
+      hoverIcon={<BsRocketTakeoffFill className="w-4 h-4 mr-1" />}
     />
   );
 };
@@ -113,9 +113,9 @@ interface HomeSponsorButtonsProps {
 const HomeSponsorButtons = ({}: HomeSponsorButtonsProps) => {
   return (
     <div className="mt-6 flex-wrap flex gap-2">
+      <SponsorMeButton />
       <RecentPrs />
       <StatsButton />
-      <ResumeButton />
     </div>
   );
 };

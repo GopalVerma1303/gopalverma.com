@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { FaXTwitter } from "react-icons/fa6";
 import { FiGithub } from "react-icons/fi";
+import { TbBrandBluesky } from "react-icons/tb";
 
 const NAV_ITEMS = [
   { href: "/diary/blogs", label: "Diary", icon: Notebook },
@@ -32,6 +33,11 @@ const SOCIAL_LINKS = [
     href: "https://twitter.com/bettercallgopal",
     label: "Twitter",
     icon: FaXTwitter,
+  },
+  {
+    href: "https://bsky.app/profile/bettercallgopal.bsky.social",
+    label: "Bluesky",
+    icon: TbBrandBluesky,
   },
   {
     href: "https://github.com/GopalVerma1303",
@@ -77,7 +83,7 @@ export default function Navbar() {
                 className={cn(
                   buttonVariants({ variant: "ghost" }),
                   "text-muted-foreground",
-                  "hidden md:inline-flex text-md",
+                  "hidden md:inline-flex text-md"
                 )}
               >
                 {item.label}
@@ -92,12 +98,12 @@ export default function Navbar() {
                     className={cn(
                       buttonVariants({ variant: "ghost", size: "icon" }),
                       "text-muted-foreground",
-                      "md:hidden",
+                      "md:hidden"
                     )}
                   >
                     <item.icon className="h-5 w-5" />
                   </Link>
-                ),
+                )
             )}
             {SOCIAL_LINKS.map((item) => (
               <Link
@@ -107,7 +113,7 @@ export default function Navbar() {
                 className={cn(
                   buttonVariants({ variant: "ghost" }),
                   "text-muted-foreground",
-                  "hidden md:inline-flex text-md",
+                  "hidden md:inline-flex text-md"
                 )}
               >
                 <item.icon className="h-5 w-5" />
@@ -122,7 +128,7 @@ export default function Navbar() {
         className={cn(
           buttonVariants({ variant: "secondary", size: "icon" }),
           "fixed right-4 bottom-4 z-50 transition-opacity duration-300",
-          scroll > 300 ? "opacity-100" : "opacity-0 pointer-events-none",
+          scroll > 300 ? "opacity-100" : "opacity-0 pointer-events-none"
         )}
         aria-label="Scroll to top"
       >

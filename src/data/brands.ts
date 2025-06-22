@@ -1,5 +1,12 @@
 export const brandsData = [
   {
+    icicibank: {
+      name: "ICICI Bank",
+      link: "https://www.icicibank.com/",
+      logo: "/me/icicibank.png",
+    },
+  },
+  {
     "eclair-ui": {
       name: "Eclair UI",
       link: "https://eclairui.gopx.dev",

@@ -12,12 +12,21 @@ export const timeline: {
   },
   {
     year: "2024",
-    description:
-      "Final year student at PEC, Chandigarh (ਚੰਡੀਗੜ੍), worked as SDE Intern at BHEL, Haridwar  (हरिद्वर).",
+    description: "Worked at BHEL (SDE Intern), Haridwar (हरिद्वार).",
   },
   {
-    year: "2022 to present",
+    year: "2025",
     description:
-      "Pursuing BS in Data Science from Indian Institute of Technology, Madras (சென்னை) and working as an indie dev.",
+      "Completed my Bachelor of Technology program from PEC, Chandigarh (ਚੰਡੀਗੜ੍ਹ).",
   },
+  {
+    year: "2025 to present",
+    description:
+      "Working at ICICI Bank (Data Science and Analytics Group), Mumbai (मुंबई).",
+  },
+  // {
+  //   year: "2022 to present",
+  //   description:
+  //     "Pursuing BS in Data Science from Indian Institute of Technology, Madras (சென்னை) and working as an indie dev.",
+  // },
 ];
