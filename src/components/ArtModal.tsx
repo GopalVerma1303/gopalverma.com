@@ -157,15 +157,15 @@ export default function ArtModal({ item, isOpen, onClose }: ArtModalProps) {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.98 }}
                 transition={{ duration: 0.5, delay: 0.05 }}
-                className="flex-1 relative bg-muted/20 md:bg-muted/30 pt-16 md:pt-0 overflow-auto md:overflow-auto lg:overflow-hidden"
+                className="flex-1 relative bg-muted/30 overflow-auto md:overflow-auto lg:overflow-hidden"
               >
-                <div className="absolute inset-0 lg:flex lg:items-center lg:justify-center">
-                  <div className="relative w-full h-full max-w-full max-h-full min-h-full md:min-h-full lg:min-h-0">
+                <div className="w-full h-full flex items-center justify-center">
+                  <div className="relative w-full h-full max-w-full max-h-full">
                     <Image
                       src={`/arts/${item.imgUrl}.png`}
                       alt={item.name}
                       fill
-                      className={`object-cover md:object-cover lg:object-contain transition-opacity duration-300 ${
+                      className={`object-contain transition-opacity duration-300 ${
                         imageLoaded ? "opacity-100" : "opacity-0"
                       }`}
                       onLoad={() => setImageLoaded(true)}
@@ -173,7 +173,7 @@ export default function ArtModal({ item, isOpen, onClose }: ArtModalProps) {
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 70vw, 60vw"
                     />
                     {!imageLoaded && (
-                      <div className="absolute inset-0 bg-muted/20 md:bg-muted/30 animate-pulse rounded-lg" />
+                      <div className="absolute inset-0 bg-muted/30 animate-pulse rounded-lg" />
                     )}
                   </div>
                 </div>
@@ -242,32 +242,32 @@ export default function ArtModal({ item, isOpen, onClose }: ArtModalProps) {
                   </motion.div>
 
                   {/* Action Buttons */}
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 10 }}
-                    transition={{ duration: 0.4, delay: 0.3 }}
-                    className="pt-6 border-t border-border"
-                  >
-                    <div className="flex flex-col gap-3">
-                      <button
-                        onClick={handleDownload}
-                        className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors duration-200 font-medium text-sm underline-offset-4 hover:underline"
-                        title="Download image"
-                      >
-                        <Download className="w-4 h-4" />
-                        Download
-                      </button>
-                      <button
-                        onClick={handleShare}
-                        className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors duration-200 font-medium text-sm underline-offset-4 hover:underline"
-                        title="Share artwork"
-                      >
-                        <Share2 className="w-4 h-4" />
-                        Share
-                      </button>
-                    </div>
-                  </motion.div>
+                  {/* <motion.div */}
+                  {/*   initial={{ opacity: 0, y: 10 }} */}
+                  {/*   animate={{ opacity: 1, y: 0 }} */}
+                  {/*   exit={{ opacity: 0, y: 10 }} */}
+                  {/*   transition={{ duration: 0.4, delay: 0.3 }} */}
+                  {/*   className="pt-6 border-t border-border" */}
+                  {/* > */}
+                  {/*   <div className="flex flex-col gap-3"> */}
+                  {/*     <button */}
+                  {/*       onClick={handleDownload} */}
+                  {/*       className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors duration-200 font-medium text-sm underline-offset-4 hover:underline" */}
+                  {/*       title="Download image" */}
+                  {/*     > */}
+                  {/*       <Download className="w-4 h-4" /> */}
+                  {/*       Download */}
+                  {/*     </button> */}
+                  {/*     <button */}
+                  {/*       onClick={handleShare} */}
+                  {/*       className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors duration-200 font-medium text-sm underline-offset-4 hover:underline" */}
+                  {/*       title="Share artwork" */}
+                  {/*     > */}
+                  {/*       <Share2 className="w-4 h-4" /> */}
+                  {/*       Share */}
+                  {/*     </button> */}
+                  {/*   </div> */}
+                  {/* </motion.div> */}
                 </div>
               </motion.div>
             </div>
