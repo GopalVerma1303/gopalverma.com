@@ -2,10 +2,7 @@
 
 import React, { useCallback, useState } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
-import { RiMapPin2Fill } from "react-icons/ri";
-import { FaCalendar } from "react-icons/fa";
-import { MdCamera } from "react-icons/md";
+import { motion } from "framer-motion";
 import { format, parseISO } from "date-fns";
 
 interface ArtItem {
@@ -20,8 +17,7 @@ interface ArtItem {
 interface ArtCardProps {
   item: ArtItem;
   index: number;
-  isActive: boolean;
-  onItemClick: (index: number) => void;
+  onItemClick: (item: ArtItem) => void;
 }
 
 const shimmer = (w: number, h: number) => `
@@ -43,80 +39,38 @@ const toBase64 = (str: string) =>
     ? Buffer.from(str).toString("base64")
     : window.btoa(str);
 
-export default function ArtCard({
-  item,
-  index,
-  isActive,
-  onItemClick,
-}: ArtCardProps) {
+export default function ArtCard({ item, index, onItemClick }: ArtCardProps) {
   const [imageLoaded, setImageLoaded] = useState(false);
-  const formattedDate = format(parseISO(item.date), "MMM yyyy");
 
   const handleItemClick = useCallback(() => {
-    onItemClick(index);
-  }, [index, onItemClick]);
+    onItemClick(item);
+  }, [item, onItemClick]);
 
   return (
     <motion.div
       onClick={handleItemClick}
-      className="relative rounded-none overflow-hidden cursor-pointer"
+      className="relative rounded-none overflow-hidden cursor-pointer group"
+      whileHover={{ scale: 1.02 }}
+      transition={{ duration: 0.2 }}
     >
       <div className="relative w-full pt-[100%]">
         <Image
           src={`/arts/${item.imgUrl}.png`}
           alt={item.name}
           fill
-          // className={`object-cover transition-all ease-in-out duration-500 ${
-          //   isActive ? "scale-105 blur-[2px]" : "scale-100 blur-0"
-          // } ${imageLoaded ? "opacity-100" : "opacity-0"}`}
-          className={`object-cover transition-all ease-in-out duration-500 ${
-            isActive ? "scale-105" : "scale-100"
-          } ${imageLoaded ? "opacity-100" : "opacity-0"}`}
+          className={`object-cover transition-all ease-in-out duration-300 ${
+            imageLoaded ? "opacity-100" : "opacity-0"
+          } group-hover:brightness-110`}
           onLoadingComplete={() => setImageLoaded(true)}
           placeholder="blur"
-          blurDataURL={`data:image/svg+xml;base64,${toBase64(shimmer(700, 475))}`}
+          blurDataURL={`data:image/svg+xml;base64,${toBase64(
+            shimmer(700, 475)
+          )}`}
         />
-      </div>
 
-      <AnimatePresence>
-        {isActive && (
-          <motion.div
-            initial={{ bottom: "-15rem" }}
-            animate={{ bottom: "0.75rem" }}
-            exit={{ bottom: "-15rem" }}
-            transition={{
-              duration: 0.3,
-              type: "spring",
-              stiffness: 200,
-              damping: 23,
-            }}
-            className="absolute inset-x-[0.75rem] bottom-[0.75rem] rounded-[14px] p-[1rem] flex flex-col gap-[0.5rem] justify-start items-start bg-background/70 backdrop-blur-xl"
-          >
-            <div className="flex flex-col w-full">
-              <h3 className="text-foreground leading-[0.9] text-md font-bold">
-                {item.name}
-              </h3>
-              <p className="text-sm font-medium text-muted-foreground mt-1">
-                {item.desc}
-              </p>
-              <div className="flex flex-col mt-8 gap-1 text-muted-foreground">
-                <span className="text-xs flex align-middle items-center gap-1">
-                  <RiMapPin2Fill />
-                  {item.loc}
-                </span>
-                <span className="text-xs flex items-center gap-1">
-                  <FaCalendar />
-                  {formattedDate}
-                </span>
-                <span className="text-xs flex items-center gap-1">
-                  <MdCamera />
-                  {item.shotOn}
-                </span>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+        {/* Overlay on hover */}
+        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300" />
+      </div>
     </motion.div>
   );
 }

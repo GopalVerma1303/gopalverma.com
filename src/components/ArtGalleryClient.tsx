@@ -3,6 +3,7 @@
 
 import React from "react";
 import ArtCard from "@/components/ArtCard";
+import ArtModal from "@/components/ArtModal";
 
 interface ArtItem {
   name: string;
@@ -14,49 +15,44 @@ interface ArtItem {
 }
 
 function ArtGalleryClient({ items }: { items: ArtItem[] }) {
-  const [activeItemIndex, setActiveItemIndex] = React.useState<number | null>(
-    null,
-  );
+  const [selectedItem, setSelectedItem] = React.useState<ArtItem | null>(null);
+  const [isModalOpen, setIsModalOpen] = React.useState(false);
 
-  const handleItemClick = React.useCallback((index: number) => {
-    setActiveItemIndex((prevIndex) => (prevIndex === index ? null : index));
+  const handleItemClick = React.useCallback((item: ArtItem) => {
+    setSelectedItem(item);
+    setIsModalOpen(true);
   }, []);
 
-  const handleOutsideClick = React.useCallback((e: MouseEvent) => {
-    if (!(e.target as HTMLElement).closest(".rounded-none")) {
-      setActiveItemIndex(null);
-    }
+  const handleCloseModal = React.useCallback(() => {
+    setIsModalOpen(false);
+    setSelectedItem(null);
   }, []);
-
-  React.useEffect(() => {
-    document.addEventListener("click", handleOutsideClick);
-    return () => {
-      document.removeEventListener("click", handleOutsideClick);
-    };
-  }, [handleOutsideClick]);
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-1 mt-12">
-      {items.map((item: ArtItem, index: number) => (
-        <div
-          key={index}
-          className="slide-enter"
-          style={
-            {
-              "--enter-stage": index,
-              "--enter-step": "60ms",
-            } as React.CSSProperties
-          }
-        >
-          <ArtCard
-            item={item}
-            index={index}
-            isActive={activeItemIndex === index}
-            onItemClick={handleItemClick}
-          />
-        </div>
-      ))}
-    </div>
+    <>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-1 mt-12">
+        {items.map((item: ArtItem, index: number) => (
+          <div
+            key={index}
+            className="slide-enter"
+            style={
+              {
+                "--enter-stage": index,
+                "--enter-step": "60ms",
+              } as React.CSSProperties
+            }
+          >
+            <ArtCard item={item} index={index} onItemClick={handleItemClick} />
+          </div>
+        ))}
+      </div>
+
+      <ArtModal
+        item={selectedItem}
+        isOpen={isModalOpen}
+        onClose={handleCloseModal}
+      />
+    </>
   );
 }
 
