@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useCallback, useState } from "react";
+import type React from "react";
+import { useCallback, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { RiMapPin2Fill } from "react-icons/ri";
 import { FaCalendar } from "react-icons/fa";
-import { MdCamera } from "react-icons/md";
+import { MdCamera, MdFullscreen } from "react-icons/md";
 import { format, parseISO } from "date-fns";
 
 interface ArtItem {
@@ -22,20 +23,21 @@ interface ArtCardProps {
   index: number;
   isActive: boolean;
   onItemClick: (index: number) => void;
+  onEnlargeClick: (index: number) => void;
 }
 
 const shimmer = (w: number, h: number) => `
 <svg width="${w}" height="${h}" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
   <defs>
     <linearGradient id="g">
-      <stop stop-color="#333" offset="20%" />
-      <stop stop-color="#222" offset="50%" />
-      <stop stop-color="#333" offset="70%" />
+      <stop stopColor="#333" offset="20%" />
+      <stop stopColor="#222" offset="50%" />
+      <stop stopColor="#333" offset="70%" />
     </linearGradient>
   </defs>
   <rect width="${w}" height="${h}" fill="#333" />
   <rect id="r" width="${w}" height="${h}" fill="url(#g)" />
-  <animate xlink:href="#r" attributeName="x" from="-${w}" to="${w}" dur="1s" repeatCount="indefinite"  />
+  <animate xlinkHref="#r" attributeName="x" from="-${w}" to="${w}" dur="1s" repeatCount="indefinite"  />
 </svg>`;
 
 const toBase64 = (str: string) =>
@@ -48,13 +50,25 @@ export default function ArtCard({
   index,
   isActive,
   onItemClick,
+  onEnlargeClick,
 }: ArtCardProps) {
   const [imageLoaded, setImageLoaded] = useState(false);
+  const [isFullscreenClicked, setIsFullscreenClicked] = useState(false);
   const formattedDate = format(parseISO(item.date), "MMM dd, yyyy");
 
   const handleItemClick = useCallback(() => {
     onItemClick(index);
+    setIsFullscreenClicked(false);
   }, [index, onItemClick]);
+
+  const handleEnlargeClick = useCallback(
+    (e: React.MouseEvent) => {
+      e.stopPropagation();
+      setIsFullscreenClicked(true);
+      onEnlargeClick(index);
+    },
+    [index, onEnlargeClick]
+  );
 
   return (
     <motion.div
@@ -66,9 +80,6 @@ export default function ArtCard({
           src={`/arts/${item.imgUrl}.png`}
           alt={item.name}
           fill
-          // className={`object-cover transition-all ease-in-out duration-500 ${
-          //   isActive ? "scale-105 blur-[2px]" : "scale-100 blur-0"
-          // } ${imageLoaded ? "opacity-100" : "opacity-0"}`}
           className={`object-cover transition-all ease-in-out duration-500 ${
             isActive ? "scale-105" : "scale-100"
           } ${imageLoaded ? "opacity-100" : "opacity-0"}`}
@@ -80,11 +91,14 @@ export default function ArtCard({
         />
       </div>
 
+      {/* Menu Popup with Enlarge Button as part of it */}
       <AnimatePresence>
         {isActive && (
           <motion.div
             initial={{ bottom: "-15rem" }}
-            animate={{ bottom: "0.75rem" }}
+            animate={{
+              bottom: isFullscreenClicked ? "-15rem" : "0.75rem",
+            }}
             exit={{ bottom: "-15rem" }}
             transition={{
               duration: 0.3,
@@ -92,28 +106,39 @@ export default function ArtCard({
               stiffness: 200,
               damping: 23,
             }}
-            className="absolute inset-x-[0.75rem] bottom-[0.75rem] rounded-[14px] p-[1rem] flex flex-col gap-[0.5rem] justify-start items-start bg-background/70 backdrop-blur-xl"
+            className="absolute inset-x-[0.75rem] bottom-[0.75rem]"
           >
-            <div className="flex flex-col w-full">
-              <h3 className="text-foreground leading-[0.9] text-md font-bold">
-                {item.name}
-              </h3>
-              <p className="text-sm font-medium text-muted-foreground mt-1">
-                {item.desc}
-              </p>
-              <div className="flex flex-col mt-8 gap-1 text-muted-foreground">
-                <span className="text-xs flex align-middle items-center gap-1">
-                  <RiMapPin2Fill />
-                  {item.loc}
-                </span>
-                <span className="text-xs flex items-center gap-1">
-                  <FaCalendar />
-                  {formattedDate}
-                </span>
-                <span className="text-xs flex items-center gap-1">
-                  <MdCamera />
-                  {item.shotOn}
-                </span>
+            {/* Fullscreen Button - Part of the menu container, positioned above */}
+            <motion.button
+              onClick={handleEnlargeClick}
+              className="absolute -top-10 right-0 p-2 rounded-xl bg-background/70 hover:bg-background/90 transition-colors duration-200 backdrop-blur-sm shadow-lg"
+            >
+              <MdFullscreen className="w-4 h-4 text-foreground" />
+            </motion.button>
+
+            {/* Menu Content */}
+            <div className="rounded-xl p-[1rem] flex flex-col gap-[0.5rem] justify-start items-start bg-background/70 backdrop-blur-xl">
+              <div className="flex flex-col w-full">
+                <h3 className="text-foreground leading-[0.9] text-md font-bold">
+                  {item.name}
+                </h3>
+                <p className="text-sm font-medium text-muted-foreground mt-1">
+                  {item.desc}
+                </p>
+                <div className="flex flex-col mt-8 gap-1 text-muted-foreground">
+                  <span className="text-xs flex align-middle items-center gap-1">
+                    <RiMapPin2Fill />
+                    {item.loc}
+                  </span>
+                  <span className="text-xs flex items-center gap-1">
+                    <FaCalendar />
+                    {formattedDate}
+                  </span>
+                  <span className="text-xs flex items-center gap-1">
+                    <MdCamera />
+                    {item.shotOn}
+                  </span>
+                </div>
               </div>
             </div>
           </motion.div>
