@@ -58,8 +58,6 @@ export default function ArtModal({ item, isOpen, onClose }: ArtModalProps) {
     if (navigator.share) {
       try {
         await navigator.share({
-          title: item.name,
-          text: item.desc,
           url: artUrl,
         });
       } catch (error) {
@@ -150,6 +148,32 @@ export default function ArtModal({ item, isOpen, onClose }: ArtModalProps) {
               <X className="w-5 h-5 text-foreground" />
             </motion.button>
 
+            {/* Action Buttons - Top Left */}
+            {/* <div className="absolute top-4 left-4 z-20 flex flex-row lg:flex-col md:flex-row sm:flex-row gap-2"> */}
+            {/*   <motion.button */}
+            {/*     initial={{ opacity: 0, scale: 0.8 }} */}
+            {/*     animate={{ opacity: 1, scale: 1 }} */}
+            {/*     exit={{ opacity: 0, scale: 0.8 }} */}
+            {/*     transition={{ duration: 0.3, delay: 0.1 }} */}
+            {/*     onClick={handleDownload} */}
+            {/*     className="p-2 rounded-full bg-muted backdrop-blur-sm hover:bg-muted/70 transition-colors duration-200" */}
+            {/*     title="Download image" */}
+            {/*   > */}
+            {/*     <Download className="w-5 h-5 text-foreground" /> */}
+            {/*   </motion.button> */}
+            {/*   <motion.button */}
+            {/*     initial={{ opacity: 0, scale: 0.8 }} */}
+            {/*     animate={{ opacity: 1, scale: 1 }} */}
+            {/*     exit={{ opacity: 0, scale: 0.8 }} */}
+            {/*     transition={{ duration: 0.3, delay: 0.15 }} */}
+            {/*     onClick={handleShare} */}
+            {/*     className="p-2 rounded-full bg-muted backdrop-blur-sm hover:bg-muted/70 transition-colors duration-200" */}
+            {/*     title="Share artwork" */}
+            {/*   > */}
+            {/*     <Share2 className="w-5 h-5 text-foreground" /> */}
+            {/*   </motion.button> */}
+            {/* </div> */}
+
             <div className="flex flex-col lg:flex-row h-full">
               {/* Image Section - Takes up most of the space */}
               <motion.div
@@ -199,7 +223,6 @@ export default function ArtModal({ item, isOpen, onClose }: ArtModalProps) {
                       {item.name}
                     </h1>
                   </motion.div>
-
                   {/* Description */}
                   <motion.div
                     initial={{ opacity: 0, y: 10 }}
@@ -211,7 +234,6 @@ export default function ArtModal({ item, isOpen, onClose }: ArtModalProps) {
                       {item.desc}
                     </p>
                   </motion.div>
-
                   {/* Metadata */}
                   <motion.div
                     initial={{ opacity: 0, y: 10 }}
@@ -240,34 +262,33 @@ export default function ArtModal({ item, isOpen, onClose }: ArtModalProps) {
                       </span>
                     </div>
                   </motion.div>
-
                   {/* Action Buttons */}
-                  {/* <motion.div */}
-                  {/*   initial={{ opacity: 0, y: 10 }} */}
-                  {/*   animate={{ opacity: 1, y: 0 }} */}
-                  {/*   exit={{ opacity: 0, y: 10 }} */}
-                  {/*   transition={{ duration: 0.4, delay: 0.3 }} */}
-                  {/*   className="pt-6 border-t border-border" */}
-                  {/* > */}
-                  {/*   <div className="flex flex-col gap-3"> */}
-                  {/*     <button */}
-                  {/*       onClick={handleDownload} */}
-                  {/*       className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors duration-200 font-medium text-sm underline-offset-4 hover:underline" */}
-                  {/*       title="Download image" */}
-                  {/*     > */}
-                  {/*       <Download className="w-4 h-4" /> */}
-                  {/*       Download */}
-                  {/*     </button> */}
-                  {/*     <button */}
-                  {/*       onClick={handleShare} */}
-                  {/*       className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors duration-200 font-medium text-sm underline-offset-4 hover:underline" */}
-                  {/*       title="Share artwork" */}
-                  {/*     > */}
-                  {/*       <Share2 className="w-4 h-4" /> */}
-                  {/*       Share */}
-                  {/*     </button> */}
-                  {/*   </div> */}
-                  {/* </motion.div> */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 10 }}
+                    transition={{ duration: 0.4, delay: 0.3 }}
+                    className="pt-6 border-t border-border"
+                  >
+                    <div className="flex flex-col gap-3">
+                      <button
+                        onClick={handleDownload}
+                        className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors duration-200 font-medium text-sm underline-offset-4 hover:underline"
+                        title="Download image"
+                      >
+                        <Download className="w-4 h-4" />
+                        Download
+                      </button>
+                      <button
+                        onClick={handleShare}
+                        className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors duration-200 font-medium text-sm underline-offset-4 hover:underline"
+                        title="Share artwork"
+                      >
+                        <Share2 className="w-4 h-4" />
+                        Share
+                      </button>
+                    </div>
+                  </motion.div>
                 </div>
               </motion.div>
             </div>
