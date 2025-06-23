@@ -23,7 +23,7 @@ interface ArtModalProps {
 
 export default function ArtModal({ item, isOpen, onClose }: ArtModalProps) {
   const [imageLoaded, setImageLoaded] = React.useState(false);
-  const formattedDate = item ? format(parseISO(item.date), "MMM yyyy") : "";
+  const formattedDate = item ? format(parseISO(item.date), "MMM dd, yyyy") : "";
 
   const handleBackdropClick = (e: React.MouseEvent) => {
     if (e.target === e.currentTarget) {
@@ -53,12 +53,14 @@ export default function ArtModal({ item, isOpen, onClose }: ArtModalProps) {
   const handleShare = async () => {
     if (!item) return;
 
+    const artUrl = `${window.location.origin}/arts/${item.imgUrl}.png`;
+
     if (navigator.share) {
       try {
         await navigator.share({
           title: item.name,
           text: item.desc,
-          url: window.location.href,
+          url: artUrl,
         });
       } catch (error) {
         console.error("Share failed:", error);
@@ -66,7 +68,7 @@ export default function ArtModal({ item, isOpen, onClose }: ArtModalProps) {
     } else {
       // Fallback: copy to clipboard
       try {
-        await navigator.clipboard.writeText(window.location.href);
+        await navigator.clipboard.writeText(artUrl);
         // You could add a toast notification here
         console.log("Link copied to clipboard");
       } catch (error) {
@@ -110,7 +112,7 @@ export default function ArtModal({ item, isOpen, onClose }: ArtModalProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
+          transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
           className="fixed inset-0 z-50 flex items-center justify-center"
         >
           {/* Backdrop with instant proportional blur */}
@@ -118,7 +120,7 @@ export default function ArtModal({ item, isOpen, onClose }: ArtModalProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
+            transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
             className="absolute inset-0 bg-background/60 cursor-pointer"
             style={{
               backdropFilter: "blur(20px)",
@@ -133,7 +135,7 @@ export default function ArtModal({ item, isOpen, onClose }: ArtModalProps) {
             initial={{ scale: 0.95, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.95, opacity: 0 }}
-            transition={{ duration: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
+            transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close Button */}
@@ -141,7 +143,7 @@ export default function ArtModal({ item, isOpen, onClose }: ArtModalProps) {
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.8 }}
-              transition={{ duration: 0.15, delay: 0.05 }}
+              transition={{ duration: 0.3, delay: 0.05 }}
               onClick={onClose}
               className="absolute top-4 right-4 z-20 p-2 rounded-full bg-muted backdrop-blur-sm hover:bg-muted/70 transition-colors duration-200"
             >
@@ -154,16 +156,16 @@ export default function ArtModal({ item, isOpen, onClose }: ArtModalProps) {
                 initial={{ opacity: 0, scale: 0.98 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.98 }}
-                transition={{ duration: 0.25, delay: 0.05 }}
-                className="flex-1 relative bg-muted/20 md:bg-muted/30 pt-16 md:pt-0"
+                transition={{ duration: 0.5, delay: 0.05 }}
+                className="flex-1 relative bg-muted/20 md:bg-muted/30 pt-16 md:pt-0 overflow-auto md:overflow-auto lg:overflow-hidden"
               >
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="relative w-full h-full max-w-full max-h-full">
+                <div className="absolute inset-0 lg:flex lg:items-center lg:justify-center">
+                  <div className="relative w-full h-full max-w-full max-h-full min-h-full md:min-h-full lg:min-h-0">
                     <Image
                       src={`/arts/${item.imgUrl}.png`}
                       alt={item.name}
                       fill
-                      className={`object-contain transition-opacity duration-300 ${
+                      className={`object-cover md:object-cover lg:object-contain transition-opacity duration-300 ${
                         imageLoaded ? "opacity-100" : "opacity-0"
                       }`}
                       onLoad={() => setImageLoaded(true)}
@@ -179,11 +181,11 @@ export default function ArtModal({ item, isOpen, onClose }: ArtModalProps) {
 
               {/* Info Panel - Minimal and clean */}
               <motion.div
-                className="w-full md:w-80 lg:w-80 xl:w-96 bg-background border-t md:border-t-0 md:border-l border-border"
+                className="w-full md:w-full lg:w-96 bg-background border-t md:border-t-0 md:border-l border-border"
                 initial={{ opacity: 0, x: 0 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: 0 }}
-                transition={{ duration: 0.25, delay: 0.1 }}
+                transition={{ duration: 0.5, delay: 0.1 }}
               >
                 <div className="p-6 lg:p-8 h-full flex flex-col justify-center space-y-6">
                   {/* Title */}
@@ -191,7 +193,7 @@ export default function ArtModal({ item, isOpen, onClose }: ArtModalProps) {
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 10 }}
-                    transition={{ duration: 0.2, delay: 0.15 }}
+                    transition={{ duration: 0.4, delay: 0.15 }}
                   >
                     <h1 className="text-xl sm:text-2xl lg:text-3xl font-light text-foreground leading-tight tracking-tight">
                       {item.name}
@@ -203,7 +205,7 @@ export default function ArtModal({ item, isOpen, onClose }: ArtModalProps) {
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 10 }}
-                    transition={{ duration: 0.2, delay: 0.2 }}
+                    transition={{ duration: 0.4, delay: 0.2 }}
                   >
                     <p className="text-sm sm:text-base text-muted-foreground leading-relaxed font-light">
                       {item.desc}
@@ -215,7 +217,7 @@ export default function ArtModal({ item, isOpen, onClose }: ArtModalProps) {
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 10 }}
-                    transition={{ duration: 0.2, delay: 0.25 }}
+                    transition={{ duration: 0.4, delay: 0.25 }}
                     className="space-y-4 pt-6 border-t border-border"
                   >
                     <div className="flex items-center gap-3">
@@ -225,46 +227,47 @@ export default function ArtModal({ item, isOpen, onClose }: ArtModalProps) {
                       </span>
                     </div>
                     <div className="flex items-center gap-3">
-                      <Calendar className="w-4 h-4 text-muted-foreground" />
-                      <span className="text-sm text-muted-foreground font-light">
-                        {formattedDate}
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-3">
                       <Camera className="w-4 h-4 text-muted-foreground" />
                       <span className="text-sm text-muted-foreground font-light">
                         {item.shotOn}
                       </span>
                     </div>
+
+                    <div className="flex items-center gap-3">
+                      <Calendar className="w-4 h-4 text-muted-foreground" />
+                      <span className="text-sm text-muted-foreground font-light">
+                        {formattedDate}
+                      </span>
+                    </div>
                   </motion.div>
 
                   {/* Action Buttons */}
-                  {/* <motion.div */}
-                  {/*   initial={{ opacity: 0, y: 10 }} */}
-                  {/*   animate={{ opacity: 1, y: 0 }} */}
-                  {/*   exit={{ opacity: 0, y: 10 }} */}
-                  {/*   transition={{ duration: 0.2, delay: 0.3 }} */}
-                  {/*   className="pt-6 border-t border-border" */}
-                  {/* > */}
-                  {/*   <div className="flex flex-col gap-3"> */}
-                  {/*     <button */}
-                  {/*       onClick={handleDownload} */}
-                  {/*       className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors duration-200 font-medium text-sm underline-offset-4 hover:underline" */}
-                  {/*       title="Download image" */}
-                  {/*     > */}
-                  {/*       <Download className="w-4 h-4" /> */}
-                  {/*       Download */}
-                  {/*     </button> */}
-                  {/*     <button */}
-                  {/*       onClick={handleShare} */}
-                  {/*       className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors duration-200 font-medium text-sm underline-offset-4 hover:underline" */}
-                  {/*       title="Share artwork" */}
-                  {/*     > */}
-                  {/*       <Share2 className="w-4 h-4" /> */}
-                  {/*       Share */}
-                  {/*     </button> */}
-                  {/*   </div> */}
-                  {/* </motion.div> */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 10 }}
+                    transition={{ duration: 0.4, delay: 0.3 }}
+                    className="pt-6 border-t border-border"
+                  >
+                    <div className="flex flex-col gap-3">
+                      <button
+                        onClick={handleDownload}
+                        className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors duration-200 font-medium text-sm underline-offset-4 hover:underline"
+                        title="Download image"
+                      >
+                        <Download className="w-4 h-4" />
+                        Download
+                      </button>
+                      <button
+                        onClick={handleShare}
+                        className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors duration-200 font-medium text-sm underline-offset-4 hover:underline"
+                        title="Share artwork"
+                      >
+                        <Share2 className="w-4 h-4" />
+                        Share
+                      </button>
+                    </div>
+                  </motion.div>
                 </div>
               </motion.div>
             </div>

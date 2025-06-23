@@ -50,7 +50,6 @@ export default function ArtCard({ item, index, onItemClick }: ArtCardProps) {
     <motion.div
       onClick={handleItemClick}
       className="relative rounded-none overflow-hidden cursor-pointer group"
-      whileHover={{ scale: 1.02 }}
       transition={{ duration: 0.2 }}
     >
       <div className="relative w-full pt-[100%]">
