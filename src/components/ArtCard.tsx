@@ -50,7 +50,7 @@ export default function ArtCard({
   onItemClick,
 }: ArtCardProps) {
   const [imageLoaded, setImageLoaded] = useState(false);
-  const formattedDate = format(parseISO(item.date), "MMM yyyy");
+  const formattedDate = format(parseISO(item.date), "MMM dd, yyyy");
 
   const handleItemClick = useCallback(() => {
     onItemClick(index);
@@ -74,7 +74,9 @@ export default function ArtCard({
           } ${imageLoaded ? "opacity-100" : "opacity-0"}`}
           onLoadingComplete={() => setImageLoaded(true)}
           placeholder="blur"
-          blurDataURL={`data:image/svg+xml;base64,${toBase64(shimmer(700, 475))}`}
+          blurDataURL={`data:image/svg+xml;base64,${toBase64(
+            shimmer(700, 475)
+          )}`}
         />
       </div>
 
