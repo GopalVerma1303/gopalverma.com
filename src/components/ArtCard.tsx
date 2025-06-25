@@ -108,16 +108,8 @@ export default function ArtCard({
             }}
             className="absolute inset-x-[0.75rem] bottom-[0.75rem]"
           >
-            {/* Fullscreen Button - Part of the menu container, positioned above */}
-            <motion.button
-              onClick={handleEnlargeClick}
-              className="absolute -top-10 right-0 p-2 rounded-xl bg-background/70 hover:bg-background/90 transition-colors duration-200 backdrop-blur-sm shadow-lg"
-            >
-              <MdFullscreen className="w-4 h-4 text-foreground" />
-            </motion.button>
-
             {/* Menu Content */}
-            <div className="rounded-xl p-[1rem] flex flex-col gap-[0.5rem] justify-start items-start bg-background/70 backdrop-blur-xl">
+            <div className="rounded-xl p-[1rem] flex flex-col gap-[0.5rem] justify-start items-start bg-background/70 backdrop-blur-xl relative">
               <div className="flex flex-col w-full">
                 <h3 className="text-foreground leading-[0.9] text-md font-bold">
                   {item.name}
@@ -140,6 +132,14 @@ export default function ArtCard({
                   </span>
                 </div>
               </div>
+
+              {/* Fullscreen Button - Absolutely positioned at bottom right */}
+              <motion.button
+                onClick={handleEnlargeClick}
+                className="absolute bottom-3 right-3 p-1 rounded-lg border border-muted-foreground/40 hover:border-muted-foreground/60 transition-all duration-200 group "
+              >
+                <MdFullscreen className="w-3.5 h-3.5 text-muted-foreground group-hover:text-foreground transition-all duration-200" />
+              </motion.button>
             </div>
           </motion.div>
         )}
