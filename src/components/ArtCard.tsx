@@ -111,24 +111,24 @@ export default function ArtCard({
             {/* Menu Content */}
             <div className="rounded-xl p-[1rem] flex flex-col gap-[0.5rem] justify-start items-start bg-background/70 backdrop-blur-xl relative">
               <div className="flex flex-col w-full">
-                <h3 className="text-foreground leading-[0.9] text-md font-bold">
+                <h3 className="text-foreground leading-[0.9] text-base font-bold">
                   {item.name}
                 </h3>
                 <p className="text-sm font-medium text-muted-foreground mt-1">
                   {item.desc}
                 </p>
-                <div className="flex flex-col mt-8 gap-1 text-muted-foreground">
-                  <span className="text-xs flex align-middle items-center gap-1">
+                <div className="flex flex-col mt-6 gap-[0.1rem] text-muted-foreground">
+                  <span className="text-xs flex items-center gap-1">
                     <RiMapPin2Fill />
                     {item.loc}
                   </span>
                   <span className="text-xs flex items-center gap-1">
-                    <FaCalendar />
-                    {formattedDate}
-                  </span>
-                  <span className="text-xs flex items-center gap-1">
                     <MdCamera />
                     {item.shotOn}
+                  </span>
+                  <span className="text-xs flex items-center gap-1">
+                    <FaCalendar />
+                    {formattedDate}
                   </span>
                 </div>
               </div>
@@ -136,7 +136,7 @@ export default function ArtCard({
               {/* Fullscreen Button - Absolutely positioned at bottom right */}
               <motion.button
                 onClick={handleEnlargeClick}
-                className="absolute bottom-3 right-3 p-1 rounded-lg border border-muted-foreground/40 hover:border-muted-foreground/60 transition-all duration-200 group "
+                className="absolute bottom-4 right-4 p-1 rounded-lg border border-muted-foreground/40 hover:border-muted-foreground/60 transition-all duration-200 group "
               >
                 <MdFullscreen className="w-3.5 h-3.5 text-muted-foreground group-hover:text-foreground transition-all duration-200" />
               </motion.button>
