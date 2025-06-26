@@ -111,22 +111,22 @@ export default function ArtCard({
             {/* Menu Content */}
             <div className="rounded-xl p-[1rem] flex flex-col gap-[0.5rem] justify-start items-start bg-background/70 backdrop-blur-xl relative">
               <div className="flex flex-col w-full">
-                <h3 className="text-foreground leading-[0.9] text-base font-bold">
+                <h3 className="text-foreground leading-[0.9] text-sm font-bold">
                   {item.name}
                 </h3>
-                <p className="text-sm font-medium text-muted-foreground mt-1">
+                <p className="text-xs font-medium text-muted-foreground mt-1">
                   {item.desc}
                 </p>
                 <div className="flex flex-col mt-6 gap-[0.1rem] text-muted-foreground">
-                  <span className="text-xs flex items-center gap-1">
+                  <span className="text-[10px] flex items-center gap-1">
                     <RiMapPin2Fill />
                     {item.loc}
                   </span>
-                  <span className="text-xs flex items-center gap-1">
+                  <span className="text-[10px] flex items-center gap-1">
                     <MdCamera />
                     {item.shotOn}
                   </span>
-                  <span className="text-xs flex items-center gap-1">
+                  <span className="text-[10px] flex items-center gap-1">
                     <FaCalendar />
                     {formattedDate}
                   </span>
