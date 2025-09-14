@@ -15,6 +15,7 @@ import Footer from "@/components/footer";
 import NextTopLoader from "nextjs-toploader";
 import { Anton } from "next/font/google";
 import DynamicWidth from "@/components/DynamicWidth";
+import { Analytics } from "@vercel/analytics/next";
 
 const fontAnton = Anton({
   weight: ["400"],
@@ -109,7 +110,7 @@ export default function RootLayout({
           fontSans.variable,
           fontAnton.variable,
           fontRoboto.variable,
-          fontDMMono.variable,
+          fontDMMono.variable
         )}
       >
         <ThemeProvider attribute="class" defaultTheme="dark">
@@ -127,6 +128,7 @@ export default function RootLayout({
             <Footer />
           </TooltipProvider>
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );
