@@ -12,7 +12,7 @@ export const timeline: {
   },
   {
     year: "2024",
-    description: "Worked at BHEL (SDE Intern), Haridwar (हरिद्वार).",
+    description: "Worked at BHEL (SDE Intern), Haridwar (हरिद्वार). Co-founded Arsana Labs.",
   },
   {
     year: "2025",
