@@ -83,7 +83,7 @@ export default async function ProjectsPage({ params }: PostPageProps) {
             }
           >
             <p
-              className="mdx overflow-hidden overscroll-none text-[100px] leading-[0.95] font-semibold font-anton opacity-[6%] absolute -inset-y-[130px] -inset-x-[24px]"
+              className="mdx overflow-hidden text-[100px] leading-[0.95] font-semibold font-anton opacity-[6%] absolute -inset-y-[130px] -inset-x-[24px] pointer-events-none select-none"
               style={
                 {
                   "--enter-stage": categoryIndex - 2,
