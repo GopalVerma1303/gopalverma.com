@@ -4,7 +4,7 @@
         <title>Gopal Verma</title>
         <link>https://gopx.dev</link>
         <description>Gopal Verma's Portfolio</description>
-        <lastBuildDate>Thu, 25 Sep 2025 18:44:40 GMT</lastBuildDate>
+        <lastBuildDate>Tue, 14 Apr 2026 13:37:02 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <image>
@@ -12,7 +12,7 @@
             <url>https://gopx.dev/og.jpg</url>
             <link>https://gopx.dev</link>
         </image>
-        <copyright>CC BY-NC-SA 4.0 2025 © Gopal Verma</copyright>
+        <copyright>CC BY-NC-SA 4.0 2026 © Gopal Verma</copyright>
         <atom:link href="https://gopx.dev/feed.xml" rel="self" type="application/rss+xml"/>
         <item>
             <title><![CDATA[Edge Computing & TinyML]]></title>

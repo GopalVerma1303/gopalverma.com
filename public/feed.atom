@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://gopx.dev</id>
     <title>Gopal Verma</title>
-    <updated>2025-09-25T18:44:40.902Z</updated>
+    <updated>2026-04-14T13:37:02.352Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <author>
         <name>Gopal Verma</name>
@@ -14,7 +14,7 @@
     <subtitle>Gopal Verma's Portfolio</subtitle>
     <logo>https://gopx.dev/og.jpg</logo>
     <icon>https://gopx.dev/favicon.ico</icon>
-    <rights>CC BY-NC-SA 4.0 2025 © Gopal Verma</rights>
+    <rights>CC BY-NC-SA 4.0 2026 © Gopal Verma</rights>
     <entry>
         <title type="html"><![CDATA[Edge Computing & TinyML]]></title>
         <id>https://gopx.dev/diary/blogs/edge-computing-and-tinyml</id>
