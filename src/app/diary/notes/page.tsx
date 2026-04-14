@@ -9,16 +9,30 @@ export async function generateMetadata() {
 }
 
 export default function NotePage() {
-  const posts = allNotes
-    .filter((post) => post.publishedAt)
-    .sort((a, b) => {
-      if (a.subject !== b.subject) {
-        return a.subject.localeCompare(b.subject);
+  const publishedNotes = allNotes.filter((post) => post.publishedAt);
+
+  const subjectLatestDates = publishedNotes.reduce(
+    (acc, note) => {
+      const date = new Date(note.publishedAt).getTime();
+      if (!acc[note.subject] || date > acc[note.subject]) {
+        acc[note.subject] = date;
       }
-      return (
-        new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
-      );
-    });
+      return acc;
+    },
+    {} as Record<string, number>,
+  );
+
+  const posts = [...publishedNotes].sort((a, b) => {
+    if (a.subject !== b.subject) {
+      const dateDiff =
+        subjectLatestDates[b.subject] - subjectLatestDates[a.subject];
+      if (dateDiff !== 0) return dateDiff;
+      return a.subject.localeCompare(b.subject);
+    }
+    return (
+      new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
+    );
+  });
 
   const isSameSubject = (a: string, b?: string) => a === b;
 
