@@ -34,11 +34,11 @@ const SOCIAL_LINKS = [
     label: "Twitter",
     icon: FaXTwitter,
   },
-  {
-    href: "https://bsky.app/profile/bettercallgopal.bsky.social",
-    label: "Bluesky",
-    icon: TbBrandBluesky,
-  },
+  // {
+  //   href: "https://bsky.app/profile/bettercallgopal.bsky.social",
+  //   label: "Bluesky",
+  //   icon: TbBrandBluesky,
+  // },
   {
     href: "https://github.com/GopalVerma1303",
     label: "GitHub",
