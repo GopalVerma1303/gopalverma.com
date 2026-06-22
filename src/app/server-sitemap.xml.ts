@@ -3,17 +3,17 @@ import { allBlogs, allNotes } from "contentlayer/generated";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const blogs = allBlogs.map((post) => ({
-    url: `https://gopx.dev/diary/${post.slug}`,
+    url: `https://gopalverma.com/diary/${post.slug}`,
     lastModified: post.publishedAt,
   }));
 
   const notes = allNotes.map((note) => ({
-    url: `https://gopx.dev/diary/${note.slug}`,
+    url: `https://gopalverma.com/diary/${note.slug}`,
     lastModified: note.publishedAt,
   }));
 
   const routes = ["", "/diary/blogs", "/diary/notes"].map((route) => ({
-    url: `https://gopx.dev${route}`,
+    url: `https://gopalverma.com${route}`,
     lastModified: new Date().toISOString(),
   }));
 

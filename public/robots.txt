@@ -3,8 +3,8 @@ User-agent: *
 Allow: /
 
 # Host
-Host: https://gopx.dev
+Host: https://gopalverma.com
 
 # Sitemaps
-Sitemap: https://gopx.dev/sitemap.xml
-Sitemap: https://gopx.dev/server-sitemap.xml
+Sitemap: https://gopalverma.com/sitemap.xml
+Sitemap: https://gopalverma.com/server-sitemap.xml

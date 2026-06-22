@@ -1,7 +1,7 @@
 /** @type {import('next-sitemap').IConfig} */
 
 module.exports = {
-  siteUrl: "https://gopx.dev",
+  siteUrl: "https://gopalverma.com",
   changefreq: "daily",
   priority: 1.0,
   sitemapSize: 5000,
@@ -19,7 +19,7 @@ module.exports = {
   },
   robotsTxtOptions: {
     additionalSitemaps: [
-      "https://gopx.dev/server-sitemap.xml", // Add your server-side sitemap here
+      "https://gopalverma.com/server-sitemap.xml", // Add your server-side sitemap here
     ],
   },
   outDir: "./public",

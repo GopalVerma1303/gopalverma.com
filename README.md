@@ -1,4 +1,4 @@
-**[gopx.dev](https://gopx.dev)**
+**[gopalverma.com](https://gopalverma.com)**
 
 my personal website
 

@@ -64,4 +64,4 @@ export const socials = {
   },
 };
 
-export const email = "hi@gopx.dev";
+export const email = "hi@gopalverma.com";

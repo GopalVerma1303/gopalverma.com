@@ -7,10 +7,10 @@ import fs from "fs-extra";
 import MarkdownIt from "markdown-it";
 import { allBlogs, allNotes } from "contentlayer/generated";
 
-const DOMAIN = "https://gopx.dev";
+const DOMAIN = "https://gopalverma.com";
 const AUTHOR = {
   name: "Gopal Verma",
-  email: "hi@gopx.dev",
+  email: "hi@gopalverma.com",
   link: DOMAIN,
 };
 const markdown = MarkdownIt({

@@ -1,10 +1,10 @@
 import { Icons } from "@/components/icons";
 
 export const DATA = {
-  site: "gopx.dev",
+  site: "gopalverma.com",
   name: "Gopal Verma",
   initials: "GV",
-  url: "https://gopx.dev",
+  url: "https://gopalverma.com",
   location: "India",
   locationLink: "https://www.google.com/maps/place/india",
   description: "Gopal Verma's Portfolio.",
@@ -27,7 +27,7 @@ export const DATA = {
       brands: [
         {
           name: "GopxWebUI",
-          link: "https://webui.gopx.dev",
+          link: "https://webui.gopalverma.com",
           logo: "/me/gopx-webui.png",
         },
         {

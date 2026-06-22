@@ -2,22 +2,22 @@
 <rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
     <channel>
         <title>Gopal Verma</title>
-        <link>https://gopx.dev</link>
+        <link>https://gopalverma.com</link>
         <description>Gopal Verma's Portfolio</description>
         <lastBuildDate>Tue, 14 Apr 2026 13:37:02 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <image>
             <title>Gopal Verma</title>
-            <url>https://gopx.dev/og.jpg</url>
-            <link>https://gopx.dev</link>
+            <url>https://gopalverma.com/og.jpg</url>
+            <link>https://gopalverma.com</link>
         </image>
         <copyright>CC BY-NC-SA 4.0 2026 © Gopal Verma</copyright>
-        <atom:link href="https://gopx.dev/feed.xml" rel="self" type="application/rss+xml"/>
+        <atom:link href="https://gopalverma.com/feed.xml" rel="self" type="application/rss+xml"/>
         <item>
             <title><![CDATA[Edge Computing & TinyML]]></title>
-            <link>https://gopx.dev/diary/blogs/edge-computing-and-tinyml</link>
-            <guid>https://gopx.dev/diary/blogs/edge-computing-and-tinyml</guid>
+            <link>https://gopalverma.com/diary/blogs/edge-computing-and-tinyml</link>
+            <guid>https://gopalverma.com/diary/blogs/edge-computing-and-tinyml</guid>
             <pubDate>Thu, 25 Sep 2025 00:00:00 GMT</pubDate>
             <content:encoded><![CDATA[<p>The past decade has witnessed an explosion in the number of IoT endpoints—sensors, wearables, actuators, smart appliances. While cloud-based analytics have served us well, emerging use cases demand <strong>real-time</strong>, <strong>low-latency</strong>, <strong>private</strong>, and <strong>ultra-efficient</strong> processing. That’s where <strong>edge computing</strong> and <strong>TinyML</strong> come together, enabling machine learning models to run <em>directly on devices</em> or on edge nodes close to devices.</p>
 <p>In this blog, I’ll walk you through:</p>
@@ -264,12 +264,12 @@ void loop() {
 <h2>Conclusion</h2>
 <p>Edge computing and TinyML together unlock a compelling paradigm: intelligence at the source. We can build systems that respond instantly, conserve bandwidth, protect privacy, and scale across massive fleets of devices. But to get there, you need careful architecture, disciplined optimization, and robust update strategies.</p>
 ]]></content:encoded>
-            <author>hi@gopx.dev (Gopal Verma)</author>
+            <author>hi@gopalverma.com (Gopal Verma)</author>
         </item>
         <item>
             <title><![CDATA[Generative AI and Synthetic Data]]></title>
-            <link>https://gopx.dev/diary/blogs/generative-ai-and-synthetic-data</link>
-            <guid>https://gopx.dev/diary/blogs/generative-ai-and-synthetic-data</guid>
+            <link>https://gopalverma.com/diary/blogs/generative-ai-and-synthetic-data</link>
+            <guid>https://gopalverma.com/diary/blogs/generative-ai-and-synthetic-data</guid>
             <pubDate>Wed, 24 Sep 2025 00:00:00 GMT</pubDate>
             <content:encoded><![CDATA[<p>In 2025, generative AI is rapidly reshaping how data scientists think about data augmentation, anonymization, and model training—especially in domains with strict privacy constraints. In this blog, we’ll cover:</p>
 <ul>
@@ -514,12 +514,12 @@ def train_gan(real_data, latent_dim=32, epochs=1000, batch_size=128):
 <li>better regulatory frameworks and audit tools</li>
 </ul>
 ]]></content:encoded>
-            <author>hi@gopx.dev (Gopal Verma)</author>
+            <author>hi@gopalverma.com (Gopal Verma)</author>
         </item>
         <item>
             <title><![CDATA[Vibe Coding - Great for Founders, Risky for Future Pros]]></title>
-            <link>https://gopx.dev/diary/blogs/vibe-coding</link>
-            <guid>https://gopx.dev/diary/blogs/vibe-coding</guid>
+            <link>https://gopalverma.com/diary/blogs/vibe-coding</link>
+            <guid>https://gopalverma.com/diary/blogs/vibe-coding</guid>
             <pubDate>Wed, 14 May 2025 00:00:00 GMT</pubDate>
             <content:encoded><![CDATA[<p>The software development landscape is continually evolving, with new methodologies and tools emerging to streamline the creation of digital products. Among the latest trends is the rise of AI-assisted coding, a paradigm shift that has given birth to concepts like &quot;vibe coding&quot;. This approach promises to democratize software development, allowing individuals with limited technical expertise to bring their ideas to life more rapidly than ever before.</p>
 <h2>Decoding the &quot;Vibe&quot;: What Exactly is Vibe Coding?</h2>
@@ -761,12 +761,12 @@ describe('UserProfile', () =&gt; {
 <li><a href="https://www.atlassian.com/agile/software-development/code-reviews">Code Reviews in Agile Software Development</a></li>
 </ol>
 ]]></content:encoded>
-            <author>hi@gopx.dev (Gopal Verma)</author>
+            <author>hi@gopalverma.com (Gopal Verma)</author>
         </item>
         <item>
             <title><![CDATA[Clean my Mac]]></title>
-            <link>https://gopx.dev/diary/notes/clean-my-mac</link>
-            <guid>https://gopx.dev/diary/notes/clean-my-mac</guid>
+            <link>https://gopalverma.com/diary/notes/clean-my-mac</link>
+            <guid>https://gopalverma.com/diary/notes/clean-my-mac</guid>
             <pubDate>Mon, 28 Oct 2024 00:00:00 GMT</pubDate>
             <content:encoded><![CDATA[<p>These notes provide a quick guide on how to clean system junk files on your Mac.</p>
 <h2>Why clean your Mac?</h2>
@@ -897,12 +897,12 @@ describe('UserProfile', () =&gt; {
 <li>You can manually delete files by navigating to their respective storage locations using Finder (⌘ + Shift + G to enter the path)</li>
 </ul>
 ]]></content:encoded>
-            <author>hi@gopx.dev (Gopal Verma)</author>
+            <author>hi@gopalverma.com (Gopal Verma)</author>
         </item>
         <item>
             <title><![CDATA[N accounts on 1 machine]]></title>
-            <link>https://gopx.dev/diary/notes/n-accounts-on-1-machine</link>
-            <guid>https://gopx.dev/diary/notes/n-accounts-on-1-machine</guid>
+            <link>https://gopalverma.com/diary/notes/n-accounts-on-1-machine</link>
+            <guid>https://gopalverma.com/diary/notes/n-accounts-on-1-machine</guid>
             <pubDate>Thu, 10 Oct 2024 00:00:00 GMT</pubDate>
             <content:encoded><![CDATA[<p>If you have two GitHub accounts, such as <strong><a href="http://github.com/gopx-office">github.com/gopx-office</a></strong> and <strong><a href="http://github.com/gopx-personal">github.com/gopx-personal</a></strong>, you can easily manage both on the same machine.</p>
 <blockquote>
@@ -1016,12 +1016,12 @@ git remote add origin git@github.com-gopx-office:gopx-office/repo.git
 <p>You can now use git push and git pull as usual.</p>
 </blockquote>
 ]]></content:encoded>
-            <author>hi@gopx.dev (Gopal Verma)</author>
+            <author>hi@gopalverma.com (Gopal Verma)</author>
         </item>
         <item>
             <title><![CDATA[MDX Hello World Showcase]]></title>
-            <link>https://gopx.dev/diary/notes/notes-world</link>
-            <guid>https://gopx.dev/diary/notes/notes-world</guid>
+            <link>https://gopalverma.com/diary/notes/notes-world</link>
+            <guid>https://gopalverma.com/diary/notes/notes-world</guid>
             <pubDate>Sat, 21 Sep 2024 00:00:00 GMT</pubDate>
             <content:encoded><![CDATA[<p>This page demonstrates various MDX components and syntax to help you understand MDX parsing.</p>
 <h2>Text Formatting</h2>
@@ -1104,12 +1104,12 @@ console.log(greeting);
 <h2>Conclusion</h2>
 <p>This page showcases various MDX components and syntax. Happy MDX parsing!</p>
 ]]></content:encoded>
-            <author>hi@gopx.dev (Gopal Verma)</author>
+            <author>hi@gopalverma.com (Gopal Verma)</author>
         </item>
         <item>
             <title><![CDATA[Windows Crash of July 19, 2024]]></title>
-            <link>https://gopx.dev/diary/blogs/window-crash-190724</link>
-            <guid>https://gopx.dev/diary/blogs/window-crash-190724</guid>
+            <link>https://gopalverma.com/diary/blogs/window-crash-190724</link>
+            <guid>https://gopalverma.com/diary/blogs/window-crash-190724</guid>
             <pubDate>Sat, 20 Jul 2024 00:00:00 GMT</pubDate>
             <content:encoded><![CDATA[<p>On July 19, 2024, a significant global outage occurred affecting Microsoft Windows users, primarily triggered by a problematic update from <a href="%22https://www.crowdstrike.com%22">CrowdStrike</a>, a cybersecurity company. This incident led to widespread instances of the &quot;Blue Screen of Death&quot; (BSOD), a critical error screen displayed by Windows when it encounters a system failure. The repercussions of this outage were felt across various sectors, including airlines, banks, telecommunications, and emergency services, causing operational disruptions and significant public concern.</p>
 <h2>Overview of the Incident</h2>
@@ -1241,12 +1241,12 @@ console.log(greeting);
 </li>
 </ol>
 ]]></content:encoded>
-            <author>hi@gopx.dev (Gopal Verma)</author>
+            <author>hi@gopalverma.com (Gopal Verma)</author>
         </item>
         <item>
             <title><![CDATA[The End of Junior Engineers]]></title>
-            <link>https://gopx.dev/diary/blogs/end-of-je</link>
-            <guid>https://gopx.dev/diary/blogs/end-of-je</guid>
+            <link>https://gopalverma.com/diary/blogs/end-of-je</link>
+            <guid>https://gopalverma.com/diary/blogs/end-of-je</guid>
             <pubDate>Tue, 09 Jul 2024 00:00:00 GMT</pubDate>
             <content:encoded><![CDATA[<p>In a dimly lit office, a fresh-faced junior engineer named Alex stared at the computer screen, watching in disbelief as lines of code wrote themselves. The once bustling room, filled with the hum of eager conversations and the clatter of keyboards, had fallen eerily silent. In the corner, an AI-driven robot arm effortlessly assembled circuit boards, a task that Alex and his colleagues used to handle. The transformation was swift and ruthless, as artificial intelligence (AI) had not just joined the workforce but had begun to dominate it. The promise of innovation had turned into a dystopian reality where entry-level engineering jobs were vanishing at an alarming rate. This blog delves into the unsettling reality of why AI is poised to wipe out these jobs, supported by chilling statistics, real-life horror stories, and unsettling daily news.</p>
 <h2>The AI Invasion in Engineering</h2>
@@ -1302,12 +1302,12 @@ console.log(greeting);
 <li>Massachusetts Institute of Technology. (2023). <a href="https://computing.mit.edu/">MIT Schwarzman College of Computing</a>.</li>
 </ol>
 ]]></content:encoded>
-            <author>hi@gopx.dev (Gopal Verma)</author>
+            <author>hi@gopalverma.com (Gopal Verma)</author>
         </item>
         <item>
             <title><![CDATA[Minimalistic vs Noob Programmers]]></title>
-            <link>https://gopx.dev/diary/blogs/fake-minimalism</link>
-            <guid>https://gopx.dev/diary/blogs/fake-minimalism</guid>
+            <link>https://gopalverma.com/diary/blogs/fake-minimalism</link>
+            <guid>https://gopalverma.com/diary/blogs/fake-minimalism</guid>
             <pubDate>Mon, 08 Jul 2024 00:00:00 GMT</pubDate>
             <content:encoded><![CDATA[<p>Explore the crucial differences between true minimalistic programmers and those who merely imitate minimalism. This blog post delves into the characteristics of minimalistic artist programmers and novice programmers attempting to fake minimalism, using examples from React and Tailwind CSS. Learn about efficient state management, optimal use of frameworks, and best practices for writing clean, maintainable code. Discover how real pro programmers take minimalism to the next level, combining efficiency, readability, and performance optimization. Gain insights into identifying genuine minimalism in programming and avoiding common pitfalls of oversimplification.</p>
 <h2>The Problem</h2>
@@ -1446,12 +1446,12 @@ const Counter = () =&gt; {
 <p>Distinguishing between a minimalistic artist programmer and a noob programmer faking minimalism requires looking at the effectiveness and clarity of their code. A true minimalistic programmer will use minimal code to achieve maximum functionality and readability, while a noob programmer might use minimalism as a cover for lack of skill, resulting in incomplete or ineffective code.</p>
 <p>By examining examples in React and Tailwind CSS, you can better understand how to identify true minimalism in programming. Remember, minimalism is about simplicity and efficiency, not cutting corners.</p>
 ]]></content:encoded>
-            <author>hi@gopx.dev (Gopal Verma)</author>
+            <author>hi@gopalverma.com (Gopal Verma)</author>
         </item>
         <item>
             <title><![CDATA[Pair programming lowers quality]]></title>
-            <link>https://gopx.dev/diary/blogs/pair-prog-sucks</link>
-            <guid>https://gopx.dev/diary/blogs/pair-prog-sucks</guid>
+            <link>https://gopalverma.com/diary/blogs/pair-prog-sucks</link>
+            <guid>https://gopalverma.com/diary/blogs/pair-prog-sucks</guid>
             <pubDate>Sat, 06 Jul 2024 00:00:00 GMT</pubDate>
             <content:encoded><![CDATA[<p>Pair programming has long been touted as a panacea for improving code quality and reducing bugs. The idea of having two developers collaborating on a single task seems intuitive - more minds working together should lead to better results, right? However, the reality paints a different picture. Numerous studies and real-world experiences suggest that pair programming, in fact, lowers the overall quality of the codebase.</p>
 <h2>The Negative Impact on Code Quality</h2>
@@ -1470,12 +1470,12 @@ const Counter = () =&gt; {
 <h2>Conclusion</h2>
 <p>The idea of pair programming improving code quality is a myth that has been perpetuated by the software development community for far too long. While pair programming can have its benefits, such as knowledge sharing and reduced bus factor, it should not be seen as a silver bullet for improving code quality. Developers need to focus on building their individual skills, taking responsibility for their code, and communicating effectively with their teammates. By striking a balance between collaborative and individual work, development teams can produce high-quality code that meets the needs of their</p>
 ]]></content:encoded>
-            <author>hi@gopx.dev (Gopal Verma)</author>
+            <author>hi@gopalverma.com (Gopal Verma)</author>
         </item>
         <item>
             <title><![CDATA[GitHub Templates]]></title>
-            <link>https://gopx.dev/diary/notes/gh-templates</link>
-            <guid>https://gopx.dev/diary/notes/gh-templates</guid>
+            <link>https://gopalverma.com/diary/notes/gh-templates</link>
+            <guid>https://gopalverma.com/diary/notes/gh-templates</guid>
             <pubDate>Fri, 05 Jul 2024 00:00:00 GMT</pubDate>
             <content:encoded><![CDATA[<p>GitHub templates streamline software development by providing structured formats for bug reports, commits, issues, pull requests, and feature requests. They ensure consistency, improve communication, and facilitate efficient problem-solving within teams. This document covers various template types, including detailed templates for bug reports, Git commit messages, issues, pull requests, and enhancement requests. Implementing these templates enhances workflow, reduces misunderstandings, and accelerates high-quality software delivery.</p>
 <h2>How it Works?</h2>
@@ -1686,12 +1686,12 @@ Please answer the following questions for yourself before submitting an issue. *
 <p>Using these templates for bug reports, commits, issues, pull requests, and enhancement/feature requests can significantly improve the efficiency and clarity of your development process. They provide a structured approach to communication within your team and with external contributors, ensuring that all necessary information is captured consistently. By adopting these templates, you can streamline your workflow, reduce misunderstandings, and ultimately deliver better software more quickly.</p>
 <p>Remember to adapt these templates to fit your specific project needs and team preferences. Regular reviews and updates of these templates can help keep them relevant and effective as your project evolves.</p>
 ]]></content:encoded>
-            <author>hi@gopx.dev (Gopal Verma)</author>
+            <author>hi@gopalverma.com (Gopal Verma)</author>
         </item>
         <item>
             <title><![CDATA[Ollama on external drive]]></title>
-            <link>https://gopx.dev/diary/notes/ollama-external</link>
-            <guid>https://gopx.dev/diary/notes/ollama-external</guid>
+            <link>https://gopalverma.com/diary/notes/ollama-external</link>
+            <guid>https://gopalverma.com/diary/notes/ollama-external</guid>
             <pubDate>Fri, 21 Jun 2024 00:00:00 GMT</pubDate>
             <content:encoded><![CDATA[<p>Explore the benefits of running Large Language Models (LLMs) locally using Ollama, with a focus on data security, reduced latency, and customization. Learn how to set up Ollama on an external drive for efficient model management and storage, giving users full control over their data and model deployment. This guide covers the advantages of local LLMs, Ollama's features, and step-by-step instructions for installation and configuration on external storage.</p>
 <h2>Why run LLMs locally?</h2>
@@ -1803,12 +1803,12 @@ ollama run llama3
 </ul>
 <p>By mastering the use of Ollama with external storage, you're well-positioned to explore and experiment with various LLMs while maintaining full control over your AI environment.</p>
 ]]></content:encoded>
-            <author>hi@gopx.dev (Gopal Verma)</author>
+            <author>hi@gopalverma.com (Gopal Verma)</author>
         </item>
         <item>
             <title><![CDATA[Divergent branches reconciliation]]></title>
-            <link>https://gopx.dev/diary/notes/divergent-branches-reconcile</link>
-            <guid>https://gopx.dev/diary/notes/divergent-branches-reconcile</guid>
+            <link>https://gopalverma.com/diary/notes/divergent-branches-reconcile</link>
+            <guid>https://gopalverma.com/diary/notes/divergent-branches-reconcile</guid>
             <pubDate>Wed, 19 Jun 2024 00:00:00 GMT</pubDate>
             <content:encoded><![CDATA[<p>When working with local and remote branches in Git, you might encounter this error when pushing or pulling from the remote (GitHub).</p>
 <pre><code class="language-bash">hint: You have divergent branches and need to specify how to reconcile them.
@@ -1854,12 +1854,12 @@ git pull origin main
 <h2>Summary</h2>
 <p>Choose a strategy (merge, rebase, or fast-forward) to update your branch.</p>
 ]]></content:encoded>
-            <author>hi@gopx.dev (Gopal Verma)</author>
+            <author>hi@gopalverma.com (Gopal Verma)</author>
         </item>
         <item>
             <title><![CDATA[MDX Hello World Showcase]]></title>
-            <link>https://gopx.dev/diary/blogs/hello-world</link>
-            <guid>https://gopx.dev/diary/blogs/hello-world</guid>
+            <link>https://gopalverma.com/diary/blogs/hello-world</link>
+            <guid>https://gopalverma.com/diary/blogs/hello-world</guid>
             <pubDate>Tue, 18 Jun 2024 00:00:00 GMT</pubDate>
             <content:encoded><![CDATA[<p>This page demonstrates various MDX components and syntax, including text formatting, links, lists, blockquotes, code blocks, tables, task lists, horizontal rules, math equations, and footnotes. It serves as a comprehensive guide to help you understand MDX parsing and its capabilities.</p>
 <h2>Text Formatting</h2>
@@ -1969,12 +1969,12 @@ for (const el of enterElements) {
 }
 </code></pre>
 ]]></content:encoded>
-            <author>hi@gopx.dev (Gopal Verma)</author>
+            <author>hi@gopalverma.com (Gopal Verma)</author>
         </item>
         <item>
             <title><![CDATA[Renaming git remote]]></title>
-            <link>https://gopx.dev/diary/notes/renaming-git-remote</link>
-            <guid>https://gopx.dev/diary/notes/renaming-git-remote</guid>
+            <link>https://gopalverma.com/diary/notes/renaming-git-remote</link>
+            <guid>https://gopalverma.com/diary/notes/renaming-git-remote</guid>
             <pubDate>Sat, 01 Jun 2024 00:00:00 GMT</pubDate>
             <content:encoded><![CDATA[<p>Let’s say that your current remote name is “origin_1”. And now you want to change the remote name to  “origin_2”.</p>
 <p><strong>1. Confirm the name of your current remote by running the following command:</strong></p>
@@ -1996,12 +1996,12 @@ origin_1  https://github.com/username/repository.git (push)
 origin_2  https://github.com/username/repository.git (push)
 </code></pre>
 ]]></content:encoded>
-            <author>hi@gopx.dev (Gopal Verma)</author>
+            <author>hi@gopalverma.com (Gopal Verma)</author>
         </item>
         <item>
             <title><![CDATA[90% of devs are damn bad!]]></title>
-            <link>https://gopx.dev/diary/blogs/90pc-useless</link>
-            <guid>https://gopx.dev/diary/blogs/90pc-useless</guid>
+            <link>https://gopalverma.com/diary/blogs/90pc-useless</link>
+            <guid>https://gopalverma.com/diary/blogs/90pc-useless</guid>
             <pubDate>Sat, 16 Dec 2023 00:00:00 GMT</pubDate>
             <content:encoded><![CDATA[<p>Exploring the controversial claim that 90% of programmers are subpar, this article delves into the reasons behind widespread underperformance in the field. It examines key factors such as lack of fundamental skills, overreliance on online resources, and insufficient practice. The piece also emphasizes the critical need to raise industry standards, promote continuous learning, and foster a culture of code quality to address these issues and prepare for future technological challenges.</p>
 <h2>Bitter Truth</h2>
@@ -2025,12 +2025,12 @@ origin_2  https://github.com/username/repository.git (push)
 </ul>
 <p>By elevating the standards of the profession, we can ensure that the next generation of developers is better equipped to tackle the complex challenges of the modern digital landscape.</p>
 ]]></content:encoded>
-            <author>hi@gopx.dev (Gopal Verma)</author>
+            <author>hi@gopalverma.com (Gopal Verma)</author>
         </item>
         <item>
             <title><![CDATA[Healthy life as a Developer]]></title>
-            <link>https://gopx.dev/diary/blogs/health-for-dev</link>
-            <guid>https://gopx.dev/diary/blogs/health-for-dev</guid>
+            <link>https://gopalverma.com/diary/blogs/health-for-dev</link>
+            <guid>https://gopalverma.com/diary/blogs/health-for-dev</guid>
             <pubDate>Wed, 13 Dec 2023 00:00:00 GMT</pubDate>
             <content:encoded><![CDATA[<p>As a software developer, it's easy to get caught up in the demands of your work - long hours hunched over a computer, deadlines looming, and the constant pressure to deliver new features and updates. However, neglecting your physical and mental health can have serious consequences, both for your career and your overall well-being.</p>
 <h2>The Risks of an Unhealthy Lifestyle</h2>
@@ -2063,7 +2063,7 @@ origin_2  https://github.com/username/repository.git (push)
 <p>By making your health a priority, you can not only improve your quality of life but also enhance your productivity, creativity, and overall job performance as a software developer.</p>
 <p>Remember, taking care of yourself is not a luxury - it's a necessity for a long, fulfilling career in the tech industry.</p>
 ]]></content:encoded>
-            <author>hi@gopx.dev (Gopal Verma)</author>
+            <author>hi@gopalverma.com (Gopal Verma)</author>
         </item>
     </channel>
 </rss>

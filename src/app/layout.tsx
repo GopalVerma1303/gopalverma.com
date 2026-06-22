@@ -63,7 +63,7 @@ export const metadata: Metadata = {
         url: "/og.jpg",
         width: 1200,
         height: 630,
-        alt: "gopx.dev",
+        alt: "gopalverma.com",
       },
     ],
     url: DATA.url,
@@ -110,7 +110,7 @@ export default function RootLayout({
           fontSans.variable,
           fontAnton.variable,
           fontRoboto.variable,
-          fontDMMono.variable
+          fontDMMono.variable,
         )}
       >
         <ThemeProvider attribute="class" defaultTheme="dark">

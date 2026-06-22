@@ -60,7 +60,7 @@ function SponsorButton({
         "inline-flex items-center px-4 py-2 rounded-sm ",
         "bg-background text-muted-foreground/70 border border-border/80 w-fit group",
         colorVariants[variant],
-        className
+        className,
       )}
     >
       <span className="group-hover:hidden">{icon}</span>
@@ -85,7 +85,7 @@ const SponsorMeButton: React.FC = () => {
 const StatsButton: React.FC = () => {
   return (
     <SponsorButton
-      href="https://stats.gopx.dev/charts"
+      href="https://stats.gopalverma.com/charts"
       variant="yellow"
       label="Stats and Streaks"
       icon={<HiOutlineBolt className="w-4 h-4 mr-1" />}
@@ -97,7 +97,7 @@ const StatsButton: React.FC = () => {
 const RecentPrs: React.FC = () => {
   return (
     <SponsorButton
-      href="https://stats.gopx.dev"
+      href="https://stats.gopalverma.com"
       variant="blue"
       label="Recent PRs"
       icon={<BsRocketTakeoff className="w-4 h-4 mr-1" />}

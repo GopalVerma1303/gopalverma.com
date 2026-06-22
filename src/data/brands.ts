@@ -9,14 +9,14 @@ export const brandsData = [
   {
     "gopx-drive": {
       name: "Gopx Drive",
-      link: "https://drive.gopx.dev",
+      link: "https://drive.gopalverma.com",
       logo: "/me/gopx-drive.png",
     },
   },
   {
     "eclair-ui": {
       name: "Eclair UI",
-      link: "https://eclairui.gopx.dev",
+      link: "https://eclairui.gopalverma.com",
       logo: "/me/eui.png",
     },
   },

@@ -17,7 +17,7 @@ export default function CommentOn() {
 
   const getTwitterCommentUrl = () => {
     const twitterHandle = "@bettercallgopal";
-    const currentUrl = `https://gopx.dev${pathname}`; // Replace with your actual domain
+    const currentUrl = `https://gopalverma.com${pathname}`; // Replace with your actual domain
     const tweetText = `Reading ${twitterHandle}'s ${currentUrl}\n\nI think...`;
     return `https://twitter.com/intent/tweet?text=${encodeURIComponent(tweetText)}`;
   };

@@ -21,7 +21,7 @@ export function generatePageMetadata(
   const ogUrl = new URL(`${url}/api/og`);
   ogUrl.searchParams.set("title", title);
   ogUrl.searchParams.set("description", description);
-  ogUrl.searchParams.set("siteName", "gopx.dev");
+  ogUrl.searchParams.set("siteName", "gopalverma.com");
 
   const pageUrl =
     type === "blogs" || type === "notes"
@@ -64,7 +64,7 @@ export function generateMetadata(
   const ogUrl = new URL(`${url}/api/og`);
   ogUrl.searchParams.set("title", title);
   ogUrl.searchParams.set("description", description);
-  ogUrl.searchParams.set("siteName", "gopx.dev");
+  ogUrl.searchParams.set("siteName", "gopalverma.com");
 
   const fullSlug = `diary/${type}/${slug}`;
 
