@@ -23,7 +23,7 @@ export const CalCom = ({
 
   const buttonText =
     callId === "quick-chat" ? "Book a chat" : "Book a consultation";
-  const calLink = `bettercallgopal/${callId === "quick-chat" ? "quick-chat" : "consultation"}`;
+  const calLink = `gopalverma/${callId === "quick-chat" ? "quick-chat" : "consultation"}`;
 
   return (
     <button
