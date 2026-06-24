@@ -8,15 +8,16 @@ duration: 5min
 
 These notes provide a quick guide on how to clean system junk files on your Mac.
 
-## Why clean your Mac?
+# Why clean your Mac?
 
 Regular system cleaning helps:
+
 - Improve your Mac's performance
 - Free up valuable storage space
 - Remove unnecessary files and applications
 - Maintain system stability
 
-## Common areas to clean
+# Common areas to clean
 
 1. User Cache Files
 2. System Log Files
@@ -27,84 +28,84 @@ Regular system cleaning helps:
 
 ## 1. User Cache Files
 
- - **Why**: Created to speed up apps and processes by storing frequently accessed data.
+- **Why**: Created to speed up apps and processes by storing frequently accessed data.
 
- - **Made of**: Temporary app data, browser caches, preview thumbnails, and downloaded app components.
+- **Made of**: Temporary app data, browser caches, preview thumbnails, and downloaded app components.
 
- - **Stored in**: `/Library/Caches` and `/Library/Caches`
+- **Stored in**: `/Library/Caches` and `/Library/Caches`
 
- - **Clear Command**:
-    ```bash
-    rm -rf ~/Library/Caches/* && sudo rm -rf /Library/Caches/*
-    ```
+- **Clear Command**:
+  ```bash
+  rm -rf ~/Library/Caches/* && sudo rm -rf /Library/Caches/*
+  ```
 
 ## 2. System Log Files
 
- - **Why**: Created to track system events, errors, and activities for troubleshooting.
+- **Why**: Created to track system events, errors, and activities for troubleshooting.
 
- - **Made of**: System reports, crash logs, diagnostic reports, and installation logs.
+- **Made of**: System reports, crash logs, diagnostic reports, and installation logs.
 
- - **Stored in**: `/var/log` and `~/Library/Logs`
+- **Stored in**: `/var/log` and `~/Library/Logs`
 
- - **Clear Command**:
+- **Clear Command**:
 
-   ```bash
-   sudo rm -rf /var/log/* && rm -rf ~/Library/Logs/*
-   ```
+  ```bash
+  sudo rm -rf /var/log/* && rm -rf ~/Library/Logs/*
+  ```
 
 ## 3. Language Files
 
- - **Why**: Stored to support multiple language interfaces in applications.
+- **Why**: Stored to support multiple language interfaces in applications.
 
- - **Made of**: Localization files (.lproj folders) for unused languages.
+- **Made of**: Localization files (.lproj folders) for unused languages.
 
- - **Stored in**: `/Applications/[AppName]/Contents/Resources`
+- **Stored in**: `/Applications/[AppName]/Contents/Resources`
 
- - **Clear command**: 
-   ```bash
-   find /Applications -name "*.lproj" -type d ! -name "en.lproj" ! -name "Base.lproj" -exec rm -rf {} \;
-   ```
+- **Clear command**:
+  ```bash
+  find /Applications -name "*.lproj" -type d ! -name "en.lproj" ! -name "Base.lproj" -exec rm -rf {} \;
+  ```
 
 ## 4. User Log Files
 
- - **Why**: Created to track user-specific application activities and errors.
+- **Why**: Created to track user-specific application activities and errors.
 
- - **Made of**: App-specific logs, crash reports, and usage data.
+- **Made of**: App-specific logs, crash reports, and usage data.
 
- - **Stored in**: `~/Library/Logs` and `~/Library/Application Support`
+- **Stored in**: `~/Library/Logs` and `~/Library/Application Support`
 
- - **Clear command**: 
-   ```bash
-   rm -rf ~/Library/Logs/* && rm -rf ~/Library/Application\ Support/*/logs/*
-   ```
+- **Clear command**:
+  ```bash
+  rm -rf ~/Library/Logs/* && rm -rf ~/Library/Application\ Support/*/logs/*
+  ```
 
 ## 5. Broken Login Items
 
- - **Why**: Remnants of uninstalled applications that were set to launch at startup.
+- **Why**: Remnants of uninstalled applications that were set to launch at startup.
 
- - **Made of**: Launch agents, daemons, and login item references.
+- **Made of**: Launch agents, daemons, and login item references.
 
- - **Stored in**: `~/Library/LaunchAgents` and `/Library/LaunchAgents`
+- **Stored in**: `~/Library/LaunchAgents` and `/Library/LaunchAgents`
 
- - **Clear command**: 
-   ```bash
-   rm -rf ~/Library/LaunchAgents/* && sudo rm -rf /Library/LaunchAgents/*
-   ```
+- **Clear command**:
+  ```bash
+  rm -rf ~/Library/LaunchAgents/* && sudo rm -rf /Library/LaunchAgents/*
+  ```
 
 ## 6. System Cache Files
 
- - **Why**: Created by macOS to improve system performance and app loading times.
+- **Why**: Created by macOS to improve system performance and app loading times.
 
- - **Made of**: System-level caches, kernel caches, and framework caches.
+- **Made of**: System-level caches, kernel caches, and framework caches.
 
- - **Stored in**: `/System/Library/Caches` and `/Library/Caches`
+- **Stored in**: `/System/Library/Caches` and `/Library/Caches`
 
- - **Clear command**: 
-   ```bash
-   sudo rm -rf /System/Library/Caches/* && sudo rm -rf /Library/Caches/*
-   ```
+- **Clear command**:
+  ```bash
+  sudo rm -rf /System/Library/Caches/* && sudo rm -rf /Library/Caches/*
+  ```
 
-## Important Notes
+# Important Notes
 
 - Always backup your data before running these commands
 - Some of these commands require administrator privileges (sudo)

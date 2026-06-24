@@ -18,11 +18,11 @@ In this blog, I’ll walk you through:
 
 My goal is to keep this human and conversational, not overly formal—let’s explore this together.
 
-## What is Edge Computing, and Why Now?
+# What is Edge Computing, and Why Now?
 
 Edge computing refers to moving computation, storage, or analytics closer to where the data is generated (the “edge” of the network) instead of sending everything to a centralized cloud.
 
-### Why is edge computing suddenly so relevant?
+## Why is edge computing suddenly so relevant?
 
 * **Latency Sensitivity**: Some applications (e.g. defect detection, autonomous control, medical alerts) can’t wait for a round-trip to the cloud.
 * **Bandwidth / Cost Constraints**: Transmitting raw sensor data (e.g. video, high-sample signals) is expensive or impractical.
@@ -32,7 +32,7 @@ Edge computing refers to moving computation, storage, or analytics closer to whe
 
 IBM lists a host of use cases—from autonomous vehicles to industrial control and healthcare—where edge computing delivers tangible value. ([IBM][1])
 
-### Edge tiers and hybrid architectures
+## Edge tiers and hybrid architectures
 
 You don’t always need *all* the intelligence on the microcontroller. A typical architecture is hierarchical:
 
@@ -42,11 +42,11 @@ You don’t always need *all* the intelligence on the microcontroller. A typical
 
 At each layer, some processing, filtering, or inference may happen. The trick is knowing **which tasks** belong where.
 
-## Enter TinyML: Machine Learning for Microcontrollers
+# Enter TinyML: Machine Learning for Microcontrollers
 
 **TinyML** is the discipline of building and deploying ML models on heavily resource-constrained devices (microcontrollers, low-power SoCs). The idea: run inference (not full training) on ultra-low-power hardware.
 
-### Key characteristics of TinyML
+## Key characteristics of TinyML
 
 * Works on devices with **tens to hundreds of kilobytes** of RAM and limited compute
 * Emphasis on **very low-power consumption**
@@ -57,11 +57,11 @@ See the Embedded article “Deploying Neural Networks on Microcontrollers with T
 
 Recent survey work highlights how edge computing + TinyML synergize: embedding intelligence at the endpoints to reduce communication, latency, and energy consumption. ([MDPI][3])
 
-## Building and Deploying TinyML Models — A Walkthrough
+# Building and Deploying TinyML Models — A Walkthrough
 
 Let me outline a practical pipeline for developing a TinyML solution. I’ll also show some code snippets to make this concrete.
 
-### 1. Data collection and preprocessing
+## 1. Data collection and preprocessing
 
 You gather data from sensors (accelerometer, vibration, audio, etc.). Preprocessing might include filtering, normalization, windowing, feature extraction (e.g. FFT, spectrograms).
 
@@ -83,7 +83,7 @@ windows = sliding_windows(sig, window_size=128, step_size=32)
 
 You might compute features like mean, variance, FFT bins, etc. Or directly feed the raw window into a small neural network.
 
-### 2. Model selection, training & optimization
+## 2. Model selection, training & optimization
 
 Pick a compact neural architecture (e.g. small CNN, 1D conv, MLP). Train it on a desktop or server. Then:
 
@@ -115,7 +115,7 @@ with open("model_quant.tflite", "wb") as f:
     f.write(tflite_model)
 ```
 
-### 3. Porting and deploying to microcontroller
+## 3. Porting and deploying to microcontroller
 
 Once you have a `.tflite` file, you embed it in the firmware. If using TFLite Micro, you include the model as a C array.
 
@@ -159,41 +159,41 @@ void loop() {
 
 You should also handle sensor reading, buffering, interrupts, power management, etc.
 
-### 4. Edge & cloud coordination
+## 4. Edge & cloud coordination
 
 Your devices may periodically transmit *only the inference results*, or if anomaly detected, the raw data. The edge gateway or cloud can perform heavier aggregation, model updates, retraining, and fleet management.
 
 You can also adopt **hierarchical TinyML**, where each device runs a simple model, and an edge node does ensemble decisions across multiple endpoints. For example, Sanchez-Iborra et al. propose a two-layer TinyML scheme in agriculture that reduces communication and energy costs. ([Informatica][4])
 
-## Real-World Case Studies & Applications
+# Real-World Case Studies & Applications
 
 To ground this discussion, here are interesting real-world uses:
 
-### Manufacturing & Predictive Maintenance
+## Manufacturing & Predictive Maintenance
 
 * TinyML sensors continuously listen to motor or bearing vibration; when patterns deviate, the device raises an alert locally instead of streaming raw time-series.
 * An ultra-low-power visual TinyML system processed object detection at 30 FPS with only ~160 mW using a co-processor + MCU setup. ([arXiv][5])
 
-### Healthcare & Remote Monitoring
+## Healthcare & Remote Monitoring
 
 * Wearable sensors performing ECG or breathing analysis locally to detect arrhythmias or apnea events in real time.
 * In environmental monitoring / conservation, one project deployed TinyML on an Arduino Nano 33 BLE to classify hornbill bird calls (for wildlife monitoring) directly at the edge. ([arXiv][6])
 
-### Smart Agriculture / Environmental IoT
+## Smart Agriculture / Environmental IoT
 
 * A TinyML + LoRa setup where devices predict optimal LoRa channel hopping locally to reduce packet collisions and improve link performance. Their approach increased RSSI by up to 63% and SNR by 44% compared to random hopping. ([arXiv][7])
 * In a hierarchical scheme, as earlier mentioned, IoT nodes use TinyML to make local decisions, and these are aggregated by an edge node to form a global decision (e.g. soil moisture control). ([Informatica][4])
 
-### Urban Mobility & Smart Cities
+## Urban Mobility & Smart Cities
 
 * A FIWARE-based architecture extended to support TinyML and ML Ops for urban systems (e.g. traffic), managing full model lifecycles across edge devices. ([arXiv][8])
 
-### Consumer & Ambient Devices
+## Consumer & Ambient Devices
 
 * “No More Coffee Spills” (NMCS): a microcontroller detects brewing sound via microphone and uses a vision module (TinyML) to check whether a cup is present; alerts the user if the cup is missing. ([Seeed Studio Files][9])
 * Liquid classification and “electronic nose” devices built using tiny sensors + TinyML to distinguish substances like water quality or beverage types. ([Seeed Studio Files][9])
 
-## Performance Comparison: Edge / TinyML vs Cloud ML
+# Performance Comparison: Edge / TinyML vs Cloud ML
 
 Here’s a rough sketch of tradeoffs (actual numbers depend heavily on use case, hardware, model):
 
@@ -214,9 +214,9 @@ Also, in some TinyML systems, all weights/features are stored on-chip, avoiding 
 
 But it's not a silver bullet: when the model needs to adapt, learn continuously, or handle large context, cloud or hybrid architectures still play a key role.
 
-## Challenges, Best Practices & Tips
+# Challenges, Best Practices & Tips
 
-### Challenges
+## Challenges
 
 1. **Memory constraints & fragmentation**: tiny RAM, limited flash.
 2. **Model accuracy vs size tradeoff**
@@ -226,7 +226,7 @@ But it's not a silver bullet: when the model needs to adapt, learn continuously,
 6. **Security of model and data on endpoint**
 7. **Toolchain fragmentation**
 
-### Tips & Best Practices
+## Tips & Best Practices
 
 * Start with a small baseline model; profile memory and latency early.
 * Use **representative datasets** (on-device-like inputs) for quantization calibration.
@@ -238,7 +238,7 @@ But it's not a silver bullet: when the model needs to adapt, learn continuously,
 * Monitor drift, plan for periodic re-calibration or remote retraining.
 * Secure the device (encrypt model, prevent adversarial inputs, secure boot).
 
-## Future Directions & Trends
+# Future Directions & Trends
 
 * **Federated learning / split learning** across tiny devices may distribute training more securely.
 * **Adaptive / self-updating models** that evolve based on sensed context.
@@ -249,7 +249,7 @@ But it's not a silver bullet: when the model needs to adapt, learn continuously,
 
 The trend is that TinyML will increasingly blur the line: instead of pushing all intelligence to cloud or all to device, systems will dynamically allocate workloads across tiers.
 
-## Conclusion
+# Conclusion
 
 Edge computing and TinyML together unlock a compelling paradigm: intelligence at the source. We can build systems that respond instantly, conserve bandwidth, protect privacy, and scale across massive fleets of devices. But to get there, you need careful architecture, disciplined optimization, and robust update strategies.
 

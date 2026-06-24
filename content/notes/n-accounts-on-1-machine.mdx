@@ -10,7 +10,7 @@ If you have two GitHub accounts, such as **github.com/gopx-office** and **github
 
 > Tip: This method works for more than two accounts as well!
 
-## Steps to follow
+# Steps to follow
   1. Generate SSH keys for each account
   2. Add SSH keys to the SSH agent
   3. Add SSH keys to GitHub
@@ -18,7 +18,7 @@ If you have two GitHub accounts, such as **github.com/gopx-office** and **github
   5. Clone repositories using the correct account
 
 
-## 1. Generate SSH Keys
+# 1. Generate SSH Keys
 
 Navigate to your `.ssh` directory:
 
@@ -61,7 +61,7 @@ After generating the keys, your `.ssh` folder will contain both the public key `
 
 
 
-## 2. Add SSH Keys to the Agent
+# 2. Add SSH Keys to the Agent
 
 Add your SSH keys to the SSH agent:
 
@@ -72,11 +72,11 @@ ssh-add -K ~/.ssh/github-gopx-personal
 
 Learn more about adding keys to the SSH agent, check out - [Generating a new SSH key and adding it to the ssh-agent](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent).
 
-## 3. Add SSH Keys to GitHub
+# 3. Add SSH Keys to GitHub
 
 Copy and add your public keys to GitHub. For doing this we need to:
 
-### 1. Copy the public key
+## 1. Copy the public key
 
 We can copy the public key either by opening the github-gopx-office.pub file in vim and then copying the content of it.
 
@@ -94,7 +94,7 @@ pbcopy < ~/.ssh/github-gopx-office.pub
 pbcopy < ~/.ssh/github-gopx-personal.pub
 ```
 
-### 2. Paste the public key on GitHub
+## 2. Paste the public key on GitHub
  1. Sign in to GitHub Account
  2. Goto **Settings** > **SSH and GPG keys** > **New SSH Key**
  3. Paste your copied public key and give it a Title of your choice
@@ -105,7 +105,7 @@ pbcopy < ~/.ssh/github-gopx-personal.pub
  2. Paste this link in your browser https://github.com/settings/keys
  3. Click on New SSH Key and paste your copied key
 
-## 4. Configure SSH for Multiple Accounts
+# 4. Configure SSH for Multiple Accounts
 
 Create or open the SSH config file:
 
@@ -130,7 +130,7 @@ Host github.com-gopx-personal
     IdentityFile ~/.ssh/github-gopx-personal
 ```
 
-## 5. Clone Repositories
+# 5. Clone Repositories
 
 To clone repositories, use the correct SSH host for the respective account:
 
@@ -139,7 +139,7 @@ git clone git@github.com-gopx-personal:{owner}/{repo}.git
 git clone git@github.com-gopx-office:{owner}/{repo}.git
 ```
 
-## Final Configuration
+# Final Configuration
 
 For each repository, set the appropriate user information:
 

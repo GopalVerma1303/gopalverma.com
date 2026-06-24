@@ -9,7 +9,7 @@ duration: 5min
 Explore the benefits of running Large Language Models (LLMs) locally using Ollama, with a focus on data security, reduced latency, and customization. Learn how to set up Ollama on an external drive for efficient model management and storage, giving users full control over their data and model deployment. This guide covers the advantages of local LLMs, Ollama's features, and step-by-step instructions for installation and configuration on external storage.
 
 
-## Why run LLMs locally?
+# Why run LLMs locally?
 
 1. **Data security:**  
 Local LLMs can process data on-site, reducing the risk of data breaches by eliminating the need to transmit data over the internet. This can also help meet regulatory requirements for data privacy and security.
@@ -26,7 +26,7 @@ Local deployment gives users complete control over their hardware, data, and the
 5. **Flexibility:**  
 Local deployment can also provide greater flexibility than working with third-party servers, which may limit businesses to pre-defined models and functionality.
 
-## But why Ollama?
+# But why Ollama?
 
 Ollama bridges the gap between large language models (LLMs) and local development, allowing you to run powerful LLMs directly on your machine. Here’s how Ollama empowers you:
 
@@ -39,24 +39,24 @@ Access a curated collection of ready-to-use LLM models, saving you time and effo
 3. **Customization Options:**  
 Fine-tune models to your specific needs, customize prompts, or import models from various sources for greater control.
 
-## How to setup?
+# How to setup?
 
-### 1. Download Ollama for your OS from [here](https://www.ollama.com/download).
+## 1. Download Ollama for your OS from [here](https://www.ollama.com/download).
 
 > To checkout the code base and community integrations, check out the [Ollama GitHub repository](https://github.com/ollama/ollama).
 
-### 2. After downloading, run your first model.
+## 2. After downloading, run your first model.
 This will install the model at `~/.ollama/models/` and allow you to interact with it.
 
 ```bash
 ollama run llama3 # or any other model you want
 ```
 
-### 3. How to install models in an external drive?
+## 3. How to install models in an external drive?
 
 For this, follow these steps after connecting your hard drive to your machine.
 
-#### 1. Execute this command to create a models directory in your external drive:
+### 1. Execute this command to create a models directory in your external drive:
 
 ```bash
 mkdir -p ai_models/ollama/models
@@ -71,7 +71,7 @@ ai_models/
     └── models/
 ```
 
-#### 2. Creating a symlink in your ~/.ollama/models directory to your external drive:
+### 2. Creating a symlink in your ~/.ollama/models directory to your external drive:
 
 The Ollama is designed to search for its models in the `~/.ollama/models` directory by default. However, if you want to store your Ollama models on an external drive (in this case, `~/Volumes/drive/ai_models/ollama/models`), you can create a symlink to redirect the library's search to the external location.
 
@@ -123,7 +123,7 @@ ollama run llama3
 ```
 This will install the model at `/Volumes/drive/ai_models/ollama/models` and allow you to interact with it. Use it!
 
-## Conclusion
+# Conclusion
 
 Running LLMs locally with Ollama on an external drive offers numerous benefits, including enhanced data security, reduced latency, and greater control over your AI models. By following the steps outlined in this guide, you can easily set up Ollama to use models stored on an external drive, giving you the flexibility to manage large model files without consuming your main system's storage.
 

@@ -42,7 +42,7 @@ const createHeaderComponent = (
         className={cn(
           baseClassName,
           className,
-          "group relative inline-flex items-center"
+          "group relative flex items-center"
         )}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
@@ -69,27 +69,27 @@ const createHeaderComponent = (
 const components = {
   h1: createHeaderComponent(
     "h1",
-    "mt-2 scroll-m-20 text-4xl font-extrabold tracking-tight"
+    "mt-12 scroll-m-20 text-2xl font-extrabold tracking-tight first:mt-0"
   ),
   h2: createHeaderComponent(
     "h2",
-    "mt-14 scroll-m-20 text-2xl font-extrabold tracking-tight first:mt-0"
+    "mt-10 scroll-m-20 text-xl font-extrabold tracking-tight first:mt-0"
   ),
   h3: createHeaderComponent(
     "h3",
-    "mt-8 scroll-m-20 text-xl font-semibold tracking-tight"
+    "mt-8 scroll-m-20 text-lg font-semibold tracking-tight first:mt-0"
   ),
   h4: createHeaderComponent(
     "h4",
-    "mt-8 scroll-m-20 text-lg font-semibold tracking-tight"
+    "mt-6 scroll-m-20 text-base font-semibold tracking-tight first:mt-0"
   ),
   h5: createHeaderComponent(
     "h5",
-    "mt-8 scroll-m-20 text-md font-semibold tracking-tight"
+    "mt-4 scroll-m-20 text-sm font-semibold tracking-tight first:mt-0"
   ),
   h6: createHeaderComponent(
     "h6",
-    "mt-8 scroll-m-20 text-base font-semibold tracking-tight"
+    "mt-4 scroll-m-20 text-sm font-medium tracking-tight text-muted-foreground first:mt-0"
   ),
   a: ({ className, ...props }) => (
     <a
