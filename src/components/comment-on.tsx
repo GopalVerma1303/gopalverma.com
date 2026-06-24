@@ -33,7 +33,7 @@ export default function CommentOn() {
           rel="noopener noreferrer"
           className="prose-like-link"
         >
-          Twitter
+          X
         </Link>
       </span>
     </div>
