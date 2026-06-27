@@ -97,9 +97,9 @@ const CodeBlock = ({ className, children, ...props }: React.HTMLAttributes<HTMLP
         aria-label="Copy code"
       >
         {isCopied ? (
-          <Check className="h-4 w-4 text-muted-foreground hover:text-foreground transition-colors" />
+          <Check className="h-4 w-4 text-muted-foreground/40 hover:text-muted-foreground/80 transition-colors" />
         ) : (
-          <Copy className="h-4 w-4 text-muted-foreground hover:text-foreground transition-colors" />
+          <Copy className="h-4 w-4 text-muted-foreground/40 hover:text-muted-foreground/80 transition-colors" />
         )}
       </button>
     </div>
