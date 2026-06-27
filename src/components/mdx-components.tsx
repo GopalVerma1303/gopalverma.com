@@ -13,6 +13,7 @@ import BrandLink from "@/components/BrandLink";
 import Timeline from "@/components/Timeline";
 import SocialLink from "@/components/SocialLink";
 import { SponsorButton, HomeSponsorButtons } from "@/components/SponsorButtons";
+import { Check, Copy } from "lucide-react";
 
 const createHeaderComponent = (
   tag: "h1" | "h2" | "h3" | "h4" | "h5" | "h6",
@@ -64,6 +65,45 @@ const createHeaderComponent = (
     );
   };
   return HeaderComponent;
+};
+
+const CodeBlock = ({ className, children, ...props }: React.HTMLAttributes<HTMLPreElement>) => {
+  const [isCopied, setIsCopied] = React.useState(false);
+  const preRef = React.useRef<HTMLPreElement>(null);
+
+  const copyToClipboard = () => {
+    if (preRef.current) {
+      navigator.clipboard.writeText(preRef.current.textContent || "");
+      setIsCopied(true);
+      setTimeout(() => setIsCopied(false), 2000);
+    }
+  };
+
+  return (
+    <div className="relative group mb-4 mt-6">
+      <pre
+        ref={preRef}
+        className={cn(
+          "overflow-x-auto rounded-lg border py-4 px-0 dark:bg-[#121212] bg-[#FAFBFB]",
+          className
+        )}
+        {...props}
+      >
+        {children}
+      </pre>
+      <button
+        onClick={copyToClipboard}
+        className="absolute top-5 right-4 transition-opacity p-1 -m-1 dark:bg-[#121212] bg-[#FAFBFB] rounded"
+        aria-label="Copy code"
+      >
+        {isCopied ? (
+          <Check className="h-4 w-4 text-muted-foreground hover:text-foreground transition-colors" />
+        ) : (
+          <Copy className="h-4 w-4 text-muted-foreground hover:text-foreground transition-colors" />
+        )}
+      </button>
+    </div>
+  );
 };
 
 const components = {
@@ -203,15 +243,7 @@ const components = {
       {...props}
     />
   ),
-  pre: ({ className, ...props }) => (
-    <pre
-      className={cn(
-        "mb-4 mt-6 overflow-x-auto rounded-lg border py-4 px-0 dark:bg-[#121212] bg-[#FAFBFB]",
-        className
-      )}
-      {...props}
-    />
-  ),
+  pre: CodeBlock,
   code: ({ className, ...props }: React.HTMLAttributes<HTMLElement>) => (
     <code
       className={cn("relative text-foreground rounded text-sm", className)}
