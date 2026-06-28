@@ -106,7 +106,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body
         className={cn(
-          "min-h-screen bg-background font-sans antialiased py-12 sm:py-24 px-6",
+          "min-h-screen bg-background font-sans antialiased py-14 sm:py-24 px-6",
           fontSans.variable,
           fontAnton.variable,
           fontRoboto.variable,

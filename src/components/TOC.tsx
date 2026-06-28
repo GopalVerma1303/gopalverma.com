@@ -46,7 +46,7 @@ export function TOC({ content }: { content: string }) {
       <Button
         variant="outline"
         size="icon"
-        className="fixed left-4 top-20 z-50 border-none hover:bg-transparent transition-all duration-300 ease-in-out"
+        className="fixed left-4 top-24 z-50 border-none hover:bg-transparent transition-all duration-300 ease-in-out"
         onClick={() => setIsVisible(!isVisible)}
         aria-label="Toggle Table of Contents"
       >
@@ -63,7 +63,7 @@ export function TOC({ content }: { content: string }) {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -20 }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="text-foreground/60 fixed left-4 top-28 z-50 w-64 p-4 shadow-lg rounded-lg bg-background/50 backdrop-blur-xl"
+            className="text-foreground/60 fixed left-4 top-36 z-50 w-64 p-4 shadow-lg rounded-lg bg-background/50 backdrop-blur-xl"
             aria-label="Table of Contents"
           >
             <ul className="space-y-2 text-xs">
