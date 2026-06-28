@@ -3,7 +3,7 @@
 import { Button } from "@/components/ui/button";
 import { MoonIcon, SunIcon } from "@radix-ui/react-icons";
 import { useTheme } from "next-themes";
-
+import { flushSync } from "react-dom";
 export function ModeToggle() {
   const { theme, setTheme } = useTheme();
 
@@ -17,7 +17,9 @@ export function ModeToggle() {
     }
 
     document.startViewTransition(() => {
-      setTheme(nextTheme);
+      flushSync(() => {
+        setTheme(nextTheme);
+      });
     });
   };
 
