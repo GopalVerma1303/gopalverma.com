@@ -52,7 +52,6 @@ export async function GET(req: NextRequest) {
             borderRadius: "50%",
             flexShrink: 0,
             margin: "10px 0 0px 0",
-            filter: "grayscale(100%)",
           }}
           width="98"
           height="98"
