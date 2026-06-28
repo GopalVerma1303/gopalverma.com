@@ -7,10 +7,10 @@ export const brandsData = [
     },
   },
   {
-    "gopx-drive": {
-      name: "Gopx Drive",
-      link: "https://drive.gopalverma.com",
-      logo: "/me/gopx-drive.png",
+    "doma": {
+      name: "Doma",
+      link: "https://doma.gopalverma.com",
+      logo: "/me/doma.png",
     },
   },
   {
