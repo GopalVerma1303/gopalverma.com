@@ -29,7 +29,7 @@ function ProjectRow({ project, index }) {
       <Avatar className="size-14 rounded-md">
         <AvatarImage
           alt={project.name}
-          src={`/icons/${project.icon}.png`}
+          src={`/icons/${project.icon}${project.icon.includes('.') ? '' : '.png'}`}
           className="filter grayscale group-hover:grayscale-0 transition-all duration-300"
         />
       </Avatar>

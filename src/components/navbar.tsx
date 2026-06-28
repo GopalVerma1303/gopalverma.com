@@ -64,11 +64,11 @@ export default function Navbar() {
   return (
     <>
       <Link href="/" className="xl:fixed absolute top-[26.5px] left-6 z-50">
-        <Avatar className="size-8">
+        <Avatar className="size-12">
           <AvatarImage
             alt={"Gopal Verma"}
-            src={"/me-icon.png"}
-            className="smooth-appear grayscale"
+            src={"/me-icon.svg"}
+            className="smooth-appear"
           />
         </Avatar>
       </Link>
