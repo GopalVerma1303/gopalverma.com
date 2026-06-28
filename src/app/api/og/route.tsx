@@ -49,12 +49,12 @@ export async function GET(req: NextRequest) {
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          width="98"
-          height="98"
+          width="130"
+          height="130"
           viewBox="0 0 115 115"
           style={{
             flexShrink: 0,
-            margin: "10px 0 0px 0",
+            margin: "0px 0 0px 0",
           }}
         >
           <g transform="scale(0.072,-0.072)">
