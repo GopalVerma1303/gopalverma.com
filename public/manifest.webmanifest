@@ -4,23 +4,23 @@
   "icons": [
     {
       "purpose": "maskable",
-      "sizes": "512x512",
-      "src": "icon512_maskable.png",
-      "type": "image/png"
+      "sizes": "any",
+      "src": "me-icon.svg",
+      "type": "image/svg+xml"
     },
     {
       "purpose": "any",
-      "sizes": "512x512",
-      "src": "icon512_rounded.png",
-      "type": "image/png"
+      "sizes": "any",
+      "src": "me-icon.svg",
+      "type": "image/svg+xml"
     }
   ],
   "orientation": "any",
   "display": "standalone",
   "dir": "auto",
   "lang": "en-GB",
-  "name": "Gopx 🪄",
-  "short_name": "Gopx 🪄",
+  "name": "Gopal Verma",
+  "short_name": "Gopal Verma",
   "start_url": "https://gopalverma.com",
   "description": "Gopal Verma's Portfolio."
 }
