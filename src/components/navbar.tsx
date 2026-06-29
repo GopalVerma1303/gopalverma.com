@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { ModeToggle } from "@/components/mode-toggle";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { Avatar, AvatarImage } from "@/components/ui/avatar";
 import {
   ArrowUpIcon,
   LightbulbIcon,
@@ -64,13 +63,11 @@ export default function Navbar() {
   return (
     <>
       <Link href="/" className="xl:fixed absolute top-[26.5px] left-6 z-50">
-        <Avatar className="size-12">
-          <AvatarImage
-            alt={"Gopal Verma"}
-            src={"/me-icon.svg"}
-            className="smooth-appear"
-          />
-        </Avatar>
+        <img
+          alt={"Gopal Verma"}
+          src={"/me-icon.svg"}
+          className="size-12 rounded-full"
+        />
       </Link>
 
       <header className="absolute top-0 left-0 right-0 z-40 bg-background/80 backdrop-blur-sm ">
