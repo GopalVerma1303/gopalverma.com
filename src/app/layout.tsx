@@ -16,6 +16,7 @@ import NextTopLoader from "nextjs-toploader";
 import { Anton } from "next/font/google";
 import DynamicWidth from "@/components/DynamicWidth";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next"
 
 const fontAnton = Anton({
   weight: ["400"],
@@ -129,6 +130,7 @@ export default function RootLayout({
           </TooltipProvider>
         </ThemeProvider>
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
