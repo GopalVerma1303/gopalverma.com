@@ -8,6 +8,7 @@ import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import remarkRehype from "remark-rehype";
 import rehypeSlug from "rehype-slug";
+import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypeKatex from "rehype-katex";
 import rehypePrettyCode from "rehype-pretty-code";
 import rehypeStringify from "rehype-stringify";
@@ -157,6 +158,18 @@ async function renderMarkdownToHtml(markdown: string): Promise<string> {
     .use(remarkMath)
     .use(remarkRehype, { allowDangerousHtml: true })
     .use(rehypeSlug)
+    .use(rehypeAutolinkHeadings, {
+      behavior: "append",
+      properties: {
+        className: ["heading-anchor"],
+        ariaHidden: "true",
+        tabIndex: -1,
+      },
+      content: {
+        type: "text",
+        value: "#",
+      },
+    })
     .use(rehypeKatex)
     .use(rehypePrettyCode, {
       theme: {
@@ -306,10 +319,9 @@ function extractNotebookMetadata(
     }
   });
 
-  // If the first markdown cell starts with `# Title` and matches our inferredTitle,
+  // If the first markdown cell starts with `# Title`,
   // strip that top-level heading from the first cell so it doesn't duplicate the page's <h1> title
   if (
-    !frontmatterData.title &&
     inferredTitle &&
     nb.cells.length > 0 &&
     nb.cells[0].cell_type === "markdown"
