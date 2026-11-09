@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 
 export default function DiaryPage() {
-  redirect("/diary/researches");
+  redirect("/diary/research");
 }
 

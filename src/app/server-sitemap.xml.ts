@@ -9,7 +9,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   const researchItems = await getAllResearchItems();
-  const researches = researchItems.map((post) => ({
+  const research = researchItems.map((post) => ({
     url: `https://gopalverma.com/diary/${post.slug}`,
     lastModified: post.publishedAt,
   }));
@@ -19,12 +19,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: note.publishedAt,
   }));
 
-  const routes = ["", "/diary/blogs", "/diary/researches", "/diary/notes"].map(
+  const routes = ["", "/diary/blogs", "/diary/research", "/diary/notes"].map(
     (route) => ({
       url: `https://gopalverma.com${route}`,
       lastModified: new Date().toISOString(),
     }),
   );
 
-  return [...routes, ...blogs, ...researches, ...notes];
+  return [...routes, ...blogs, ...research, ...notes];
 }

@@ -14,7 +14,7 @@ In this note, we walk through how `.ipynb` files are rendered **natively** on th
 
 1. **Zero Client-Side Parser Overhead:** Syntax highlighting (`shiki`) and LaTeX compilation (`katex`) run on the server at build/request time inside Next.js Server Components.
 2. **Native Theme Integration:** Instead of an mismatched white iframe inside a dark-mode site, every Markdown paragraph, code block, table, and output matches your Tailwind CSS design tokens.
-3. **Drop-In Workflow:** You don't need an external `jupyter nbconvert` build step. You drop `my-research.ipynb` into `content/researches/` and Next.js automatically generates the static route and metadata.
+3. **Drop-In Workflow:** You don't need an external `jupyter nbconvert` build step. You drop `my-research.ipynb` into `content/research/` and Next.js automatically generates the static route and metadata.
 4. **Full SEO & Table of Contents:** Because headings and outputs are rendered into semantic HTML on the server, search engines index your notebooks and your existing TOC component can track section headings.
 
 # Understanding the .ipynb File Format
@@ -101,7 +101,7 @@ import rehypeKatex from "rehype-katex";
 import rehypePrettyCode from "rehype-pretty-code";
 import rehypeStringify from "rehype-stringify";
 
-const RESEARCHES_DIR = path.join(process.cwd(), "content", "researches");
+const RESEARCH_DIR = path.join(process.cwd(), "content", "research");
 
 function joinSource(source: string | string[] | undefined): string {
   if (!source) return "";
@@ -315,9 +315,9 @@ Inside `NotebookOutputView`, Base64 images and Pandas HTML tables are rendered c
 
 ## 4. Wire Up the Next.js Dynamic Route
 
-Finally, in `src/app/diary/researches/[slug]/page.tsx`, we pre-generate static routes via `generateStaticParams()`, compute the Table of Contents from the aggregated Markdown cells (`post.rawMarkdownForToc`), and render `<NotebookRenderer />`:
+Finally, in `src/app/diary/research/[slug]/page.tsx`, we pre-generate static routes via `generateStaticParams()`, compute the Table of Contents from the aggregated Markdown cells (`post.rawMarkdownForToc`), and render `<NotebookRenderer />`:
 
-```tsx filename="src/app/diary/researches/[slug]/page.tsx"
+```tsx filename="src/app/diary/research/[slug]/page.tsx"
 import { notFound } from "next/navigation";
 import NotebookRenderer from "@/components/NotebookRenderer";
 import { TableOfContents } from "@/components/MagicToc";
@@ -369,7 +369,7 @@ export default async function PostPage({
 
 With this setup, you have two ways to control how a notebook appears in the list view:
 
-1. **Zero-Config (Automatic):** Drop any `.ipynb` file into `content/researches/`. The parser automatically uses the first `# Heading` as the title, the first paragraph as the summary, the file's modification date as `publishedAt`, and calculates reading time (`duration`) from the word count.
+1. **Zero-Config (Automatic):** Drop any `.ipynb` file into `content/research/`. The parser automatically uses the first `# Heading` as the title, the first paragraph as the summary, the file's modification date as `publishedAt`, and calculates reading time (`duration`) from the word count.
 2. **Explicit YAML Frontmatter (Optional):** Add a YAML frontmatter block at the top of the first Markdown cell in your notebook:
 
 ```yaml

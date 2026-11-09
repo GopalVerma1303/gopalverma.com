@@ -13,7 +13,7 @@ import rehypeKatex from "rehype-katex";
 import rehypePrettyCode from "rehype-pretty-code";
 import rehypeStringify from "rehype-stringify";
 
-const RESEARCHES_DIR = path.join(process.cwd(), "content", "researches");
+const RESEARCH_DIR = path.join(process.cwd(), "content", "research");
 
 export interface RawNotebookOutput {
   output_type: "stream" | "display_data" | "execute_result" | "error";
@@ -448,7 +448,7 @@ export async function parseIpynbFile(
     publishedAt,
     summary,
     duration,
-    slug: `/researches/${slugAsParams}`,
+    slug: `/research/${slugAsParams}`,
     slugAsParams,
     format: "ipynb",
     rawMarkdownForToc: markdownSegments.join("\n\n"),
@@ -461,13 +461,13 @@ export async function parseIpynbFile(
 export async function getAllResearchItems(): Promise<ResearchItem[]> {
   const ipynbItems: ResearchItem[] = [];
 
-  if (fs.existsSync(RESEARCHES_DIR)) {
-    const entries = fs.readdirSync(RESEARCHES_DIR);
+  if (fs.existsSync(RESEARCH_DIR)) {
+    const entries = fs.readdirSync(RESEARCH_DIR);
     const ipynbFiles = entries.filter((f) => f.endsWith(".ipynb"));
 
     const parsed = await Promise.all(
       ipynbFiles.map((file) =>
-        parseIpynbFile(path.join(RESEARCHES_DIR, file), false),
+        parseIpynbFile(path.join(RESEARCH_DIR, file), false),
       ),
     );
     ipynbItems.push(...parsed);
@@ -499,7 +499,7 @@ export async function getAllResearchItems(): Promise<ResearchItem[]> {
 export async function getResearchBySlug(
   slug: string,
 ): Promise<ResearchItem | null> {
-  const ipynbPath = path.join(RESEARCHES_DIR, `${slug}.ipynb`);
+  const ipynbPath = path.join(RESEARCH_DIR, `${slug}.ipynb`);
   if (fs.existsSync(ipynbPath)) {
     return parseIpynbFile(ipynbPath, true);
   }

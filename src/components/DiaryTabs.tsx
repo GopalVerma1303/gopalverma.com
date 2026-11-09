@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-type TabType = "blogs" | "notes" | "researches";
+type TabType = "blogs" | "notes" | "research";
 
 interface LinkItemProps {
   href: string;
@@ -31,11 +31,11 @@ const LinkItem: React.FC<LinkItemProps> = ({ href, label, isActive }) => {
 export default function DiaryTabs() {
   const pathname = usePathname();
 
-  // Show tabs only on main blog, notes, and researches pages
+  // Show tabs only on main blog, notes, and research pages
   const showTabs =
     pathname === "/diary/blogs" ||
     pathname === "/diary/notes" ||
-    pathname === "/diary/researches";
+    pathname === "/diary/research";
 
   if (!showTabs) {
     return null;
@@ -44,8 +44,8 @@ export default function DiaryTabs() {
   const activeTab: TabType =
     pathname === "/diary/blogs"
       ? "blogs"
-      : pathname === "/diary/researches"
-        ? "researches"
+      : pathname === "/diary/research"
+        ? "research"
         : "notes";
 
   return (
@@ -61,9 +61,9 @@ export default function DiaryTabs() {
         isActive={activeTab === "notes"}
       />
       <LinkItem
-        href="/diary/researches"
-        label="Researches"
-        isActive={activeTab === "researches"}
+        href="/diary/research"
+        label="Research"
+        isActive={activeTab === "research"}
       />
     </nav>
   );

@@ -9,7 +9,7 @@ export default function CommentOn() {
   // Check if the current page is a blog post, research or note
   const isCommentablePage =
     pathname.startsWith("/diary/blogs/") ||
-    pathname.startsWith("/diary/researches/") ||
+    pathname.startsWith("/diary/research/") ||
     pathname.startsWith("/diary/notes/");
 
   if (!isCommentablePage) {

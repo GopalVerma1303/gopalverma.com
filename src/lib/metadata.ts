@@ -3,7 +3,7 @@ import { env } from "@/env.mjs";
 
 type PageType =
   | "blogs"
-  | "researches"
+  | "research"
   | "notes"
   | "gears"
   | "projects"
@@ -25,7 +25,7 @@ export function generatePageMetadata(
   ogUrl.searchParams.set("siteName", "gopalverma.com");
 
   const pageUrl =
-    type === "blogs" || type === "notes" || type === "researches"
+    type === "blogs" || type === "notes" || type === "research"
       ? `${url}/diary/${type}`
       : `${url}/${type}`;
 
@@ -57,7 +57,7 @@ export function generatePageMetadata(
 export function generateMetadata(
   title: string,
   description: string,
-  type: "blogs" | "notes" | "researches",
+  type: "blogs" | "notes" | "research",
   slug: string,
 ): Metadata {
   const url = env.NEXT_PUBLIC_APP_URL;

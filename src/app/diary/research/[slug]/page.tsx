@@ -24,7 +24,7 @@ export async function generateMetadata({
     return {};
   }
 
-  return genMeta(post.title, post.summary, "researches", post.slugAsParams);
+  return genMeta(post.title, post.summary, "research", post.slugAsParams);
 }
 
 export async function generateStaticParams(): Promise<

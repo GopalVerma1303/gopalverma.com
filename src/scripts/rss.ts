@@ -56,7 +56,7 @@ async function buildRSS() {
   const researchPosts = researchItems.map((research) => ({
     ...research,
     content: markdown.render(research.rawMarkdownForToc || research.summary),
-    link: `${DOMAIN}/diary/researches/${research.slugAsParams}`,
+    link: `${DOMAIN}/diary/research/${research.slugAsParams}`,
     date: new Date(research.publishedAt),
   }));
 

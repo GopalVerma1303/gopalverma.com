@@ -8,7 +8,7 @@ import BlogRow from "@/components/BlogRow";
 import { getAllResearchItems } from "@/lib/ipynb";
 
 export async function generateMetadata() {
-  return generatePageMetadata("Researches", "Research posts by me", "researches");
+  return generatePageMetadata("Research", "Research posts by me", "research");
 }
 
 export default async function ResearchPage() {

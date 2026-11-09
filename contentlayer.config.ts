@@ -198,7 +198,7 @@ export const Blog = defineDocumentType(() => ({
 
 export const Research = defineDocumentType(() => ({
   name: "Research",
-  filePathPattern: `researches/**/*.mdx`,
+  filePathPattern: `research/**/*.mdx`,
   contentType: "mdx",
   fields: {
     title: {
@@ -294,7 +294,7 @@ export const Directory = defineDocumentType(() => ({
 
 export default makeSource({
   contentDirPath: "./content",
-  contentDirExclude: ["researches/**/*.ipynb"],
+  contentDirExclude: ["research/**/*.ipynb"],
   documentTypes: [Home, Blog, Research, Note, Chat, Gear, Art, Project, Directory],
   mdx: {
     remarkPlugins: [remarkGfm, codeImport, remarkMath],
