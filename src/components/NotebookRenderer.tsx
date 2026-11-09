@@ -54,10 +54,10 @@ function NotebookOutputView({ output }: { output: RenderedNotebookOutput }) {
     return (
       <div
         className={cn(
-          "my-2 rounded-md border px-4 py-3 font-mono text-xs md:text-sm whitespace-pre-wrap overflow-x-auto leading-relaxed",
+          "my-2 rounded-md border px-4 py-3 font-mono text-xs md:text-sm whitespace-pre-wrap overflow-x-auto leading-relaxed [color-scheme:light]",
           isStderr
-            ? "border-amber-500/30 bg-amber-500/5 text-amber-600 dark:text-amber-400"
-            : "border-border/60 bg-muted/20 text-muted-foreground",
+            ? "border-amber-300 bg-amber-50 text-amber-700"
+            : "border-[#e5e5e5] bg-[#FAFBFB] text-[#616161]",
         )}
       >
         {output.text}
@@ -67,12 +67,12 @@ function NotebookOutputView({ output }: { output: RenderedNotebookOutput }) {
 
   if (output.outputType === "error") {
     return (
-      <div className="my-2 rounded-md border border-red-500/30 bg-red-500/5 px-4 py-3 font-mono text-xs md:text-sm overflow-x-auto">
-        <div className="font-semibold text-red-600 dark:text-red-400 mb-1">
+      <div className="my-2 rounded-md border border-red-200 bg-red-50 px-4 py-3 font-mono text-xs md:text-sm overflow-x-auto [color-scheme:light]">
+        <div className="font-semibold text-red-600 mb-1">
           {output.ename}: {output.evalue}
         </div>
         {output.traceback && (
-          <pre className="text-red-500/80 dark:text-red-300/80 whitespace-pre-wrap !py-0 !bg-transparent border-0">
+          <pre className="text-red-500/90 whitespace-pre-wrap !py-0 !bg-transparent border-0">
             {output.traceback}
           </pre>
         )}
@@ -85,7 +85,7 @@ function NotebookOutputView({ output }: { output: RenderedNotebookOutput }) {
   );
 
   return (
-    <div className="my-2 space-y-2">
+    <div className="my-2 space-y-2 [color-scheme:light]">
       {output.executionCount !== null &&
         output.executionCount !== undefined && (
           <div className="font-mono text-[11px] text-muted-foreground/50 select-none">
@@ -94,7 +94,7 @@ function NotebookOutputView({ output }: { output: RenderedNotebookOutput }) {
         )}
 
       {output.imageData && output.imageMime && (
-        <div className="rounded-lg border border-border/60 bg-white dark:bg-[#121212] p-4 flex justify-center overflow-x-auto">
+        <div className="rounded-lg border border-[#e5e5e5] bg-white p-4 flex justify-center overflow-x-auto">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={`data:${output.imageMime};base64,${output.imageData}`}
@@ -106,7 +106,7 @@ function NotebookOutputView({ output }: { output: RenderedNotebookOutput }) {
 
       {output.svg && (
         <div
-          className="rounded-lg border border-border/60 bg-white dark:bg-[#121212] p-4 flex justify-center overflow-x-auto"
+          className="rounded-lg border border-[#e5e5e5] bg-white p-4 flex justify-center overflow-x-auto text-[#050505]"
           dangerouslySetInnerHTML={{ __html: output.svg }}
         />
       )}
@@ -114,25 +114,25 @@ function NotebookOutputView({ output }: { output: RenderedNotebookOutput }) {
       {output.html && (
         <div
           className={cn(
-            "my-2 w-full overflow-x-auto rounded-lg border border-border/60 bg-[#FAFBFB] dark:bg-[#121212] p-3",
+            "my-2 w-full overflow-x-auto rounded-lg border border-[#e5e5e5] bg-[#FAFBFB] text-[#050505] p-3",
             "[&_table]:w-full [&_table]:border-collapse [&_table]:text-xs md:[&_table]:text-sm",
-            "[&_thead]:border-b [&_thead]:border-border",
-            "[&_th]:px-3 [&_th]:py-2 [&_th]:text-left [&_th]:font-semibold [&_th]:text-foreground",
-            "[&_td]:px-3 [&_td]:py-1.5 [&_td]:border-t [&_td]:border-border/40 [&_td]:text-muted-foreground",
-            "[&_tr:hover]:bg-muted/30 [&_style]:hidden",
+            "[&_thead]:border-b [&_thead]:border-[#e5e5e5]",
+            "[&_th]:px-3 [&_th]:py-2 [&_th]:text-left [&_th]:font-semibold [&_th]:text-[#050505]",
+            "[&_td]:px-3 [&_td]:py-1.5 [&_td]:border-t [&_td]:border-[#e5e5e5] [&_td]:text-[#616161]",
+            "[&_tr:hover]:bg-black/[0.03] [&_style]:hidden",
           )}
           dangerouslySetInnerHTML={{ __html: output.html }}
         />
       )}
 
       {output.json && (
-        <pre className="rounded-md border border-border/60 bg-muted/20 p-4 font-mono text-xs md:text-sm text-muted-foreground overflow-x-auto">
+        <pre className="rounded-md border border-[#e5e5e5] bg-[#FAFBFB] p-4 font-mono text-xs md:text-sm text-[#616161] overflow-x-auto">
           {output.json}
         </pre>
       )}
 
       {!hasRichVisual && output.text && (
-        <div className="rounded-md border border-border/60 bg-muted/20 px-4 py-3 font-mono text-xs md:text-sm text-muted-foreground whitespace-pre-wrap overflow-x-auto leading-relaxed">
+        <div className="rounded-md border border-[#e5e5e5] bg-[#FAFBFB] px-4 py-3 font-mono text-xs md:text-sm text-[#616161] whitespace-pre-wrap overflow-x-auto leading-relaxed">
           {output.text}
         </div>
       )}
@@ -201,7 +201,7 @@ function CodeCellView({
 
       {/* Outputs */}
       {cell.outputs && cell.outputs.length > 0 && (
-        <div className="mt-2 pl-2 md:pl-3 border-l-2 border-border/50 space-y-2">
+        <div className="mt-2 space-y-2">
           {cell.outputs.map((output, idx) => (
             <NotebookOutputView key={idx} output={output} />
           ))}
@@ -224,7 +224,7 @@ export default function NotebookRenderer({
   ).length;
 
   return (
-    <div className="space-y-4">
+    <div className="slide-enter-content">
       {/* Notebook Meta Bar */}
       {/* <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-border/60 text-xs text-muted-foreground/70">
         <div className="flex items-center gap-3 font-mono">
@@ -259,31 +259,38 @@ export default function NotebookRenderer({
       </div> */}
 
       {/* Notebook Cells */}
-      {cells.map((cell) => {
+      {cells.map((cell, idx) => {
         if (cell.cellType === "markdown") {
           return (
             <div
               key={cell.id}
               className={cn(
                 "notebook-markdown",
-                "[&_h1]:mt-12 [&_h1]:scroll-m-20 [&_h1]:text-2xl [&_h1]:font-extrabold [&_h1]:tracking-tight [&_h1:first-child]:mt-0 [&_h1]:text-foreground",
-                "[&_h2]:mt-10 [&_h2]:scroll-m-20 [&_h2]:text-xl [&_h2]:font-extrabold [&_h2]:tracking-tight [&_h2:first-child]:mt-0 [&_h2]:text-foreground",
-                "[&_h3]:mt-8 [&_h3]:scroll-m-20 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:tracking-tight [&_h3:first-child]:mt-0 [&_h3]:text-foreground",
+                idx === 0 && "[&>*:first-child]:mt-0",
+                "[&_h1]:mt-12 [&_h1]:scroll-m-20 [&_h1]:text-2xl [&_h1]:font-extrabold [&_h1]:tracking-tight [&_h1]:text-foreground",
+                "[&_h2]:mt-10 [&_h2]:scroll-m-20 [&_h2]:text-xl [&_h2]:font-extrabold [&_h2]:tracking-tight [&_h2]:text-foreground",
+                "[&_h3]:mt-8 [&_h3]:scroll-m-20 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:tracking-tight [&_h3]:text-foreground",
                 "[&_h4]:mt-6 [&_h4]:scroll-m-20 [&_h4]:text-base [&_h4]:font-semibold [&_h4]:tracking-tight [&_h4]:text-foreground",
-                "[&_p]:leading-7 [&_p]:text-muted-foreground [&_p:not(:first-child)]:mt-5",
+                "[&_h5]:mt-4 [&_h5]:scroll-m-20 [&_h5]:text-sm [&_h5]:font-semibold [&_h5]:tracking-tight [&_h5]:text-foreground",
+                "[&_h6]:mt-4 [&_h6]:scroll-m-20 [&_h6]:text-sm [&_h6]:font-medium [&_h6]:tracking-tight [&_h6]:text-muted-foreground",
+                "[&_a]:border-b [&_a]:no-underline [&_a]:text-foreground [&_a]:pb-[1px] [&_a]:transition-all [&_a]:duration-500 [&_a]:ease-in-out hover:[&_a]:border-current",
+                "[&_p]:leading-7 [&_p]:text-muted-foreground [&_p]:mt-6",
                 "[&_strong]:font-bold [&_strong]:text-foreground",
-                "[&_em]:text-muted-foreground/80",
-                "[&_a]:border-b [&_a]:no-underline [&_a]:text-foreground [&_a]:pb-[1px] [&_a]:transition-all [&_a]:duration-500 hover:[&_a]:border-current",
-                "[&_ul]:my-5 [&_ul]:ml-6 [&_ul]:list-disc",
-                "[&_ol]:my-5 [&_ol]:ml-6 [&_ol]:list-decimal",
-                "[&_li]:text-muted-foreground [&_li:not(:first-child)]:mt-2.5",
-                "[&_blockquote]:mt-6 [&_blockquote]:border-l-4 [&_blockquote]:pl-6 [&_blockquote_*]:text-muted-foreground/60",
+                "[&_em]:text-muted-foreground/70",
+                "[&_del]:text-muted-foreground/40",
+                "[&_br]:my-6",
+                "[&_ul]:my-6 [&_ul]:ml-6 [&_ul]:list-disc",
+                "[&_ol]:my-6 [&_ol]:ml-6 [&_ol]:list-decimal",
+                "[&_li]:text-muted-foreground [&_li:not(:first-child)]:mt-3",
+                "[&_blockquote]:mt-6 [&_blockquote]:border-l-4 [&_blockquote]:pl-6 [&_blockquote>*]:text-muted-foreground/60",
+                "[&_img]:rounded-md [&_img]:border",
                 "[&_hr]:my-8 [&_hr]:h-px [&_hr]:w-[50px] [&_hr]:mx-auto [&_hr]:border-0 [&_hr]:bg-border",
                 "[&_table]:my-6 [&_table]:w-full [&_table]:border-collapse",
-                "[&_tr]:border-b last:[&_tr]:border-none",
-                "[&_th]:px-4 [&_th]:py-2 [&_th]:border-b [&_th]:text-sm [&_th]:text-foreground [&_th]:text-left [&_th]:font-bold",
-                "[&_td]:px-4 [&_td]:py-2 [&_td]:text-left [&_td]:text-sm [&_td]:text-muted-foreground",
-                "[&_pre]:my-5 [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:border [&_pre]:py-4 [&_pre]:px-0 dark:[&_pre]:bg-[#121212] [&_pre]:bg-[#FAFBFB]",
+                "[&_tr]:m-0 [&_tr]:border-b last:[&_tr]:border-none [&_tr]:p-0",
+                "[&_th]:px-4 [&_th]:py-2 [&_th]:border-b [&_th]:text-sm [&_th]:text-foreground [&_th]:text-left [&_th]:font-bold [&_th[align=center]]:text-center [&_th[align=right]]:text-right",
+                "[&_td]:px-4 [&_td]:py-2 [&_td]:text-left [&_td]:text-sm [&_td]:text-muted-foreground [&_td[align=center]]:text-center [&_td[align=right]]:text-right",
+                "[&_pre]:mb-4 [&_pre]:mt-6 [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:border [&_pre]:py-4 [&_pre]:px-0 dark:[&_pre]:bg-[#121212] [&_pre]:bg-[#FAFBFB]",
+                "[&_:not(pre)>code]:relative [&_:not(pre)>code]:text-foreground [&_:not(pre)>code]:rounded [&_:not(pre)>code]:text-sm",
                 "[&_.katex-display]:my-6 [&_.katex-display]:overflow-x-auto [&_.katex-display]:py-1",
               )}
               dangerouslySetInnerHTML={{ __html: cell.renderedHtml }}
