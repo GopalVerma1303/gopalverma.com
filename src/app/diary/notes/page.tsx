@@ -8,7 +8,13 @@ export async function generateMetadata() {
   return generatePageMetadata("Notes", "I like to learn", "notes");
 }
 
-export default function NotePage() {
+export type NoteSectionSortBy = "alphabetical" | "date";
+
+interface NotesListProps {
+  sortBy?: NoteSectionSortBy;
+}
+
+function NotesList({ sortBy = "alphabetical" }: NotesListProps) {
   const publishedNotes = allNotes.filter((post) => post.publishedAt);
 
   const subjectLatestDates = publishedNotes.reduce(
@@ -24,9 +30,11 @@ export default function NotePage() {
 
   const posts = [...publishedNotes].sort((a, b) => {
     if (a.subject !== b.subject) {
-      const dateDiff =
-        subjectLatestDates[b.subject] - subjectLatestDates[a.subject];
-      if (dateDiff !== 0) return dateDiff;
+      if (sortBy === "date") {
+        const dateDiff =
+          subjectLatestDates[b.subject] - subjectLatestDates[a.subject];
+        if (dateDiff !== 0) return dateDiff;
+      }
       return a.subject.localeCompare(b.subject);
     }
     return (
@@ -74,4 +82,8 @@ export default function NotePage() {
       ))}
     </section>
   );
+}
+
+export default function NotePage() {
+  return <NotesList sortBy="alphabetical" />;
 }
