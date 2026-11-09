@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Check,
   Copy,
@@ -11,6 +11,7 @@ import {
   EyeOff,
   Terminal,
 } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type {
   RenderedNotebookCell,
@@ -142,14 +143,13 @@ function NotebookOutputView({ output }: { output: RenderedNotebookOutput }) {
 
 function CodeCellView({
   cell,
-  globalShowCode,
+  showCode,
+  onToggle,
 }: {
   cell: RenderedNotebookCell;
-  globalShowCode: boolean;
+  showCode: boolean;
+  onToggle: () => void;
 }) {
-  const [isCollapsed, setIsCollapsed] = useState(false);
-  const showCode = globalShowCode && !isCollapsed;
-
   return (
     <div className="my-6 group">
       {/* Code Cell Container */}
@@ -158,7 +158,7 @@ function CodeCellView({
         <div className="flex items-center justify-between px-3.5 py-1.5 border-b border-border/60 bg-muted/30 text-xs">
           <div className="flex items-center gap-2">
             <button
-              onClick={() => setIsCollapsed((prev) => !prev)}
+              onClick={onToggle}
               className="flex items-center gap-1.5 font-mono text-muted-foreground/70 hover:text-foreground transition-colors"
               title={showCode ? "Collapse code cell" : "Expand code cell"}
             >
@@ -216,49 +216,64 @@ export default function NotebookRenderer({
   language = "python",
   kernelName = "Python 3",
 }: NotebookRendererProps) {
-  const [showAllCode, setShowAllCode] = useState(true);
+  const [collapsedIds, setCollapsedIds] = useState<Set<string>>(
+    () => new Set(cells.filter((c) => c.cellType === "code").map((c) => c.id)),
+  );
+  const [scroll, setScroll] = useState(0);
 
-  const codeCellsCount = cells.filter((c) => c.cellType === "code").length;
-  const markdownCellsCount = cells.filter(
-    (c) => c.cellType === "markdown",
-  ).length;
+  useEffect(() => {
+    const handleScroll = () => setScroll(window.scrollY);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const codeCells = cells.filter((c) => c.cellType === "code");
+  const anyCodeOpen = codeCells.some((c) => !collapsedIds.has(c.id));
+
+  const toggleAllCode = () => {
+    if (anyCodeOpen) {
+      setCollapsedIds(new Set(codeCells.map((c) => c.id)));
+    } else {
+      setCollapsedIds(new Set());
+    }
+  };
+
+  const toggleCell = (id: string) => {
+    setCollapsedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) {
+        next.delete(id);
+      } else {
+        next.add(id);
+      }
+      return next;
+    });
+  };
 
   return (
-    <div className="slide-enter-content">
-      {/* Notebook Meta Bar */}
-      {/* <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-border/60 text-xs text-muted-foreground/70">
-        <div className="flex items-center gap-3 font-mono">
-          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border border-border bg-muted/30 text-foreground/80">
-            <Terminal className="h-3 w-3" />
-            {kernelName}
-          </span>
-          <span>
-            {markdownCellsCount} markdown &middot; {codeCellsCount} code{" "}
-            {codeCellsCount === 1 ? "cell" : "cells"}
-          </span>
-        </div>
+    <>
+      {codeCells.length > 0 && (
+        <button
+          onClick={toggleAllCode}
+          className={cn(
+            buttonVariants({ variant: "secondary", size: "icon" }),
+            "fixed right-4 z-50 transition-all duration-300",
+            scroll > 300 ? "bottom-16" : "bottom-4",
+          )}
+          aria-label={anyCodeOpen ? "Hide code" : "Show code"}
+          title={anyCodeOpen ? "Hide code" : "Show code"}
+        >
+          {anyCodeOpen ? (
+            <EyeOff className="h-5 w-5" />
+          ) : (
+            <Eye className="h-5 w-5" />
+          )}
+        </button>
+      )}
 
-        {codeCellsCount > 0 && (
-          <button
-            onClick={() => setShowAllCode((prev) => !prev)}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-border/70 hover:border-border bg-muted/20 hover:bg-muted/50 text-muted-foreground hover:text-foreground transition-colors font-mono text-xs"
-          >
-            {showAllCode ? (
-              <>
-                <EyeOff className="h-3.5 w-3.5" />
-                <span>Hide code</span>
-              </>
-            ) : (
-              <>
-                <Eye className="h-3.5 w-3.5" />
-                <span>Show code</span>
-              </>
-            )}
-          </button>
-        )}
-      </div> */}
-
-      {/* Notebook Cells */}
+      <div className="slide-enter-content">
+        {/* Notebook Cells */}
       {cells.map((cell, idx) => {
         if (cell.cellType === "markdown") {
           return (
@@ -322,7 +337,8 @@ export default function NotebookRenderer({
             <CodeCellView
               key={cell.id}
               cell={cell}
-              globalShowCode={showAllCode}
+              showCode={!collapsedIds.has(cell.id)}
+              onToggle={() => toggleCell(cell.id)}
             />
           );
         }
@@ -335,7 +351,8 @@ export default function NotebookRenderer({
           />
         );
       })}
-    </div>
+      </div>
+    </>
   );
 }
 
