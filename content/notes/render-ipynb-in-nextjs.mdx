@@ -10,14 +10,14 @@ Publishing data science experiments, machine learning research, or mathematical 
 
 In this note, we walk through how `.ipynb` files are rendered **natively** on this website—giving you server-side **Shiki** syntax highlighting (with instant dark/light mode support), **KaTeX** math equations, **Pandas DataFrame** HTML tables, **Matplotlib / Seaborn** plots, collapsible code cells, and an automatic **Table of Contents**, simply by dropping any `.ipynb` file into a folder.
 
-# Why Render `.ipynb` Server-Side in Next.js?
+# Why Render .ipynb Server-Side in Next.js?
 
 1. **Zero Client-Side Parser Overhead:** Syntax highlighting (`shiki`) and LaTeX compilation (`katex`) run on the server at build/request time inside Next.js Server Components.
 2. **Native Theme Integration:** Instead of an mismatched white iframe inside a dark-mode site, every Markdown paragraph, code block, table, and output matches your Tailwind CSS design tokens.
 3. **Drop-In Workflow:** You don't need an external `jupyter nbconvert` build step. You drop `my-research.ipynb` into `content/researches/` and Next.js automatically generates the static route and metadata.
 4. **Full SEO & Table of Contents:** Because headings and outputs are rendered into semantic HTML on the server, search engines index your notebooks and your existing TOC component can track section headings.
 
-# Understanding the `.ipynb` File Format
+# Understanding the .ipynb File Format
 
 At its core, a Jupyter Notebook (`.ipynb`, `nbformat v4`) is a standard JSON file with three main top-level keys:
 
@@ -83,7 +83,7 @@ import "./globals.css";
 import "katex/dist/katex.min.css";
 ```
 
-## 2. Build the Server-Side `.ipynb` Parser (`src/lib/ipynb.ts`)
+## 2. Build the Server-Side .ipynb Parser
 
 Create `src/lib/ipynb.ts` to read `.ipynb` files from disk, extract metadata (supporting YAML frontmatter in the first Markdown cell, notebook JSON metadata, or automatic fallback from the first `# Heading`), and compile Markdown and Code cells into HTML:
 
@@ -197,7 +197,7 @@ function parseOutput(output: any) {
 }
 ```
 
-## 3. Build the Interactive `<NotebookRenderer />` Component
+## 3. Build the Interactive "&lt;NotebookRenderer /&gt;" Component
 
 On the client side, `src/components/NotebookRenderer.tsx` receives the pre-highlighted cells and provides interactive controls:
 
@@ -365,7 +365,7 @@ export default async function PostPage({
 }
 ```
 
-# Adding Metadata to Your `.ipynb` Files
+# Adding Metadata to Your .ipynb Files
 
 With this setup, you have two ways to control how a notebook appears in the list view:
 
