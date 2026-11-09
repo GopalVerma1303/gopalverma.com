@@ -79,7 +79,7 @@ async function writeFeed(name: string, options: FeedOptions, items: Item[]) {
       title: item.title,
       id: item.link,
       link: item.link,
-      description: item.description,
+      description: item.description || item.summary,
       content: item.content,
       author: [AUTHOR],
       date: item.date,
