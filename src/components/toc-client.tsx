@@ -2,11 +2,9 @@
 
 import { useEffect, useState } from "react";
 import type { TableOfContents } from "@/lib/toc";
-import { useMounted } from "@/lib/use-mounted";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { HiOutlineMenuAlt1 } from "react-icons/hi";
-import { motion, AnimatePresence } from "framer-motion";
 
 interface TocClientProps {
   toc: TableOfContents;
@@ -15,12 +13,7 @@ interface TocClientProps {
 
 export function TableOfContentsClient({ toc, itemIds }: TocClientProps) {
   const activeHeading = useActiveItem(itemIds);
-  const mounted = useMounted();
   const [isVisible, setIsVisible] = useState(false);
-
-  if (!mounted) {
-    return null;
-  }
 
   return (
     <div
@@ -30,40 +23,32 @@ export function TableOfContentsClient({ toc, itemIds }: TocClientProps) {
     >
       <Button
         size="icon"
-        className="xl:fixed absolute -mt-10 xl:mt-0 xl:left-[31px] xl:top-24 z-50 border-none bg-transparent hover:bg-transparent transition-all duration-300 ease-in-out xl:mb-0 p-0 flex  justify-start shadow-none xl:w-[300px] xl:h-full items-start rounded-none cursor-default"
-        onClick={() => setIsVisible(!isVisible)}
+        className="xl:fixed absolute -mt-10 xl:mt-0 xl:left-[31px] xl:top-24 z-50 border-none bg-transparent hover:bg-transparent transition-all duration-300 ease-in-out xl:mb-0 p-0 flex justify-start shadow-none xl:w-[300px] xl:h-full items-start rounded-none cursor-default"
+        onClick={() => setIsVisible((prev) => !prev)}
         aria-label="Toggle Table of Contents"
       >
         <HiOutlineMenuAlt1
           className={`-ml-[2.5px] h-[23px] w-[23px] transition-all duration-300 ease-in-out hover:cursor-pointer ${
-            !isVisible ? "text-foreground/0" : "text-foreground/60"
+            !isVisible ? "text-foreground/25" : "text-foreground/60"
           }`}
         />
       </Button>
-      <AnimatePresence>
-        {isVisible && (
-          <motion.nav
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.5, ease: "easeInOut" }}
-            className="xl:fixed xl:left-[18px] xl:top-[116px] z-50 w-full xl:w-64 xl:p-3 rounded-lg bg-transparent backdrop-blur-xl xl:mb-0 overflow-hidden "
-            aria-label="Table of Contents"
-          >
-            <motion.div
-              initial={{ height: 0 }}
-              animate={{ height: "auto" }}
-              exit={{ height: 0 }}
-              transition={{ duration: 0.5, ease: "easeInOut" }}
-              className="xl:!h-auto"
-            >
-              <div className="xl:max-h-[calc(100vh-9rem)] xl:pb-4 pb-5 overflow-y-auto ">
-                <Tree tree={toc} activeItem={activeHeading} />
-              </div>
-            </motion.div>
-          </motion.nav>
+      <nav
+        aria-label="Table of Contents"
+        aria-hidden={!isVisible}
+        className={cn(
+          "xl:fixed xl:left-[18px] xl:top-[116px] z-50 w-full xl:w-64 xl:p-3 rounded-lg bg-transparent backdrop-blur-xl xl:mb-0 overflow-hidden grid xl:block transition-[grid-template-rows,opacity] duration-500 ease-in-out",
+          isVisible
+            ? "grid-rows-[1fr] opacity-100 pointer-events-auto"
+            : "grid-rows-[0fr] opacity-0 pointer-events-none",
         )}
-      </AnimatePresence>
+      >
+        <div className="min-h-0 overflow-hidden">
+          <div className="xl:max-h-[calc(100vh-9rem)] xl:pb-4 pb-5 overflow-y-auto">
+            <Tree tree={toc} activeItem={activeHeading} />
+          </div>
+        </div>
+      </nav>
     </div>
   );
 }
