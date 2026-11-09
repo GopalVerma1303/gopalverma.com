@@ -6,9 +6,10 @@ import Link from "next/link";
 export default function CommentOn() {
   const pathname = usePathname();
 
-  // Check if the current page is a blog post or note
+  // Check if the current page is a blog post, research or note
   const isCommentablePage =
     pathname.startsWith("/diary/blogs/") ||
+    pathname.startsWith("/diary/researches/") ||
     pathname.startsWith("/diary/notes/");
 
   if (!isCommentablePage) {

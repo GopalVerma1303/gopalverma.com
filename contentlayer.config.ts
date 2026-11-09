@@ -196,6 +196,31 @@ export const Blog = defineDocumentType(() => ({
   computedFields,
 }));
 
+export const Research = defineDocumentType(() => ({
+  name: "Research",
+  filePathPattern: `researches/**/*.mdx`,
+  contentType: "mdx",
+  fields: {
+    title: {
+      type: "string",
+      required: true,
+    },
+    publishedAt: {
+      type: "date",
+      required: true,
+    },
+    summary: {
+      type: "string",
+      required: true,
+    },
+    duration: {
+      type: "string",
+      required: true,
+    },
+  },
+  computedFields,
+}));
+
 export const Note = defineDocumentType(() => ({
   name: "Note",
   filePathPattern: `notes/**/*.mdx`,
@@ -269,7 +294,7 @@ export const Directory = defineDocumentType(() => ({
 
 export default makeSource({
   contentDirPath: "./content",
-  documentTypes: [Home, Blog, Note, Chat, Gear, Art, Project, Directory],
+  documentTypes: [Home, Blog, Research, Note, Chat, Gear, Art, Project, Directory],
   mdx: {
     remarkPlugins: [remarkGfm, codeImport, remarkMath],
     rehypePlugins: [

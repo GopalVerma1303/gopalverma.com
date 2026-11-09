@@ -5,7 +5,7 @@ import { dirname } from "node:path";
 import { Feed } from "feed";
 import fs from "fs-extra";
 import MarkdownIt from "markdown-it";
-import { allBlogs, allNotes } from "contentlayer/generated";
+import { allBlogs, allNotes, allResearch } from "contentlayer/generated";
 
 const DOMAIN = "https://gopalverma.com";
 const AUTHOR = {
@@ -51,7 +51,14 @@ async function buildRSS() {
     date: new Date(note.publishedAt),
   }));
 
-  const allPosts = [...blogPosts, ...notePosts]
+  const researchPosts = allResearch.map((research) => ({
+    ...research,
+    content: markdown.render(research.body.raw),
+    link: `${DOMAIN}/diary/researches/${research.slugAsParams}`,
+    date: new Date(research.publishedAt),
+  }));
+
+  const allPosts = [...blogPosts, ...notePosts, ...researchPosts]
     .filter((post) => post.publishedAt) // Only include published posts
     .sort((a, b) => b.date.getTime() - a.date.getTime());
 
