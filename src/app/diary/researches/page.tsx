@@ -1,18 +1,19 @@
 //@ts-nocheck
 
 import React from "react";
-import { allResearch } from "contentlayer/generated";
 import { compareDesc } from "date-fns";
 import { generatePageMetadata } from "@/lib/metadata";
 import GhostLabel from "@/components/GhostLabel";
 import BlogRow from "@/components/BlogRow";
+import { getAllResearchItems } from "@/lib/ipynb";
 
 export async function generateMetadata() {
   return generatePageMetadata("Researches", "Research posts by me", "researches");
 }
 
-export default function ResearchPage() {
-  const posts = allResearch
+export default async function ResearchPage() {
+  const allItems = await getAllResearchItems();
+  const posts = allItems
     .filter((post) => post.publishedAt)
     .sort((a, b) =>
       compareDesc(new Date(a.publishedAt), new Date(b.publishedAt)),

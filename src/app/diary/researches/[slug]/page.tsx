@@ -1,12 +1,13 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { allResearch } from "contentlayer/generated";
 import React from "react";
 import { Mdx } from "@/components/mdx-components";
+import NotebookRenderer from "@/components/NotebookRenderer";
 import { formatDate } from "@/lib/utils";
 import { generateMetadata as genMeta } from "@/lib/metadata";
 import { TableOfContents } from "@/components/MagicToc";
 import { getTableOfContents } from "@/lib/toc";
+import { getAllResearchItems, getResearchBySlug } from "@/lib/ipynb";
 
 interface PostPageProps {
   params: {
@@ -14,15 +15,10 @@ interface PostPageProps {
   };
 }
 
-async function getPostFromParams(slug: string) {
-  const post = allResearch.find((post) => post.slugAsParams === slug);
-  return post || null;
-}
-
 export async function generateMetadata({
   params,
 }: PostPageProps): Promise<Metadata> {
-  const post = await getPostFromParams(params.slug);
+  const post = await getResearchBySlug(params.slug);
 
   if (!post) {
     return {};
@@ -34,19 +30,20 @@ export async function generateMetadata({
 export async function generateStaticParams(): Promise<
   PostPageProps["params"][]
 > {
-  return allResearch.map((post) => ({
+  const posts = await getAllResearchItems();
+  return posts.map((post) => ({
     slug: post.slugAsParams,
   }));
 }
 
 export default async function PostPage({ params }: PostPageProps) {
-  const post = await getPostFromParams(params.slug);
+  const post = await getResearchBySlug(params.slug);
 
   if (!post) {
     notFound();
   }
 
-  const toc = await getTableOfContents(post.body.raw);
+  const toc = await getTableOfContents(post.rawMarkdownForToc);
 
   return (
     <article className="relative">
@@ -67,7 +64,16 @@ export default async function PostPage({ params }: PostPageProps) {
           )}
         </div>
       </div>
-      <Mdx code={post.body.code} />
+
+      {post.format === "ipynb" && post.cells ? (
+        <NotebookRenderer
+          cells={post.cells}
+          language={post.language}
+          kernelName={post.kernelName}
+        />
+      ) : post.mdxCode ? (
+        <Mdx code={post.mdxCode} />
+      ) : null}
     </article>
   );
 }

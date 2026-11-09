@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
-import { allBlogs, allNotes, allResearch } from "contentlayer/generated";
+import { allBlogs, allNotes } from "contentlayer/generated";
+import { getAllResearchItems } from "@/lib/ipynb";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const blogs = allBlogs.map((post) => ({
@@ -7,7 +8,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: post.publishedAt,
   }));
 
-  const researches = allResearch.map((post) => ({
+  const researchItems = await getAllResearchItems();
+  const researches = researchItems.map((post) => ({
     url: `https://gopalverma.com/diary/${post.slug}`,
     lastModified: post.publishedAt,
   }));

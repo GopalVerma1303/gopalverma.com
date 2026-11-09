@@ -5,7 +5,8 @@ import { dirname } from "node:path";
 import { Feed } from "feed";
 import fs from "fs-extra";
 import MarkdownIt from "markdown-it";
-import { allBlogs, allNotes, allResearch } from "contentlayer/generated";
+import { allBlogs, allNotes } from "contentlayer/generated";
+import { getAllResearchItems } from "../lib/ipynb";
 
 const DOMAIN = "https://gopalverma.com";
 const AUTHOR = {
@@ -51,9 +52,10 @@ async function buildRSS() {
     date: new Date(note.publishedAt),
   }));
 
-  const researchPosts = allResearch.map((research) => ({
+  const researchItems = await getAllResearchItems();
+  const researchPosts = researchItems.map((research) => ({
     ...research,
-    content: markdown.render(research.body.raw),
+    content: markdown.render(research.rawMarkdownForToc || research.summary),
     link: `${DOMAIN}/diary/researches/${research.slugAsParams}`,
     date: new Date(research.publishedAt),
   }));

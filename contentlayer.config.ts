@@ -294,6 +294,7 @@ export const Directory = defineDocumentType(() => ({
 
 export default makeSource({
   contentDirPath: "./content",
+  contentDirExclude: ["researches/**/*.ipynb"],
   documentTypes: [Home, Blog, Research, Note, Chat, Gear, Art, Project, Directory],
   mdx: {
     remarkPlugins: [remarkGfm, codeImport, remarkMath],

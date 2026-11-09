@@ -11,6 +11,7 @@ import {
   Fira_Code,
 } from "next/font/google";
 import "./globals.css";
+import "katex/dist/katex.min.css";
 import Footer from "@/components/footer";
 import NextTopLoader from "nextjs-toploader";
 import { Anton } from "next/font/google";
