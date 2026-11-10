@@ -47,10 +47,13 @@ const createHeaderComponent = (
         className={cn(
           baseClassName,
           className,
-          "group relative flex items-center"
+          "group relative"
         )}
         onMouseEnter={() => setIsHovered(true)}
+        onMouseMove={() => !isHovered && setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
+        onClick={() => setIsHovered(true)}
+        onTouchStart={() => setIsHovered(true)}
         {...props}
       >
         {props.children}
@@ -58,7 +61,7 @@ const createHeaderComponent = (
           href={`#${id}`}
           onClick={handleClick}
           className={cn(
-            "text-muted-foreground opacity-0 transition-opacity no-underline ml-2",
+            "text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity no-underline ml-2",
             isHovered && "opacity-100"
           )}
           aria-hidden="true"

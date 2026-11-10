@@ -226,6 +226,12 @@ code {
   .slide-enter-content > *:nth-child(20) {
     --enter-stage: 20;
   }
+
+  .no-slide-enter [slide-enter],
+  .no-slide-enter .slide-enter,
+  .no-slide-enter .slide-enter-content > * {
+    animation: none !important;
+  }
 }
 
 @keyframes smooth-appear {

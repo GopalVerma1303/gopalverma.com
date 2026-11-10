@@ -30,11 +30,14 @@ export function SectionAnchorHeading({
     <h2
       id={id}
       className={cn(
-        "text-2xl font-extrabold mb-8 pb-1 relative z-10 tracking-tight mdx gap-2 flex border-b",
+        "group text-2xl font-extrabold mb-8 pb-1 relative z-10 tracking-tight mdx gap-2 flex border-b",
         className,
       )}
       onMouseEnter={() => setIsHovered(true)}
+      onMouseMove={() => !isHovered && setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
+      onClick={() => setIsHovered(true)}
+      onTouchStart={() => setIsHovered(true)}
       {...props}
     >
       {children}
@@ -42,7 +45,7 @@ export function SectionAnchorHeading({
         href={`#${id}`}
         onClick={handleClick}
         className={cn(
-          "text-muted-foreground opacity-0 transition-opacity no-underline",
+          "text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity no-underline",
           isHovered && "opacity-100",
         )}
         aria-hidden="true"
