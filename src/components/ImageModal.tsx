@@ -1,5 +1,5 @@
 "use client";
-import { useCallback } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -18,26 +18,13 @@ interface ImageModalProps {
   onClose: () => void;
 }
 
-const shimmer = (w: number, h: number) => `
-<svg width="${w}" height="${h}" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-  <defs>
-    <linearGradient id="g">
-      <stop stopColor="#333" offset="20%" />
-      <stop stopColor="#222" offset="50%" />
-      <stop stopColor="#333" offset="70%" />
-    </linearGradient>
-  </defs>
-  <rect width="${w}" height="${h}" fill="#333" />
-  <rect id="r" width="${w}" height="${h}" fill="url(#g)" />
-  <animate xlinkHref="#r" attributeName="x" from="-${w}" to="${w}" dur="1s" repeatCount="indefinite"  />
-</svg>`;
-
-const toBase64 = (str: string) =>
-  typeof window === "undefined"
-    ? Buffer.from(str).toString("base64")
-    : window.btoa(str);
-
 export default function ImageModal({ item, isOpen, onClose }: ImageModalProps) {
+  const [highResLoaded, setHighResLoaded] = useState(false);
+
+  useEffect(() => {
+    setHighResLoaded(false);
+  }, [item?.imgUrl]);
+
   const handleClick = useCallback(() => {
     onClose();
   }, [onClose]);
@@ -51,31 +38,42 @@ export default function ImageModal({ item, isOpen, onClose }: ImageModalProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{
-            duration: 0.3,
-            ease: "easeInOut",
+            duration: 0.25,
+            ease: "easeOut",
           }}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm cursor-pointer"
           onClick={handleClick}
         >
           <motion.div
-            initial={{ scale: 0.8, opacity: 0, y: 20 }}
+            key={item.imgUrl}
+            initial={{ scale: 0.9, opacity: 0, y: 12 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
-            exit={{ scale: 0.8, opacity: 0, y: 20 }}
+            exit={{ scale: 0.9, opacity: 0, y: 12 }}
             transition={{
-              duration: 0.4,
-              ease: [0.4, 0, 0.2, 1],
+              duration: 0.35,
+              ease: [0.16, 1, 0.3, 1],
             }}
             className="relative w-screen h-screen"
           >
+            {/* Instant layer: uses the exact same responsive sizes as ArtCard so it renders in 0ms from browser memory cache */}
             <Image
               src={`/arts/${item.imgUrl}.png`}
               alt={item.name}
               fill
+              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
               className="object-contain"
-              placeholder="blur"
-              blurDataURL={`data:image/svg+xml;base64,${toBase64(
-                shimmer(700, 700)
-              )}`}
+              priority
+            />
+            {/* High-res full-viewport layer: smoothly fades in on top once decoded */}
+            <Image
+              src={`/arts/${item.imgUrl}.png`}
+              alt={item.name}
+              fill
+              sizes="100vw"
+              className={`object-contain transition-opacity duration-300 ease-out ${
+                highResLoaded ? "opacity-100" : "opacity-0"
+              }`}
+              onLoad={() => setHighResLoaded(true)}
               priority
             />
           </motion.div>

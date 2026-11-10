@@ -110,6 +110,16 @@ export default function ArtCard({
             }}
             className="absolute inset-x-[0.75rem] bottom-[0.75rem]"
           >
+            {/* Preload 100vw modal image while card menu is open */}
+            <Image
+              src={`/arts/${item.imgUrl}.png`}
+              alt=""
+              fill
+              sizes="100vw"
+              priority
+              className="pointer-events-none opacity-0 -z-10"
+              aria-hidden="true"
+            />
             {/* Menu Content */}
             <div className="rounded-xl p-[1rem] flex flex-col gap-[0.5rem] justify-start items-start bg-background/70 backdrop-blur-xl relative">
               <div className="flex flex-col w-full">

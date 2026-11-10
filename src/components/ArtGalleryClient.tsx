@@ -34,7 +34,6 @@ function ArtGalleryClient({ items }: { items: ArtItem[] }) {
 
   const handleCloseModal = React.useCallback(() => {
     setIsModalOpen(false);
-    setModalItemIndex(null);
   }, []);
 
   const handleOutsideClick = React.useCallback((e: MouseEvent) => {
