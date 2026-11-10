@@ -1,21 +1,22 @@
 import { MetadataRoute } from "next";
-import { allBlogs, allNotes } from "contentlayer/generated";
-import { getAllResearchItems } from "@/lib/ipynb";
+import { allBlogs } from "contentlayer/generated";
+import { getAllResearchItems, getAllNoteItems } from "@/lib/ipynb";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const blogs = allBlogs.map((post) => ({
-    url: `https://gopalverma.com/diary/${post.slug}`,
+    url: `https://gopalverma.com/diary/${post.slug.replace(/^\//, "")}`,
     lastModified: post.publishedAt,
   }));
 
   const researchItems = await getAllResearchItems();
   const research = researchItems.map((post) => ({
-    url: `https://gopalverma.com/diary/${post.slug}`,
+    url: `https://gopalverma.com/diary/${post.slug.replace(/^\//, "")}`,
     lastModified: post.publishedAt,
   }));
 
-  const notes = allNotes.map((note) => ({
-    url: `https://gopalverma.com/diary/${note.slug}`,
+  const noteItems = await getAllNoteItems();
+  const notes = noteItems.map((note) => ({
+    url: `https://gopalverma.com/diary/${note.slug.replace(/^\//, "")}`,
     lastModified: note.publishedAt,
   }));
 

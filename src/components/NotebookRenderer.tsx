@@ -22,6 +22,7 @@ interface NotebookRendererProps {
   cells: RenderedNotebookCell[];
   language?: string;
   kernelName?: string;
+  defaultShowCode?: boolean;
 }
 
 function CopyCodeButton({ code }: { code: string }) {
@@ -215,9 +216,12 @@ export default function NotebookRenderer({
   cells,
   language = "python",
   kernelName = "Python 3",
+  defaultShowCode = false,
 }: NotebookRendererProps) {
-  const [collapsedIds, setCollapsedIds] = useState<Set<string>>(
-    () => new Set(cells.filter((c) => c.cellType === "code").map((c) => c.id)),
+  const [collapsedIds, setCollapsedIds] = useState<Set<string>>(() =>
+    defaultShowCode
+      ? new Set()
+      : new Set(cells.filter((c) => c.cellType === "code").map((c) => c.id)),
   );
   const [scroll, setScroll] = useState(0);
 

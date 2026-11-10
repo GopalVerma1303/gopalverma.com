@@ -41,7 +41,7 @@ export default function ProjectRow({ page }) {
 
   return (
     <Link
-      href={`/diary/${page.slug}`}
+      href={`/diary/${page.slug.replace(/^\//, "")}`}
       ref={linkRef}
       style={{ color: "inherit", textDecoration: "none" }}
       className="group flex flex-col md:flex-row justify-between items-start md:items-center gap-[4px] md:gap-[12px] w-full opacity-70 hover:opacity-100 transition-opacity duration-300 ease-in-out my-[20px] relative"

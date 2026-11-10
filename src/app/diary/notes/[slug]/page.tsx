@@ -1,12 +1,13 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { allNotes } from "contentlayer/generated";
 import React from "react";
 import { Mdx } from "@/components/mdx-components";
+import NotebookRenderer from "@/components/NotebookRenderer";
 import { formatDate } from "@/lib/utils";
 import { generateMetadata as genMeta } from "@/lib/metadata";
 import { TableOfContents } from "@/components/MagicToc";
 import { getTableOfContents } from "@/lib/toc";
+import { getAllNoteItems, getNoteBySlug } from "@/lib/ipynb";
 
 interface NotePageProps {
   params: {
@@ -14,15 +15,10 @@ interface NotePageProps {
   };
 }
 
-async function getNoteFromParams(slug: string) {
-  const note = allNotes.find((note) => note.slugAsParams === slug);
-  return note || null;
-}
-
 export async function generateMetadata({
   params,
 }: NotePageProps): Promise<Metadata> {
-  const note = await getNoteFromParams(params.slug);
+  const note = await getNoteBySlug(params.slug);
 
   if (!note) {
     return {};
@@ -34,19 +30,20 @@ export async function generateMetadata({
 export async function generateStaticParams(): Promise<
   NotePageProps["params"][]
 > {
-  return allNotes.map((note) => ({
+  const notes = await getAllNoteItems();
+  return notes.map((note) => ({
     slug: note.slugAsParams,
   }));
 }
 
 export default async function NotePage({ params }: NotePageProps) {
-  const note = await getNoteFromParams(params.slug);
+  const note = await getNoteBySlug(params.slug);
 
   if (!note) {
     notFound();
   }
 
-  const toc = await getTableOfContents(note.body.raw);
+  const toc = await getTableOfContents(note.rawMarkdownForToc);
 
   return (
     <article className="relative">
@@ -67,7 +64,17 @@ export default async function NotePage({ params }: NotePageProps) {
           )}
         </div>
       </div>
-      <Mdx code={note.body.code} />
+
+      {note.format === "ipynb" && note.cells ? (
+        <NotebookRenderer
+          cells={note.cells}
+          language={note.language}
+          kernelName={note.kernelName}
+          defaultShowCode
+        />
+      ) : note.mdxCode ? (
+        <Mdx code={note.mdxCode} />
+      ) : null}
     </article>
   );
 }

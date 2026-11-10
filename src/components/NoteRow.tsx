@@ -9,7 +9,7 @@ export default function NoteRow({ page, index }) {
 
   return (
     <Link
-      href={`/diary/${page.slug}`}
+      href={`/diary/${page.slug.replace(/^\//, "")}`}
       className="group flex flex-col md:flex-row items-start md:items-center gap-[4px] md:gap-[12px] w-full opacity-70 hover:opacity-100 transition-opacity duration-300 ease-in-out mb-4"
     >
       <div className="flex gap-[5px] items-center">

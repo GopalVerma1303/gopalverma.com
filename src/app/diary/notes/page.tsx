@@ -1,8 +1,8 @@
 import React from "react";
-import { allNotes } from "contentlayer/generated";
 import { generatePageMetadata } from "@/lib/metadata";
 import NoteRow from "@/components/NoteRow";
 import { SectionAnchorHeading } from "@/components/section-anchor-heading";
+import { getAllNoteItems } from "@/lib/ipynb";
 
 export async function generateMetadata() {
   return generatePageMetadata("Notes", "I like to learn", "notes");
@@ -14,8 +14,9 @@ interface NotesListProps {
   sortBy?: NoteSectionSortBy;
 }
 
-function NotesList({ sortBy = "alphabetical" }: NotesListProps) {
-  const publishedNotes = allNotes.filter((post) => post.publishedAt);
+async function NotesList({ sortBy = "alphabetical" }: NotesListProps) {
+  const allNoteItems = await getAllNoteItems();
+  const publishedNotes = allNoteItems.filter((post) => post.publishedAt);
 
   const subjectLatestDates = publishedNotes.reduce(
     (acc, note) => {
@@ -47,7 +48,7 @@ function NotesList({ sortBy = "alphabetical" }: NotesListProps) {
   return (
     <section className="mdx">
       {posts.map((post, idx) => (
-        <React.Fragment key={idx}>
+        <React.Fragment key={post.id || idx}>
           {idx === 0 || !isSameSubject(post.subject, posts[idx - 1].subject) ? (
             <div
               className="relative mt-16 slide-enter"
@@ -84,6 +85,6 @@ function NotesList({ sortBy = "alphabetical" }: NotesListProps) {
   );
 }
 
-export default function NotePage() {
+export default async function NotePage() {
   return <NotesList sortBy="alphabetical" />;
 }

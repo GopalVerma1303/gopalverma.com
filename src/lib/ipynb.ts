@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
-import { allResearch } from "contentlayer/generated";
+import { allResearch, allNotes } from "contentlayer/generated";
 import { unified } from "unified";
 import remarkParse from "remark-parse";
 import remarkGfm from "remark-gfm";
@@ -14,6 +14,7 @@ import rehypePrettyCode from "rehype-pretty-code";
 import rehypeStringify from "rehype-stringify";
 
 const RESEARCH_DIR = path.join(process.cwd(), "content", "research");
+const NOTES_DIR = path.join(process.cwd(), "content", "notes");
 
 export interface RawNotebookOutput {
   output_type: "stream" | "display_data" | "execute_result" | "error";
@@ -44,6 +45,7 @@ export interface RawNotebook {
     summary?: string;
     description?: string;
     duration?: string;
+    subject?: string;
     kernelspec?: {
       display_name?: string;
       language?: string;
@@ -90,6 +92,7 @@ export interface ResearchItem {
   publishedAt: string;
   summary: string;
   duration: string;
+  subject?: string;
   slug: string;
   slugAsParams: string;
   format: "ipynb" | "mdx";
@@ -98,6 +101,10 @@ export interface ResearchItem {
   kernelName?: string;
   cells?: RenderedNotebookCell[];
   mdxCode?: string;
+}
+
+export interface NoteItem extends ResearchItem {
+  subject: string;
 }
 
 function joinSource(source: string | string[] | undefined): string {
@@ -266,12 +273,13 @@ function extractNotebookMetadata(
   publishedAt: string;
   summary: string;
   duration: string;
+  subject: string;
   firstCellCleanedSource?: string;
 } {
   let frontmatterData: Record<string, any> = {};
   let firstCellCleanedSource: string | undefined = undefined;
 
-  // Check if first cell is markdown and contains YAML frontmatter
+  // Extract metadata strictly from the top markdown cell's YAML frontmatter (--- ... ---)
   if (nb.cells.length > 0 && nb.cells[0].cell_type === "markdown") {
     const rawFirst = joinSource(nb.cells[0].source);
     if (rawFirst.trimStart().startsWith("---")) {
@@ -287,59 +295,19 @@ function extractNotebookMetadata(
     }
   }
 
-  // Fallback extraction from markdown cells if no frontmatter title/summary
-  let inferredTitle = "";
-  let inferredSummary = "";
   let totalWords = 0;
-
   nb.cells.forEach((cell, idx) => {
     const src =
       idx === 0 && firstCellCleanedSource !== undefined
         ? firstCellCleanedSource
         : joinSource(cell.source);
     totalWords += src.split(/\s+/).filter(Boolean).length;
-
-    if (cell.cell_type === "markdown") {
-      const lines = src.split("\n");
-      for (const line of lines) {
-        const trimmed = line.trim();
-        if (!inferredTitle && /^#\s+(.+)/.test(trimmed)) {
-          inferredTitle = trimmed.replace(/^#\s+/, "").trim();
-        } else if (
-          !inferredSummary &&
-          trimmed.length > 20 &&
-          !trimmed.startsWith("#") &&
-          !trimmed.startsWith("```") &&
-          !trimmed.startsWith("|") &&
-          !trimmed.startsWith("$")
-        ) {
-          inferredSummary = trimmed.replace(/[*_`~]/g, "").slice(0, 180);
-        }
-      }
-    }
   });
-
-  // If the first markdown cell starts with `# Title`,
-  // strip that top-level heading from the first cell so it doesn't duplicate the page's <h1> title
-  if (
-    inferredTitle &&
-    nb.cells.length > 0 &&
-    nb.cells[0].cell_type === "markdown"
-  ) {
-    const src0 =
-      firstCellCleanedSource !== undefined
-        ? firstCellCleanedSource
-        : joinSource(nb.cells[0].source);
-    const cleaned = src0.replace(/^\s*#\s+[^\n]+\n*/, "").trim();
-    firstCellCleanedSource = cleaned;
-  }
 
   const stat = fs.statSync(filePath);
   const rawDate =
     frontmatterData.publishedAt ||
     frontmatterData.date ||
-    nb.metadata?.publishedAt ||
-    nb.metadata?.date ||
     stat.mtime.toISOString().split("T")[0];
 
   const publishedAt =
@@ -351,31 +319,22 @@ function extractNotebookMetadata(
     .replace(/-/g, " ")
     .replace(/\b\w/g, (c) => c.toUpperCase());
 
-  const title =
-    frontmatterData.title ||
-    nb.metadata?.title ||
-    inferredTitle ||
-    humanizedSlug;
+  const title = frontmatterData.title || humanizedSlug;
 
   const summary =
-    frontmatterData.summary ||
-    frontmatterData.description ||
-    nb.metadata?.summary ||
-    nb.metadata?.description ||
-    inferredSummary ||
-    title;
+    frontmatterData.summary || frontmatterData.description || title;
 
   const estimatedMinutes = Math.max(1, Math.ceil(totalWords / 180));
-  const duration =
-    frontmatterData.duration ||
-    nb.metadata?.duration ||
-    `${estimatedMinutes}min`;
+  const duration = frontmatterData.duration || `${estimatedMinutes}min`;
+
+  const subject = frontmatterData.subject || "General";
 
   return {
     title,
     publishedAt,
     summary,
     duration,
+    subject,
     firstCellCleanedSource,
   };
 }
@@ -383,7 +342,8 @@ function extractNotebookMetadata(
 export async function parseIpynbFile(
   filePath: string,
   includeRenderedCells = false,
-): Promise<ResearchItem> {
+  section: "research" | "notes" = "research",
+): Promise<NoteItem> {
   const slugAsParams = path.basename(filePath, ".ipynb");
   const rawJson = fs.readFileSync(filePath, "utf-8");
   const nb: RawNotebook = JSON.parse(rawJson);
@@ -397,8 +357,14 @@ export async function parseIpynbFile(
     nb.metadata?.kernelspec?.name ||
     "Python 3";
 
-  const { title, publishedAt, summary, duration, firstCellCleanedSource } =
-    extractNotebookMetadata(nb, slugAsParams, filePath);
+  const {
+    title,
+    publishedAt,
+    summary,
+    duration,
+    subject,
+    firstCellCleanedSource,
+  } = extractNotebookMetadata(nb, slugAsParams, filePath);
 
   const markdownSegments: string[] = [];
   const renderedCells: RenderedNotebookCell[] = [];
@@ -443,12 +409,13 @@ export async function parseIpynbFile(
   }
 
   return {
-    id: `ipynb-${slugAsParams}`,
+    id: `ipynb-${section}-${slugAsParams}`,
     title,
     publishedAt,
     summary,
     duration,
-    slug: `/research/${slugAsParams}`,
+    subject,
+    slug: `/${section}/${slugAsParams}`,
     slugAsParams,
     format: "ipynb",
     rawMarkdownForToc: markdownSegments.join("\n\n"),
@@ -467,7 +434,7 @@ export async function getAllResearchItems(): Promise<ResearchItem[]> {
 
     const parsed = await Promise.all(
       ipynbFiles.map((file) =>
-        parseIpynbFile(path.join(RESEARCH_DIR, file), false),
+        parseIpynbFile(path.join(RESEARCH_DIR, file), false, "research"),
       ),
     );
     ipynbItems.push(...parsed);
@@ -501,7 +468,7 @@ export async function getResearchBySlug(
 ): Promise<ResearchItem | null> {
   const ipynbPath = path.join(RESEARCH_DIR, `${slug}.ipynb`);
   if (fs.existsSync(ipynbPath)) {
-    return parseIpynbFile(ipynbPath, true);
+    return parseIpynbFile(ipynbPath, true, "research");
   }
 
   const mdxDoc = (allResearch || []).find((doc) => doc.slugAsParams === slug);
@@ -512,6 +479,71 @@ export async function getResearchBySlug(
       publishedAt: mdxDoc.publishedAt,
       summary: mdxDoc.summary,
       duration: mdxDoc.duration,
+      slug: mdxDoc.slug,
+      slugAsParams: mdxDoc.slugAsParams,
+      format: "mdx",
+      rawMarkdownForToc: mdxDoc.body.raw,
+      mdxCode: mdxDoc.body.code,
+    };
+  }
+
+  return null;
+}
+
+export async function getAllNoteItems(): Promise<NoteItem[]> {
+  const ipynbItems: NoteItem[] = [];
+
+  if (fs.existsSync(NOTES_DIR)) {
+    const entries = fs.readdirSync(NOTES_DIR);
+    const ipynbFiles = entries.filter((f) => f.endsWith(".ipynb"));
+
+    const parsed = await Promise.all(
+      ipynbFiles.map((file) =>
+        parseIpynbFile(path.join(NOTES_DIR, file), false, "notes"),
+      ),
+    );
+    ipynbItems.push(...parsed);
+  }
+
+  const seenSlugs = new Set(ipynbItems.map((item) => item.slugAsParams));
+
+  const mdxItems: NoteItem[] = (allNotes || [])
+    .filter((doc) => !seenSlugs.has(doc.slugAsParams))
+    .map((doc) => ({
+      id: doc._id,
+      title: doc.title,
+      publishedAt: doc.publishedAt,
+      summary: doc.summary,
+      duration: doc.duration,
+      subject: doc.subject,
+      slug: doc.slug,
+      slugAsParams: doc.slugAsParams,
+      format: "mdx" as const,
+      rawMarkdownForToc: doc.body.raw,
+      mdxCode: doc.body.code,
+    }));
+
+  return [...ipynbItems, ...mdxItems].sort(
+    (a, b) =>
+      new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
+  );
+}
+
+export async function getNoteBySlug(slug: string): Promise<NoteItem | null> {
+  const ipynbPath = path.join(NOTES_DIR, `${slug}.ipynb`);
+  if (fs.existsSync(ipynbPath)) {
+    return parseIpynbFile(ipynbPath, true, "notes");
+  }
+
+  const mdxDoc = (allNotes || []).find((doc) => doc.slugAsParams === slug);
+  if (mdxDoc) {
+    return {
+      id: mdxDoc._id,
+      title: mdxDoc.title,
+      publishedAt: mdxDoc.publishedAt,
+      summary: mdxDoc.summary,
+      duration: mdxDoc.duration,
+      subject: mdxDoc.subject,
       slug: mdxDoc.slug,
       slugAsParams: mdxDoc.slugAsParams,
       format: "mdx",

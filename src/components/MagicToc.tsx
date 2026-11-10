@@ -14,7 +14,12 @@ export function TableOfContents({ toc }: TocProps) {
 
     const [linksInSteps, ...rest] = toc.items;
 
-    if (linksInSteps.items && linksInSteps.items.length > 0) {
+    if (
+      !linksInSteps.title &&
+      !linksInSteps.url &&
+      linksInSteps.items &&
+      linksInSteps.items.length > 0
+    ) {
       return {
         items: [...linksInSteps.items, ...rest],
       };
