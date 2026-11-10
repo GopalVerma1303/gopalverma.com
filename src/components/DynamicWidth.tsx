@@ -48,13 +48,6 @@ export default function DynamicWidth({
     isRestoringRef.current = true;
   }
 
-  const shouldRestoreOnRender =
-    lastCommittedPathRef.current !== pathname
-      ? lastCommittedPathRef.current !== null &&
-        !clickedLinkRef.current &&
-        isDiaryPage(pathname)
-      : lastNavDecisionRef.current.shouldRestore;
-
   useEffect(() => {
     if ("scrollRestoration" in window.history) {
       window.history.scrollRestoration = "manual";
@@ -166,13 +159,7 @@ export default function DynamicWidth({
   }, [pathname]);
 
   return (
-    <div
-      className={cn(
-        "mx-auto",
-        isWideWidthPage ? "max-w-5xl" : "max-w-2xl",
-        shouldRestoreOnRender && "no-slide-enter",
-      )}
-    >
+    <div className={cn("mx-auto", isWideWidthPage ? "max-w-5xl" : "max-w-2xl")}>
       {children}
     </div>
   );
