@@ -1,5 +1,4 @@
 import React from "react";
-import Markdown from "react-markdown";
 import { timeline } from "@/data/timeline";
 
 interface TimelineEvent {
@@ -20,9 +19,9 @@ const Table: React.FC<TimelineProps> = ({ events }) => {
             {event.year}
           </div>
           <div className="flex-grow">
-            <Markdown className="max-w-full font-sans text-muted-foreground">
-              {event.description}
-            </Markdown>
+            <div className="max-w-full font-sans text-muted-foreground">
+              <p>{event.description}</p>
+            </div>
           </div>
         </div>
       ))}

@@ -70,7 +70,7 @@ export default async function PostPage({ params }: PostPageProps) {
               } as React.CSSProperties
             }
           >
-            <GearCard item={item} />
+            <GearCard item={item} priority={index < 2} />
           </div>
         ))}
       </div>

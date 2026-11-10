@@ -156,42 +156,49 @@ function remarkFromMarkdownCompat(this: any) {
   }
 }
 
-async function renderMarkdownToHtml(markdown: string): Promise<string> {
-  const file = await unified()
-    .use(remarkParse)
-    .use(remarkGfm as any)
-    .use(remarkMath)
-    .use(remarkFromMarkdownCompat)
-    .use(remarkMath)
-    .use(remarkRehype, { allowDangerousHtml: true })
-    .use(rehypeSlug)
-    .use(rehypeAutolinkHeadings, {
-      behavior: "append",
-      properties: {
-        className: ["heading-anchor"],
-        ariaHidden: "true",
-        tabIndex: -1,
-      },
-      content: {
-        type: "text",
-        value: "#",
-      },
-    })
-    .use(rehypeKatex)
-    .use(rehypePrettyCode, {
-      theme: {
-        dark: "vitesse-dark",
-        light: "vitesse-light",
-      },
-      onVisitLine(node: any) {
-        if (node.children.length === 0) {
-          node.children = [{ type: "text", value: " " }];
-        }
-      },
-    })
-    .use(rehypeStringify, { allowDangerousHtml: true })
-    .process(markdown);
+let cachedProcessor: any = null;
 
+function getMarkdownProcessor() {
+  if (!cachedProcessor) {
+    cachedProcessor = unified()
+      .use(remarkParse)
+      .use(remarkGfm as any)
+      .use(remarkMath)
+      .use(remarkFromMarkdownCompat)
+      .use(remarkRehype, { allowDangerousHtml: true })
+      .use(rehypeSlug)
+      .use(rehypeAutolinkHeadings, {
+        behavior: "append",
+        properties: {
+          className: ["heading-anchor"],
+          ariaHidden: "true",
+          tabIndex: -1,
+        },
+        content: {
+          type: "text",
+          value: "#",
+        },
+      })
+      .use(rehypeKatex)
+      .use(rehypePrettyCode, {
+        theme: {
+          dark: "vitesse-dark",
+          light: "vitesse-light",
+        },
+        onVisitLine(node: any) {
+          if (node.children.length === 0) {
+            node.children = [{ type: "text", value: " " }];
+          }
+        },
+      })
+      .use(rehypeStringify, { allowDangerousHtml: true })
+      .freeze();
+  }
+  return cachedProcessor;
+}
+
+async function renderMarkdownToHtml(markdown: string): Promise<string> {
+  const file = await getMarkdownProcessor().process(markdown);
   return String(file);
 }
 
@@ -339,90 +346,116 @@ function extractNotebookMetadata(
   };
 }
 
+const ipynbParseCache = new Map<string, Promise<NoteItem>>();
+
 export async function parseIpynbFile(
   filePath: string,
   includeRenderedCells = false,
   section: "research" | "notes" = "research",
 ): Promise<NoteItem> {
-  const slugAsParams = path.basename(filePath, ".ipynb");
-  const rawJson = fs.readFileSync(filePath, "utf-8");
-  const nb: RawNotebook = JSON.parse(rawJson);
-
-  const language =
-    nb.metadata?.language_info?.name ||
-    nb.metadata?.kernelspec?.language ||
-    "python";
-  const kernelName =
-    nb.metadata?.kernelspec?.display_name ||
-    nb.metadata?.kernelspec?.name ||
-    "Python 3";
-
-  const {
-    title,
-    publishedAt,
-    summary,
-    duration,
-    subject,
-    firstCellCleanedSource,
-  } = extractNotebookMetadata(nb, slugAsParams, filePath);
-
-  const markdownSegments: string[] = [];
-  const renderedCells: RenderedNotebookCell[] = [];
-
-  for (let i = 0; i < nb.cells.length; i++) {
-    const cell = nb.cells[i];
-    const rawSource =
-      i === 0 && firstCellCleanedSource !== undefined
-        ? firstCellCleanedSource
-        : joinSource(cell.source);
-
-    if (!rawSource.trim() && (!cell.outputs || cell.outputs.length === 0)) {
-      continue;
-    }
-
-    if (cell.cell_type === "markdown") {
-      markdownSegments.push(rawSource);
-    }
-
-    if (includeRenderedCells) {
-      let renderedHtml = "";
-      if (cell.cell_type === "markdown") {
-        renderedHtml = await renderMarkdownToHtml(rawSource);
-      } else if (cell.cell_type === "code") {
-        renderedHtml = await renderCodeToHtml(rawSource, language);
-      } else {
-        renderedHtml = `<pre class="p-4 text-sm font-mono">${rawSource}</pre>`;
-      }
-
-      const outputs = (cell.outputs || []).map(parseOutput);
-
-      renderedCells.push({
-        id: `cell-${i}`,
-        cellType: cell.cell_type,
-        rawSource,
-        renderedHtml,
-        executionCount: cell.execution_count ?? null,
-        language,
-        outputs,
-      });
-    }
+  const stat = fs.statSync(filePath);
+  const cacheKey = `${filePath}:${stat.mtimeMs}:${includeRenderedCells}:${section}`;
+  const cached = ipynbParseCache.get(cacheKey);
+  if (cached) {
+    return cached;
   }
 
-  return {
-    id: `ipynb-${section}-${slugAsParams}`,
-    title,
-    publishedAt,
-    summary,
-    duration,
-    subject,
-    slug: `/${section}/${slugAsParams}`,
-    slugAsParams,
-    format: "ipynb",
-    rawMarkdownForToc: markdownSegments.join("\n\n"),
-    language,
-    kernelName,
-    cells: includeRenderedCells ? renderedCells : undefined,
-  };
+  const parsePromise = (async (): Promise<NoteItem> => {
+    const slugAsParams = path.basename(filePath, ".ipynb");
+    const rawJson = fs.readFileSync(filePath, "utf-8");
+    const nb: RawNotebook = JSON.parse(rawJson);
+
+    const language =
+      nb.metadata?.language_info?.name ||
+      nb.metadata?.kernelspec?.language ||
+      "python";
+    const kernelName =
+      nb.metadata?.kernelspec?.display_name ||
+      nb.metadata?.kernelspec?.name ||
+      "Python 3";
+
+    const {
+      title,
+      publishedAt,
+      summary,
+      duration,
+      subject,
+      firstCellCleanedSource,
+    } = extractNotebookMetadata(nb, slugAsParams, filePath);
+
+    const markdownSegments: string[] = [];
+    const nonEmptyCells: {
+      index: number;
+      cell: RawNotebookCell;
+      rawSource: string;
+    }[] = [];
+
+    for (let i = 0; i < nb.cells.length; i++) {
+      const cell = nb.cells[i];
+      const rawSource =
+        i === 0 && firstCellCleanedSource !== undefined
+          ? firstCellCleanedSource
+          : joinSource(cell.source);
+
+      if (!rawSource.trim() && (!cell.outputs || cell.outputs.length === 0)) {
+        continue;
+      }
+
+      if (cell.cell_type === "markdown") {
+        markdownSegments.push(rawSource);
+      }
+
+      nonEmptyCells.push({ index: i, cell, rawSource });
+    }
+
+    let renderedCells: RenderedNotebookCell[] | undefined = undefined;
+
+    if (includeRenderedCells) {
+      renderedCells = await Promise.all(
+        nonEmptyCells.map(async ({ index, cell, rawSource }) => {
+          let renderedHtml = "";
+          if (cell.cell_type === "markdown") {
+            renderedHtml = await renderMarkdownToHtml(rawSource);
+          } else if (cell.cell_type === "code") {
+            renderedHtml = await renderCodeToHtml(rawSource, language);
+          } else {
+            renderedHtml = `<pre class="p-4 text-sm font-mono">${rawSource}</pre>`;
+          }
+
+          const outputs = (cell.outputs || []).map(parseOutput);
+
+          return {
+            id: `cell-${index}`,
+            cellType: cell.cell_type,
+            rawSource: cell.cell_type === "code" ? rawSource : "",
+            renderedHtml,
+            executionCount: cell.execution_count ?? null,
+            language,
+            outputs,
+          };
+        }),
+      );
+    }
+
+    return {
+      id: `ipynb-${section}-${slugAsParams}`,
+      title,
+      publishedAt,
+      summary,
+      duration,
+      subject,
+      slug: `/${section}/${slugAsParams}`,
+      slugAsParams,
+      format: "ipynb",
+      rawMarkdownForToc: markdownSegments.join("\n\n"),
+      language,
+      kernelName,
+      cells: renderedCells,
+    };
+  })();
+
+  ipynbParseCache.set(cacheKey, parsePromise);
+  return parsePromise;
 }
 
 export async function getAllResearchItems(): Promise<ResearchItem[]> {
@@ -465,10 +498,11 @@ export async function getAllResearchItems(): Promise<ResearchItem[]> {
 
 export async function getResearchBySlug(
   slug: string,
+  includeRenderedCells = true,
 ): Promise<ResearchItem | null> {
   const ipynbPath = path.join(RESEARCH_DIR, `${slug}.ipynb`);
   if (fs.existsSync(ipynbPath)) {
-    return parseIpynbFile(ipynbPath, true, "research");
+    return parseIpynbFile(ipynbPath, includeRenderedCells, "research");
   }
 
   const mdxDoc = (allResearch || []).find((doc) => doc.slugAsParams === slug);
@@ -529,10 +563,13 @@ export async function getAllNoteItems(): Promise<NoteItem[]> {
   );
 }
 
-export async function getNoteBySlug(slug: string): Promise<NoteItem | null> {
+export async function getNoteBySlug(
+  slug: string,
+  includeRenderedCells = true,
+): Promise<NoteItem | null> {
   const ipynbPath = path.join(NOTES_DIR, `${slug}.ipynb`);
   if (fs.existsSync(ipynbPath)) {
-    return parseIpynbFile(ipynbPath, true, "notes");
+    return parseIpynbFile(ipynbPath, includeRenderedCells, "notes");
   }
 
   const mdxDoc = (allNotes || []).find((doc) => doc.slugAsParams === slug);

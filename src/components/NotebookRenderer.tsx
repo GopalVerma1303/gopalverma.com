@@ -101,6 +101,8 @@ function NotebookOutputView({ output }: { output: RenderedNotebookOutput }) {
           <img
             src={`data:${output.imageMime};base64,${output.imageData}`}
             alt="Notebook output plot"
+            loading="lazy"
+            decoding="async"
             className="max-w-full h-auto rounded"
           />
         </div>
@@ -223,12 +225,15 @@ export default function NotebookRenderer({
       ? new Set()
       : new Set(cells.filter((c) => c.cellType === "code").map((c) => c.id)),
   );
-  const [scroll, setScroll] = useState(0);
+  const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScroll(window.scrollY);
+    const handleScroll = () => {
+      const scrolled = window.scrollY > 300;
+      setIsScrolled((prev) => (prev !== scrolled ? scrolled : prev));
+    };
     handleScroll();
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -263,7 +268,7 @@ export default function NotebookRenderer({
           className={cn(
             buttonVariants({ variant: "secondary", size: "icon" }),
             "fixed right-4 z-50 transition-all duration-300",
-            scroll > 300 ? "bottom-16" : "bottom-4",
+            isScrolled ? "bottom-16" : "bottom-4",
           )}
           aria-label={anyCodeOpen ? "Hide code" : "Show code"}
           title={anyCodeOpen ? "Hide code" : "Show code"}

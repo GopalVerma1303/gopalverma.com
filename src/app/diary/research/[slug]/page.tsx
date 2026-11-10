@@ -18,7 +18,7 @@ interface PostPageProps {
 export async function generateMetadata({
   params,
 }: PostPageProps): Promise<Metadata> {
-  const post = await getResearchBySlug(params.slug);
+  const post = await getResearchBySlug(params.slug, false);
 
   if (!post) {
     return {};

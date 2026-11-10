@@ -31,7 +31,13 @@ const toBase64 = (str: string) =>
     ? Buffer.from(str).toString("base64")
     : window.btoa(str);
 
-export default function GearCard({ item }: { item: GearItem }) {
+export default function GearCard({
+  item,
+  priority = false,
+}: {
+  item: GearItem;
+  priority?: boolean;
+}) {
   const [imageLoaded, setImageLoaded] = useState(false);
 
   return (
@@ -45,11 +51,12 @@ export default function GearCard({ item }: { item: GearItem }) {
               src={item.imgUrl}
               alt={item.name}
               fill
+              priority={priority}
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               className={`object-cover rounded-lg transition-opacity duration-300 ease-in-out ${
                 imageLoaded ? "opacity-100" : "opacity-0"
               }`}
-              onLoadingComplete={() => setImageLoaded(true)}
+              onLoad={() => setImageLoaded(true)}
               placeholder="blur"
               blurDataURL={`data:image/svg+xml;base64,${toBase64(shimmer(700, 525))}`}
             />

@@ -6,6 +6,15 @@ const nextConfig = {
   reactStrictMode: true,
   images: {
     domains: ["github.com", "opengraph.githubassets.com"],
+    formats: ["image/avif", "image/webp"],
+  },
+  experimental: {
+    optimizePackageImports: [
+      "lucide-react",
+      "react-icons",
+      "date-fns",
+      "framer-motion",
+    ],
   },
 };
 

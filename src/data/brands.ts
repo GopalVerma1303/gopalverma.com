@@ -38,7 +38,7 @@ export const brandsData = [
     bhel: {
       name: "BHEL",
       link: "https://hwr.bhel.com/",
-      logo: "me/bhel.png",
+      logo: "/me/bhel.png",
     },
   },
   {

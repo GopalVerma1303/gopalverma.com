@@ -47,12 +47,16 @@ const SOCIAL_LINKS = [
 ];
 
 export default function Navbar() {
-  const [scroll, setScroll] = useState(0);
+  const [isScrolled, setIsScrolled] = useState(false);
   const pathname = usePathname();
 
   useEffect(() => {
-    const handleScroll = () => setScroll(window.scrollY);
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => {
+      const scrolled = window.scrollY > 300;
+      setIsScrolled((prev) => (prev !== scrolled ? scrolled : prev));
+    };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -125,7 +129,7 @@ export default function Navbar() {
         className={cn(
           buttonVariants({ variant: "secondary", size: "icon" }),
           "fixed right-4 bottom-4 z-50 transition-opacity duration-300",
-          scroll > 300 ? "opacity-100" : "opacity-0 pointer-events-none"
+          isScrolled ? "opacity-100" : "opacity-0 pointer-events-none"
         )}
         aria-label="Scroll to top"
       >

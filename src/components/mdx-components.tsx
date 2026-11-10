@@ -3,17 +3,21 @@
 
 import * as React from "react";
 import Image from "next/image";
+import dynamic from "next/dynamic";
 import { useMDXComponent } from "next-contentlayer/hooks";
 import { cn } from "@/lib/utils";
 import { Callout } from "@/components/callout";
 import { MdxCard } from "@/components/mdx-card";
-import { CalCom } from "@/components/CalCom";
 import { MdxWrapper } from "@/components/mdx-wrapper";
 import BrandLink from "@/components/BrandLink";
 import Timeline from "@/components/Timeline";
 import SocialLink from "@/components/SocialLink";
 import { SponsorButton, HomeSponsorButtons } from "@/components/SponsorButtons";
 import { Check, Copy } from "lucide-react";
+
+const CalCom = dynamic(() =>
+  import("@/components/CalCom").then((mod) => mod.CalCom)
+);
 
 const createHeaderComponent = (
   tag: "h1" | "h2" | "h3" | "h4" | "h5" | "h6",
@@ -209,7 +213,13 @@ const components = {
     ...props
   }: React.ImgHTMLAttributes<HTMLImageElement>) => (
     // eslint-disable-next-line @next/next/no-img-element
-    <img className={cn("rounded-md border", className)} alt={alt} {...props} />
+    <img
+      className={cn("rounded-md border", className)}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      {...props}
+    />
   ),
   hr: ({ ...props }) => (
     <hr className="my-8 h-px w-[50px] mx-auto border-0 bg-border" {...props} />

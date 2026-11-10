@@ -1,9 +1,9 @@
 //@ts-nocheck
 import { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { allProjects } from "contentlayer/generated";
 import React from "react";
-import { Avatar, AvatarImage } from "@/components/ui/avatar";
 import { generatePageMetadata } from "@/lib/metadata";
 import GhostLabel from "@/components/GhostLabel";
 export async function generateMetadata(): Promise<Metadata> {
@@ -26,13 +26,15 @@ function ProjectRow({ project, index }) {
       }}
       className="group flex items-center space-x-[18px] w-full opacity-70 hover:opacity-100 transition-opacity duration-300 relative"
     >
-      <Avatar className="size-14 rounded-md">
-        <AvatarImage
+      <div className="relative flex size-14 shrink-0 overflow-hidden rounded-md">
+        <Image
           alt={project.name}
-          src={`/icons/${project.icon}${project.icon.includes('.') ? '' : '.png'}`}
-          className="filter grayscale group-hover:grayscale-0 transition-all duration-300"
+          src={`/icons/${project.icon}${project.icon.includes(".") ? "" : ".png"}`}
+          width={56}
+          height={56}
+          className="aspect-square h-full w-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-300"
         />
-      </Avatar>
+      </div>
 
       <div className="flex w-full flex-col">
         <p className="leading-[0.9]">

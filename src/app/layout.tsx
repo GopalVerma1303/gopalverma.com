@@ -8,16 +8,14 @@ import {
   Inter as FontSans,
   Roboto_Condensed,
   DM_Mono,
-  Fira_Code,
+  Anton,
 } from "next/font/google";
 import "./globals.css";
-import "katex/dist/katex.min.css";
 import Footer from "@/components/footer";
 import NextTopLoader from "nextjs-toploader";
-import { Anton } from "next/font/google";
 import DynamicWidth from "@/components/DynamicWidth";
 import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next"
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const fontAnton = Anton({
   weight: ["400"],
@@ -34,15 +32,15 @@ const fontRoboto = Roboto_Condensed({
 });
 
 const fontSans = FontSans({
-  weight: ["400", "500", "600", "700", "800", "900"],
-  // weight: ["500", "600", "700", "800", "900"],
   subsets: ["latin"],
+  display: "swap",
   variable: "--font-sans",
 });
 
 const fontDMMono = DM_Mono({
   subsets: ["latin"],
   weight: ["300", "400", "500"],
+  display: "swap",
   variable: "--font-dm-mono",
 });
 

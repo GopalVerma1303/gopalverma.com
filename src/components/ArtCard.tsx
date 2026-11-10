@@ -80,10 +80,12 @@ export default function ArtCard({
           src={`/arts/${item.imgUrl}.png`}
           alt={item.name}
           fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          priority={index < 3}
           className={`object-cover transition-all ease-in-out duration-500 ${
             isActive ? "scale-105" : "scale-100"
           } ${imageLoaded ? "opacity-100" : "opacity-0"}`}
-          onLoadingComplete={() => setImageLoaded(true)}
+          onLoad={() => setImageLoaded(true)}
           placeholder="blur"
           blurDataURL={`data:image/svg+xml;base64,${toBase64(
             shimmer(700, 475)

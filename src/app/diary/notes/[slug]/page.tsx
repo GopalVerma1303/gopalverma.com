@@ -18,7 +18,7 @@ interface NotePageProps {
 export async function generateMetadata({
   params,
 }: NotePageProps): Promise<Metadata> {
-  const note = await getNoteBySlug(params.slug);
+  const note = await getNoteBySlug(params.slug, false);
 
   if (!note) {
     return {};

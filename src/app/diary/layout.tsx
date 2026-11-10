@@ -1,4 +1,5 @@
 import React from "react";
+import "katex/dist/katex.min.css";
 import DiaryTabs from "@/components/DiaryTabs";
 
 export default function DiaryLayout({
