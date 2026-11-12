@@ -4,11 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "bun src/scripts/rss.ts && next build",
     "start": "next start",
     "lint": "next lint",
-    "rss": "bun run src/scripts/rss.ts",
-    "postbuild": "next-sitemap && bun run rss"
+    "rss": "bun src/scripts/rss.ts",
+    "postbuild": "next-sitemap"
   },
   "dependencies": {
     "@calcom/embed-react": "^1.5.1",
