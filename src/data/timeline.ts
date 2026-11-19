@@ -17,16 +17,11 @@ export const timeline: {
   {
     year: "2025",
     description:
-      "Completed my Bachelor of Technology program from PEC, Chandigarh (ਚੰਡੀਗੜ੍ਹ).",
+      "Completed my BTech from PEC, Chandigarh (ਚੰਡੀਗੜ੍ਹ) and BS in Data Science from IIT Madras (மெட்ராஸ்).",
   },
   {
     year: "2025 to present",
     description:
       "Working at ICICI Bank (Data Science and Analytics Group), Mumbai (मुंबई).",
   },
-  // {
-  //   year: "2022 to present",
-  //   description:
-  //     "Pursuing BS in Data Science from Indian Institute of Technology, Madras (சென்னை) and working as an indie dev.",
-  // },
 ];
