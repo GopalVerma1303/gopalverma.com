@@ -66,6 +66,7 @@ export interface RenderedNotebookOutput {
   streamName?: "stdout" | "stderr";
   text?: string;
   html?: string;
+  markdownHtml?: string;
   svg?: string;
   imageMime?: "image/png" | "image/jpeg" | "image/webp";
   imageData?: string;
@@ -210,7 +211,9 @@ async function renderCodeToHtml(
   return renderMarkdownToHtml(fenced);
 }
 
-function parseOutput(output: RawNotebookOutput): RenderedNotebookOutput {
+async function parseOutput(
+  output: RawNotebookOutput,
+): Promise<RenderedNotebookOutput> {
   if (output.output_type === "stream") {
     return {
       outputType: "stream",
@@ -256,6 +259,11 @@ function parseOutput(output: RawNotebookOutput): RenderedNotebookOutput {
 
   if (data["text/html"]) {
     result.html = joinSource(data["text/html"] as string | string[]);
+  } else if (data["text/markdown"]) {
+    const md = joinSource(data["text/markdown"] as string | string[]);
+    if (md.trim()) {
+      result.markdownHtml = await renderMarkdownToHtml(md);
+    }
   }
 
   if (data["application/json"]) {
@@ -403,6 +411,23 @@ export async function parseIpynbFile(
 
       if (cell.cell_type === "markdown") {
         markdownSegments.push(rawSource);
+      } else if (cell.cell_type === "code" && cell.outputs) {
+        for (const out of cell.outputs) {
+          if (
+            (out.output_type === "display_data" ||
+              out.output_type === "execute_result") &&
+            out.data &&
+            !out.data["text/html"] &&
+            out.data["text/markdown"]
+          ) {
+            const md = joinSource(
+              out.data["text/markdown"] as string | string[],
+            );
+            if (md.trim()) {
+              markdownSegments.push(md);
+            }
+          }
+        }
       }
 
       nonEmptyCells.push({ index: i, cell, rawSource });
@@ -422,7 +447,9 @@ export async function parseIpynbFile(
             renderedHtml = `<pre class="p-4 text-sm font-mono">${rawSource}</pre>`;
           }
 
-          const outputs = (cell.outputs || []).map(parseOutput);
+          const outputs = await Promise.all(
+            (cell.outputs || []).map(parseOutput),
+          );
 
           return {
             id: `cell-${index}`,
