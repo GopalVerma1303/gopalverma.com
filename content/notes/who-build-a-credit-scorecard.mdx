@@ -1,0 +1,245 @@
+---
+title: "Who Builds a Credit Scorecard?"
+summary: "The eight roles behind a credit scorecard, what each one does, how to tell them apart in both directions, and the most common mix-ups, like model risk management vs validation."
+publishedAt: 2026-12-02
+subject: "Credit Risk"
+duration: 10min
+---
+
+A credit scorecard is built by an eight-role team, not a lone statistician. Each role owns a distinct piece of the puzzle: the business purpose, the data, the model, the independent review, the production systems, or the customer relationship. Understanding who owns what is the fastest way to see how a bank actually builds and governs risk models.
+
+At a high level, the eight roles split into three pillars:
+
+- **Business side:** Risk Manager, Product Manager, Operational Manager
+- **Data & technology side:** Scorecard Developer, Data Scientist, IT / IS Manager
+- **Governance & delivery:** Model Validation (independent oversight) and Project Manager (timeline and coordination)
+
+# Summary Flowchart
+
+Before diving into each role, here is how the eight roles connect from initial business intent to a live scorecard in production:
+
+![Flowchart](/diary/notes/who-build-a-credit-scorecard-flowchart.png)
+
+1. **Set the business intent:** The **Product Manager** and **Operational Manager** feed market context and frontline realities to the **Risk Manager**, who defines _"why"_ the model exists, what counts as _"bad"_, and signs off on each stage.
+2. **Prepare data and build the model:** The **Data Scientist** pulls, joins, and cleans records from internal systems and bureaus, handing an analysis-ready dataset to the **Scorecard Developer** to bin, model, and build the scorecard.
+3. **Challenge independently:** **Model Validation** runs checkpoints from day one as an independent second opinion on methods, data, and documentation before granting approval.
+4. **Deploy and monitor:** Once approved, the **IT / IS Manager** ships the scorecard to production. Operations uses it with customers, Risk monitors performance monthly, and insights loop back into the next cycle - all kept on schedule by the **Project Manager**.
+
+# The 8 Roles, Explained
+
+## 1. Scorecard Developer
+
+The **Scorecard Developer** runs the statistical analysis and builds the predictive model. They ensure the dataset matches the specification, account for data quirks, and keep the methodology statistically valid.
+
+- **Knows:** the product being modelled, bank database quirks, predictive modelling (logistic regression, fit statistics, multicollinearity, decision trees), regulatory boundaries (such as banned variables like gender or race), and how scores translate into lending decisions.
+
+> **Not their job:** Approving their own model or setting business strategy.
+
+## 2. Data Scientist
+
+The **Data Scientist** sources, extracts, cleans, and merges the raw records that form the development database.
+
+- **Knows:** bank databases and data lineage, mapping legacy system codes to common values, merging disparate data sources, treating missing, undefined, or extreme values, and parsing credit bureau and third-party file formats.
+- **In practice:** Joining up to four mortgage co-applicants into a single modelling record with combined income, loan-to-value (LTV), and debt-to-income (DTI) figures.
+
+> **Not their job:** Building the predictive model.
+
+## 3. Risk Manager
+
+Often titled _Product Risk Manager_, _Portfolio Risk Manager_, or _Credit Scoring Manager_, the **Risk Manager** is the business owner of the scorecard. They set policies and strategies for approvals, credit limits, collections, and pricing.
+
+- **Knows:** risk strategy, corporate risk policy, customer risk profiles, implementation platforms, legal limits on data usage, application processing, roll rates, and delinquency trends.
+- **Key moves:**
+  - Answers _"why are we building this?"_ and helps define _"bad"_
+  - Adjusts Weight of Evidence (WOE) curves or forces weak but logical variables into the model
+  - Signs off on every project phase
+
+> **Not their job:** Running the statistical modelling.
+
+## 4. Product Manager
+
+The **Product Manager** steers the product from a marketing, growth, and retention perspective, with revenue as their primary focus.
+
+- **Knows:** target markets, high-value customer segments, and the future product roadmap.
+- **Key moves:**
+  - Guides segmentation so it aligns with target markets
+  - Helps nominate candidate characteristics and designs new application forms
+  - Checks how cutoff changes impact premium customer segments
+
+> **Not their job:** Choosing the final model or its variables.
+
+## 5. Operational Manager
+
+The **Operational Manager** runs collections, application processing, adjudication, and claims. They deal with customers directly and live with the day-to-day consequences of every strategy shift.
+
+- **Knows:** how strategies play out on the ground, recurring customer issues, and hands-on lending workflows.
+- **Key moves:**
+  - Flags data-collection problems caused by frontline staff
+  - Explains why applications are approved or declined in practice
+  - Suggests practical variables that predict bad behaviour and reveals biases from manual decisions and overrides
+
+> **Not their job:** Setting risk strategy.
+
+## 6. Model Validation (Vetting Staff)
+
+**Model Validation** provides independent oversight under model risk management guidelines such as the Federal Reserve's **SR 11-7**.
+
+- **Knows:** the underlying mathematics and statistics, validation policy and regulation, real-world model-building experience, banking economics, and the bank's data.
+- **Key moves:**
+  - Holds regular checkpoints with developers instead of reviewing only at the finish line
+  - Sets documentation standards and catches red flags early
+
+> **Not their job:** Building or owning the model.
+
+## 7. Project Manager
+
+The **Project Manager** owns end-to-end delivery - the project plan, timelines, milestones, and resources - and bridges development to production implementation.
+
+- **Knows:** project management discipline and how the participating departments coordinate.
+
+> **Not their job:** Making technical, statistical, or risk decisions.
+
+## 8. IT / IS Manager
+
+The **IT / IS Manager** owns the software, hardware, scoring engines, and often the enterprise data warehouse.
+
+- **Knows:** scoring platforms, data governance, change-control procedures, and external data provider feeds.
+- **Key moves:**
+  - Determines whether complex derived variables can be calculated in real time
+  - Sets how many scorecards can be implemented within the available window (which directly shapes segmentation choices)
+  - Must be looped in early on changes so launch timelines hold
+
+> **Not their job:** Deciding what the model should predict.
+
+# Quick Lookup Tables
+
+## From role to work
+
+If you know someone's title, use this table to see what they own and what sets them apart:
+
+| Role                    | Main work                                               | What sets them apart                          |
+| ----------------------- | ------------------------------------------------------- | --------------------------------------------- |
+| **Scorecard Developer** | Builds the model: binning, regression, fit statistics   | The only role that builds the model           |
+| **Data Scientist**      | Sources, joins, cleans, and documents data              | Prepares data; doesn't model it               |
+| **Risk Manager**        | Sets purpose, defines "bad", sets cutoffs, signs off    | Business owner focused on losses              |
+| **Product Manager**     | Advises on target markets, segments, and forms          | Focused on revenue; no say in the final model |
+| **Operational Manager** | Runs approvals, collections, and claims; shares insight | Deals with customers; executes strategy       |
+| **Model Validation**    | Independently reviews methods, data, and compliance     | Reviews and challenges; doesn't build or own  |
+| **Project Manager**     | Plans, schedules, and coordinates                       | Manages time and people, not content          |
+| **IT / IS Manager**     | Runs systems and warehouse; deploys the scorecard       | Decides what is technically possible          |
+
+## From work to role
+
+If you see what someone is doing in a meeting or ticket, match the activity to the role:
+
+| If the person is…                                                        | They are most likely the… |
+| ------------------------------------------------------------------------ | ------------------------- |
+| Fitting regressions, binning variables, checking multicollinearity       | **Scorecard Developer**   |
+| Writing joins across systems, mapping legacy codes, pulling bureau files | **Data Scientist**        |
+| Asking _"why do we need this model?"_ or defining what counts as _"bad"_ | **Risk Manager**          |
+| Setting cutoffs, credit limits, or collections strategy                  | **Risk Manager**          |
+| Adjusting a WOE curve or forcing a logical variable into the model       | **Risk Manager**          |
+| Asking how a cutoff affects approvals for premium customers              | **Product Manager**       |
+| Designing a new application form                                         | **Product Manager**       |
+| Explaining why an application was approved or declined                   | **Operational Manager**   |
+| Reporting that frontline staff leave a field blank                       | **Operational Manager**   |
+| Challenging assumptions and asking for documentation                     | **Model Validation**      |
+| Citing SR 11-7 or the bank's model policy                                | **Model Validation**      |
+| Tracking milestones, deadlines, and resources                            | **Project Manager**       |
+| Saying _"our system can't calculate that variable in real time"_         | **IT / IS Manager**       |
+| Saying _"we can only implement two scorecards this quarter"_             | **IT / IS Manager**       |
+
+# 11 Common Mix-Ups (and How to Tell Them Apart)
+
+Most confusion happens when two roles touch the same thing - the data, the model, or the strategy - from opposite sides. Each pair below highlights the core difference and a quick litmus test.
+
+## 1. Scorecard Developer vs. Data Scientist
+
+Both know the bank's databases well. The Data Scientist **sources and prepares** the data, while the Scorecard Developer **analyses it and builds the model**. In large banks, developers often lack the data scientist's deep knowledge of legacy source systems.
+
+> **Quick test:** Writing SQL joins and code mappings is the **Data Scientist**. Binning and regression is the **Scorecard Developer**.
+
+## 2. Risk Manager vs. Product Manager
+
+Both sit on the business side and care about customer segments. The Risk Manager focuses on **losses** and owns model decisions; the Product Manager focuses on **revenue** and only advises.
+
+> **Quick test:** _"Where should the cutoff be?"_ is **Risk**. _"What does that cutoff do to our premium customers?"_ is **Product**.
+
+## 3. Risk Manager vs. Operational Manager
+
+The Risk Manager **sets** strategy. The Operational Manager **carries it out** and handles its real-world impact on customers, team workloads, and collections.
+
+> **Quick test:** Changing a cutoff is **Risk**. Telling you what happened at the counter after the change is **Operations**.
+
+## 4. Risk Manager vs. Model Validation
+
+Because the Risk Manager owns and uses the model, they are not neutral. Model Validation provides the independent second opinion that verifies whether the model can actually be trusted.
+
+> **Quick test:** _"Force this variable in, it makes business sense"_ is **Risk**. _"Justify forcing that variable in"_ is **Validation**.
+
+## 5. Model Risk Management vs. Model Validation
+
+**Model Risk Management (MRM)** is the entire governance framework:
+
+- Maintaining the inventory of every model
+- Risk tiering and setting policies
+- Enforcing approval rules
+- Tracking issues and limitations
+- Reporting to the board
+
+**Model Validation** is one function inside MRM: independently testing each model. Because validators often sit inside the MRM team, the two terms get used interchangeably.
+
+> **Quick test:** _"This model's tier must go up and its review cycle shorten"_ is **MRM governance**. _"Your bins hide a reversal - please justify it"_ is **Validation**.
+
+## 6. Scorecard Developer vs. Model Validation
+
+Both require strong statistical depth, and the best validators have built models themselves. The developer **builds** the model; the validator **challenges** it. Validation that treats the review as a purely academic exercise ends up producing models that are statistically spotless but practically useless.
+
+> **Quick test:** Whoever creates the model is the **Developer**; whoever writes the validation report is the **Validator**.
+
+## 7. Data Scientist vs. IT / IS Manager
+
+Both work closely with data systems. The Data Scientist **pulls data out** for modelling; IT **owns the systems** where the data lives and the production platform where the scorecard runs.
+
+> **Quick test:** _"I extracted and cleaned the bureau file"_ is the **Data Scientist**. _"The bureau interface can't derive that variable live"_ is **IT**.
+
+## 8. Scorecard Developer vs. IT / IS Manager
+
+The developer decides what the model _should_ calculate. IT decides what production systems _can_ calculate. A model that cannot be deployed creates zero value.
+
+> **Quick test:** Designing a derived variable is the **Developer**. Confirming whether production can run it in real time is **IT**.
+
+## 9. Project Manager vs. Risk Manager
+
+Both appear to "run" the initiative from the outside. The Project Manager runs the **plan and schedule**; the Risk Manager owns the **business decisions and sign-offs**.
+
+> **Quick test:** _"We are two weeks behind"_ is the **Project Manager**. _"I approve this bad definition"_ is the **Risk Manager**.
+
+## 10. Advising vs. Signing Off
+
+Product and Operational Managers shape the scorecard with critical domain insight, but they do not sign off on it. Formal sign-offs belong to the **Risk Manager**, **Scorecard Developer**, **Model Validation**, and - where systems are affected - **IT**.
+
+> **Quick test:** If their name is on the stage approval, they **sign off**. If they contributed insight in a working session, they **advise**.
+
+## 11. The Three Meanings of "Validation"
+
+In credit risk teams, the word _validation_ is used for three completely different steps:
+
+1. **Developer validation:** the developer's own testing on a holdout sample.
+2. **Independent validation:** the model validation team's formal, independent review.
+3. **Pre-implementation validation:** a stability check on recent applicants, signed off by both the Risk Manager and Model Validation before go-live.
+
+> **Quick test:** Whenever someone says _"we're in validation"_, always ask which of the three they mean.
+
+# Warning Signs: When Roles Break Down
+
+When these boundaries blur or a role drops out of the process, banks end up with slow delivery and models nobody trusts. Watch for these red flags:
+
+- **Isolated developers:** Model developers working in a black box without sharing how the model works.
+- **Absent risk owners:** Risk managers who refuse - or aren't invited - to participate and never share how scorecards are used in practice.
+- **Uninformed business teams:** Risk staff with no basic grasp of how scorecards are built.
+- **Vague accountability:** Teams afraid to make decisions because ownership is unclear.
+- **Academic-only validators:** Validators who have never built a scorecard or lack banking experience.
+- **Undefined governance:** Vague validation processes and inconsistent policies.
+
+Banks that do this well keep **development**, **risk management**, and **validation** collaborating closely under clear role boundaries - cutting delays, launch surprises, and decision deadlocks.
