@@ -1,0 +1,496 @@
+---
+title: How Indian Loans Get Priced
+summary: Every loan rate in India is built from two parts, a benchmark that reflects the cost of money and a spread that reflects the borrower's risk. This post explains how that rate is put together, the RBI policy rates behind it, and how lending benchmarks evolved from BPLR to Base Rate, MCLR and today's repo-linked EBLR, each step passing RBI's moves to borrowers faster. It walks through the thinking behind every formula with an economist's story and a two-borrower case study, shows how banks reprice spreads within caps and floors at review, and covers the credit risk side, from DPD and SMA to NPA, credit bureaus and end use monitoring.
+publishedAt: 2026-12-18
+subject: "Credit Risk"
+duration: 18min
+---
+
+How a bank decides your interest rate, why that method changed four times in 25 years, and how it keeps watch once the money is out.
+
+Every loan's interest rate quietly answers two questions:
+
+1. **What does money cost the bank right now?** The answer is the **benchmark**.
+2. **How risky is this particular borrower?** The answer is the **spread**.
+
+Almost everything in loan pricing, and most of 25 years of Indian banking reform, is about how those two pieces are defined, who controls them, and when they are allowed to change.
+
+> **Note:** Numbers in this post are *illustrative* unless a source is named. Rates and rules change, so check RBI circulars for current values.
+
+# 1. Life of a Loan
+
+![Life of a loan: sanction in year 0, reviews in years 1 to 4, renewal or closure in year 5](/diary/notes/how-indian-loans-get-priced/images/08-loan-lifecycle.svg)
+
+Loans come in two broad shapes:
+
+- **Term loans** *(home, car, personal, business)*: a fixed amount paid out, then repaid in instalments.
+- **Revolving lines** *(overdrafts, cash credit, working capital)*: a limit the borrower can draw and repay within, again and again.
+
+A few words describe the journey:
+
+| Term | Meaning |
+|---|---|
+| **Sanction** | Formal approval of the loan and its amount or limit |
+| **Sanctioned limit** | What is approved |
+| **Drawing power** | What is usable right now |
+| **Tenure** | How long the loan or limit runs |
+| **Review** | A periodic health check, often yearly for business and revolving loans |
+| **Renewal** | Extending or resetting a limit when it expires |
+
+Sanction, review and renewal are <u>the natural moments a bank can revisit the borrower-specific part of the price</u>. Between them, a floating rate moves with its benchmark, but the spread usually stays put.
+
+# 2. Anatomy of a Rate
+
+$$
+\text{ROI} = \text{Benchmark} + \text{Spread}
+$$
+
+- **ROI** *(rate of interest)*: the annual rate the borrower actually pays.
+- **Benchmark**: a reference rate the loan is linked to. It reflects the cost of money in the economy or at the bank.
+- **Spread** *(margin or markup)*: what the bank adds on top. It covers credit risk, operating cost and profit.
+
+![Three loans broken into their parts: repo linked, MCLR linked, and fixed rate](/diary/notes/how-indian-loans-get-priced/images/01-roi-anatomy.svg)
+
+> **The benchmark follows the market. The spread follows the borrower.**
+
+When RBI moves rates, the benchmark moves. When the borrower becomes riskier or safer, the spread is what should move.
+
+## i. Floating vs Fixed
+
+- **Floating**: the ROI moves when its benchmark moves, so the bank's margin is protected.
+- **Fixed**: the ROI never changes, so the bank carries the interest rate risk and charges extra for it.
+
+## ii. Pricing Terms
+
+| Term | Meaning |
+|---|---|
+| **Credit risk premium** | The part of the spread that pays for the chance the borrower won't repay |
+| **Risk based pricing** | Riskier borrowers pay a higher spread, safer ones a lower one |
+| **Reset period** | How often a floating rate is recalculated |
+| **Pricing matrix** | A product team's table of allowed spreads by segment, such as region, loan size or credit score. Also called a *rate card* |
+| **Slab** | A band of loan sizes or scores with its own pricing |
+| **Basis points** (bps) | One hundredth of a percent, so $25 \text{ bps} = 0.25\%$ and $100 \text{ bps} = 1\%$ |
+| **Processing fee** | A one-time charge, usually a percentage of the loan, at sanction, review or renewal |
+
+# 3. RBI's Policy Rates
+
+To understand benchmarks, start with the rates RBI controls.
+
+![RBI's policy corridor: MSF above, repo in the middle, SDF below](/diary/notes/how-indian-loans-get-priced/images/02-policy-corridor.svg)
+
+- **MSF** *(Marginal Standing Facility)*: an emergency window where banks can borrow from RBI at a rate slightly above repo.
+- **Repo rate**: the rate at which RBI lends to banks overnight against government bonds. It is RBI's main lever: raise it and money gets costlier, cut it and money gets cheaper.
+- **SDF** *(Standing Deposit Facility)*: what RBI pays banks for parking surplus money. It replaced reverse repo as the floor of the corridor.
+
+The **Monetary Policy Committee (MPC)** reviews the repo rate roughly every two months. *For context, in December 2026 the MPC raised it by 50 bps to 6%. Always check the latest policy statement.*
+
+How quickly and how fully a change in repo reaches actual borrowers is called **transmission**, or *pass-through*.
+
+> **Every benchmark reform in India was, at heart, an attempt to fix transmission.**
+
+# 4. Four Benchmarks
+
+![Timeline: PLR 1994, BPLR 2003, Base Rate 2010, MCLR 2016, EBLR 2019](/diary/notes/how-indian-loans-get-priced/images/03-benchmark-timeline.svg)
+
+![ROI building blocks for BPLR, Base Rate, MCLR and RLLR, colour coded by component](/diary/notes/how-indian-loans-get-priced/images/04-roi-blocks-evolution.svg)
+
+## i. BPLR
+
+**Benchmark Prime Lending Rate**, *2003 to 2010*
+
+$$
+\begin{aligned}
+\text{BPLR} &= \text{cost of funds} + \text{operating cost} \\
+&\quad + \text{provisions} + \text{profit margin} \\[6pt]
+\text{Loan rate} &= \text{BPLR} \pm \text{spread}
+\end{aligned}
+$$
+
+**Main flaw:** big firms borrowed below it, while small borrowers paid more.
+
+## ii. Base Rate
+
+*July 2010 to March 2016*
+
+$$
+\begin{aligned}
+\text{Base Rate} &= \text{average cost of funds} \\
+&\quad + \text{negative carry on CRR/SLR} \\
+&\quad + \text{unallocatable overheads} \\
+&\quad + \text{return on net worth} \\[6pt]
+\text{Loan rate} &= \text{Base Rate} + \text{spread}, \quad \text{spread} \ge 0
+\end{aligned}
+$$
+
+**What improved:** a hard *floor*. Banks could no longer quietly favour large borrowers by lending below the benchmark.
+
+**Main flaw:** old deposit costs barely move, so rate cuts barely passed through.
+
+## iii. MCLR
+
+**Marginal Cost of Funds based Lending Rate**, *April 2016 to September 2019*
+
+$$
+\begin{aligned}
+\text{MCF} &= 0.92 \times \text{marginal cost of borrowings} \\
+&\quad + 0.08 \times \text{return on net worth} \\[6pt]
+\text{MCLR} &= \text{MCF} + \text{negative carry on CRR} \\
+&\quad + \text{operating cost} + \text{tenor premium} \\[6pt]
+\text{Loan rate} &= \text{MCLR}_{\text{tenor}} + \text{spread}
+\end{aligned}
+$$
+
+**What improved:** *marginal* cost replaced *average* cost. A rate cut showed up in the benchmark quickly, tenor pricing arrived, and all banks used one prescribed method.
+
+**Main flaw:** still internal, and long resets delayed relief.
+
+## iv. EBLR and RLLR
+
+**External Benchmark Lending Rate** and **Repo Linked Lending Rate**, *October 2019 onwards*
+
+$$
+\begin{aligned}
+\text{RLLR} &= \text{repo rate} + \text{bank markup} \\[6pt]
+\text{Loan rate} &= \text{RLLR} + \text{credit risk premium}
+\end{aligned}
+$$
+
+**What improved:** the bank <u>no longer computes the benchmark at all</u>. With a reset at least every 3 months, RBI's moves reach the borrower within a quarter, and anyone can verify the rate.
+
+**Main flaw:** bank margins swing with every RBI move.
+
+## v. Side by Side
+
+### a. How each one is built
+
+| | BPLR | Base Rate | MCLR | EBLR / RLLR |
+|---|---|---|---|---|
+| **Set by** | Bank | Bank | Bank, using an RBI formula | Outside the bank *(repo, T-bill yield)* |
+| **Cost basis** | Bank's own view | Average cost of all funds | Marginal *(latest)* cost of funds | Policy or market rate |
+| **Tenor based** | No | No | Yes *(overnight to 1 year and more)* | No |
+| **Lending below it** | Allowed, very common | Not allowed | Not allowed | Not applicable |
+
+### b. How each one behaves
+
+| | BPLR | Base Rate | MCLR | EBLR / RLLR |
+|---|---|---|---|---|
+| **Reset** | Bank's choice | Bank's choice | Usually 6 or 12 months | At least every 3 months |
+| **Spread can change** | Anytime | Anytime | At reset | Only on a real change in credit risk |
+| **Bank discretion** | Very high | Medium | Low | Very low |
+| **Transparency** | Low | Medium | Medium to high | High |
+| **Pass-through** | Very slow | Slow | Medium | **Fast** |
+
+Two things never left:
+
+- **A cost of money block.** Its source went from loose, to average, to marginal, to repo.
+- **A borrower spread on top.** Its rules got stricter: ± anytime, then + only, then only at reset, then only on a real risk change.
+
+## vi. Transmission
+
+![A 0.50% repo cut: RLLR loan falls fully within a quarter, MCLR loan falls partly at its resets, Base Rate loan barely moves](/diary/notes/how-indian-loans-get-priced/images/05-transmission.svg)
+
+One practical consequence: **old loans keep their old benchmark** until the borrower switches or the loan is repriced. So a single bank's loan book usually holds a mix of Base Rate, MCLR and repo-linked loans at the same time.
+
+That affects how a bank finds the spread:
+
+- **Repo-linked loans**: the core banking system typically stores the benchmark and the customer spread as separate fields, so the spread can be *read directly*.
+- **Older benchmark loans**: there is often only a single all-in rate, so the spread has to be *estimated*:
+
+$$
+\widehat{\text{spread}} = \text{current rate} - \text{reference benchmark}
+$$
+
+# 5. The Rate Diaries
+
+*An economist's story: twenty-five years of chasing a fair price for money.*
+
+Every Indian benchmark is just a different answer to the first question: what does money cost the bank today? The second answer, the spread, never went away. Only the rules around it got stricter.
+
+## i. Trust the Banker
+
+*PLR and BPLR, 1994 to 2010*
+
+In 1994 RBI freed lending rates. The logic was simple: banks know their own costs, so let each announce a **Prime Lending Rate** for its best customers and charge everyone else more.
+
+It went wrong quickly. Banks set PLR high and then lent to large corporates *below* it to win their business. In 2003 RBI asked for a **Benchmark PLR** built from actual costs, but the habit stayed. By the late 2000s most lending happened below BPLR. Small borrowers paid the published rate; big firms got discounts. The benchmark had become a poster on the wall.
+
+- **Thinking:** cost-plus pricing. A fair price is cost plus margin.
+- **Why it had to change:** a benchmark most loans ignore is not a benchmark. *Discretion breeds discrimination.* The next design needed a floor nobody could slip under.
+
+## ii. Nobody Below the Floor
+
+*Base Rate, 2010 to 2016*
+
+A working group led by **Deepak Mohanty** (2009) proposed a *minimum* rate. Now the corporate and the small borrower started from the same base; only the spread on top could differ. Banks were told what to include: cost of funds, the cost of holding CRR with RBI at zero interest, overheads, and a return for shareholders.
+
+Then came 2015. RBI cut repo by 1.25 percentage points in a year, and <u>borrowers saw roughly half of it</u>. Base Rate used the *average* cost of all deposits, including old fixed deposits locked in at high rates. The new cheap money was a drop in that ocean.
+
+- **Thinking:** fairness through a floor, using full-cost accounting.
+- **Why it had to change:** fair, but **slow**. Monetary policy is a steering wheel; if the car turns a year later, the steering is useless. The question shifted from *"is pricing fair?"* to *"does pricing respond?"*
+
+## iii. Price at Today's Cost
+
+*MCLR, 2016 to 2019*
+
+The economist's answer was marginal thinking: price a new loan at what the *next* rupee costs, not the average of all past rupees. If deposit rates fall this month, MCLR falls this month. It also added **tenor**: money lent for a year costs more than money lent overnight.
+
+Two leaks stayed open:
+
+1. MCLR was still calculated by the bank, which could be slow to cut its own deposit rates.
+2. Loans reset only every 6 or 12 months, so existing borrowers waited for relief.
+
+An RBI study group led by **Janak Raj** (2017) concluded that internal benchmarks would always lag.
+
+- **Thinking:** marginal cost pricing. Decisions are made at the margin.
+- **Why it had to change:** as long as the bank computes its own benchmark, it controls the speed of pass-through. The only fix was to **take the benchmark out of the bank's hands**.
+
+## iv. An Outside Anchor
+
+*EBLR and RLLR, 2019 onwards*
+
+From October 2019, new floating rate personal, retail and MSE loans had to be linked to an **external benchmark**: the repo rate, a T-bill yield, or another FBIL published rate. Almost every bank chose repo, giving the **Repo Linked Lending Rate**.
+
+Now when the MPC cuts repo by 0.25%, the borrower's rate falls by 0.25% within three months. No committee, no delay. The bank adds a fixed markup for its costs and a credit risk premium for the borrower, and that premium can change only if the borrower's risk genuinely changes.
+
+The trade-off: banks still raise money through deposits, which don't reprice instantly. So bank margins get squeezed when repo falls. **The rate risk moved from the borrower to the bank.**
+
+- **Thinking:** rule-based transparency. Anyone can verify their rate.
+
+## v. The Common Thread
+
+| Era | Question asked | Answer |
+|---|---|---|
+| **BPLR** | What does it cost the bank? | Cost plus, at the bank's discretion |
+| **Base Rate** | Is it fair to everyone? | A floor nobody goes below |
+| **MCLR** | Does it respond to today's market? | Marginal cost and tenor |
+| **EBLR** | Can the borrower trust and verify it? | An outside benchmark set by rule |
+
+Each step took a little power from the bank and gave it to the rule.
+
+> **Discretion became a floor, the floor became a marginal floor, and that became an external anchor.**
+
+# 6. Two Borrowers
+
+*An illustrative case study. All numbers are made up for teaching.*
+
+## i. Ramesh, 2015
+
+Ramesh, a shop owner, takes a ₹5 lakh business loan priced on the bank's **Base Rate**:
+
+$$
+\underbrace{9.75\%}_{\text{Base Rate}} + \underbrace{1.00\%}_{\text{spread}} = \mathbf{10.75\%}
+$$
+
+Over the next year RBI cuts repo several times. Ramesh expects relief, but the Base Rate barely moves, because it averages in years of old, expensive deposits. *That is weak transmission.*
+
+In 2016 he moves to the 1-year **MCLR**:
+
+$$
+\underbrace{9.00\%}_{\text{MCLR}} + \underbrace{1.25\%}_{\text{spread}} = \mathbf{10.25\%}
+$$
+
+Better, but his loan resets once a year. When MCLR falls in March, his rate only changes at his October reset.
+
+## ii. Sunita, 2020
+
+Sunita, from the same town, takes a new ₹7 lakh loan **linked to repo**:
+
+$$
+\underbrace{5.50\%}_{\text{repo}} + \underbrace{2.75\%}_{\text{markup}} + \underbrace{1.25\%}_{\text{spread}} = \mathbf{9.50\%}
+$$
+
+The first two parts make up her RLLR of 8.25%. RBI then cuts repo by 50 bps, and within three months her rate falls automatically:
+
+$$
+9.50\% - 0.50\% = \mathbf{9.00\%}
+$$
+
+Ramesh, still on MCLR, waits for his reset and gets a smaller cut. <u>Same bank, same town, different benchmarks, different outcomes.</u>
+
+## iii. Review Day
+
+Years later the bank reviews both against the same pricing matrix:
+
+- **Sunita** *(repo-linked)*: her spread is read directly from the system.
+- **Ramesh** *(older benchmark)*: there's no separate spread field, so the bank estimates it from his all-in rate.
+
+## iv. Takeaways
+
+1. The **benchmark** follows the market; the **spread** follows the borrower.
+2. Benchmarks moved from BPLR to Base Rate to MCLR to EBLR, each passing RBI's moves through faster.
+3. Old loans keep old benchmarks, so a bank's book is mixed.
+4. Reviews and renewals are when the spread can be reset.
+
+# 7. Caps and Floors
+
+When a floating loan comes up for review or renewal, a bank typically has a **pricing matrix**: a table of allowed spreads by segment, such as region, loan size or credit score. Larger, more established borrowers usually get lower spreads.
+
+The matrix usually works as a **band**:
+
+![A spread band with a floor and a cap: a low spread is raised to the floor, a mid spread is kept, a high spread is cut to the cap](/diary/notes/how-indian-loans-get-priced/images/06-cap-floor.svg)
+
+$$
+s_{\text{final}} = \max\bigl(\min(s_{\text{current}},\ \text{cap}),\ \text{floor}\bigr)
+$$
+
+- **Cap** *(ceiling)*: the most the bank will charge in this segment. It protects the borrower from overpricing and the bank from losing good customers.
+- **Floor** *(hurdle rate)*: the least the bank will charge. Below it, the loan isn't worth the cost and risk.
+
+> **In plain words:** keep the borrower's current spread, but don't let it rise above the cap or fall below the floor.
+
+# 8. Credit Risk
+
+Pricing is half the story. The other half is watching whether the borrower pays.
+
+![DPD ladder: Standard, SMA-0, SMA-1, SMA-2, NPA, then Substandard, Doubtful, Loss](/diary/notes/how-indian-loans-get-priced/images/07-dpd-ladder.svg)
+
+## i. Days Past Due
+
+**DPD** counts how many days a payment is overdue. Banks bucket it: 0, 1 to 30, 31 to 60, 61 to 90, 90+, 180+. Delinquency can show up in different ways:
+
+- **Overdue**: an instalment or interest payment wasn't paid on time.
+- **Overdrawn**: on a revolving line, the balance went above the limit.
+- **Limit expiry**: a revolving limit expired and wasn't renewed, but money is still outstanding.
+
+## ii. Early Warnings
+
+RBI defines **Special Mention Account (SMA)** stages to flag stress before a loan turns bad:
+
+| Stage | Days past due |
+|---|---|
+| **SMA-0** | 1 to 30 |
+| **SMA-1** | 31 to 60 |
+| **SMA-2** | 61 to 90 |
+
+## iii. Bad Loans
+
+A loan generally becomes a **Non-Performing Asset (NPA)** when interest or principal stays unpaid for <u>more than 90 days</u>. Once an NPA, it ages through *asset classes*:
+
+| Class | Rule of thumb |
+|---|---|
+| **Substandard** | NPA for up to 12 months |
+| **Doubtful** | Substandard for more than 12 months |
+| **Loss** | Identified as uncollectible |
+
+Two related outcomes:
+
+- **Write-off**: the bank removes the loan from its books *(it may still try to recover)*.
+- **Settled**: the loan was closed for less than the full amount owed. This shows up on the borrower's credit report.
+
+## iv. Credit Bureaus
+
+Banks look beyond their own books through bureaus such as **CIBIL**, **CRIF High Mark**, **Experian** and **Equifax**. A report is read through a few key ideas:
+
+- **Tradeline**: one loan or card on a credit report.
+- **DPD history string**: month by month DPD for each tradeline, often over 36 months or more.
+- **Asset class history**: whether a tradeline was ever SMA, Substandard, Doubtful or Loss.
+- **Hit / no hit**: whether the bureau found the borrower at all. *"No hit" usually means new to credit, not necessarily risky.*
+
+A bank typically sets rules such as *"no 60+ DPD in the last 12 months"* or *"no write-off above a threshold"* to flag a customer's bureau record as clean or adverse. Riskier records can mean a higher spread, a smaller limit, or a decline.
+
+# 9. Monitoring
+
+Once the money is out, the bank checks whether it is being used well.
+
+![Churn: credits compared with peak outstanding; debits split into stated purpose, a small personal allowance, and restricted spends](/diary/notes/how-indian-loans-get-priced/images/09-churn-end-use.svg)
+
+## i. End Use
+
+The bank checks that loan money goes to the purpose it was lent for. Spends on *gold, shares, crypto, betting or real estate* are typical red flags on a business or purpose-specific loan.
+
+## ii. Churn
+
+For revolving lines, churn compares the money coming in with the most that was owed:
+
+$$
+\text{Churn} = \frac{\text{total credits into the account}}{\text{peak amount outstanding}}
+$$
+
+- **High churn**: money cycles in and out, as a working capital line should.
+- **Low churn**: the limit was drawn and is just sitting there, *an early stress signal*.
+
+## iii. Compliance
+
+- **Priority Sector Lending (PSL)**: RBI requires banks to lend a share of credit to sectors such as agriculture, MSMEs and affordable housing. Correct tagging matters for meeting these targets.
+- **Post Disbursement Documents (PDD)**: documents due after the loan is paid out. Pending PDD is a compliance gap.
+
+# 10. Glossary
+
+## i. Rates
+
+| Term | Meaning |
+|---|---|
+| **ROI** | Rate of interest the borrower pays |
+| **Benchmark rate** | The reference rate a loan is built on |
+| **Repo rate** | The rate at which RBI lends overnight to banks |
+| **SDF** | Standing Deposit Facility, the floor of RBI's corridor |
+| **MSF** | Marginal Standing Facility, the ceiling of the corridor |
+| **MPC** | Monetary Policy Committee, which sets repo |
+| **PLR / BPLR** | (Benchmark) Prime Lending Rate, the pre-2010 internal benchmark |
+| **Base Rate** | The 2010 to 2016 minimum lending rate |
+| **MCLR** | Marginal Cost of Funds based Lending Rate |
+| **EBLR** | External Benchmark Lending Rate |
+| **RLLR** | Repo Linked Lending Rate, the most common EBLR |
+| **FBIL** | Financial Benchmarks India Ltd, which publishes market benchmarks such as T-bill yields |
+| **CRR / SLR** | Cash Reserve Ratio and Statutory Liquidity Ratio. Money banks must hold aside, which earns little or nothing *("negative carry")* |
+| **Tenor premium** | Extra charged for lending money for longer |
+| **Reset date** | When a floating rate is recalculated |
+| **Transmission** | How a policy rate change reaches borrowers. Also called *pass-through* |
+| **NIM** | Net interest margin, what a bank earns on loans minus what it pays on deposits |
+| **Cost of funds** | The bank's average cost of deposits and borrowings |
+
+## ii. Pricing
+
+| Term | Meaning |
+|---|---|
+| **Spread** | What the bank adds over the benchmark. Also called *margin* or *markup* |
+| **Credit risk premium** | The part of the spread for default risk |
+| **Risk based pricing** | Riskier borrowers pay more |
+| **Cap / floor** | The most and least a bank will charge in a segment |
+| **Pricing matrix** | A table of allowed spreads by segment |
+| **bps** | Basis points; 100 bps = 1% |
+| **Processing fee** | A one-time charge at sanction, review or renewal |
+
+## iii. Lifecycle
+
+| Term | Meaning |
+|---|---|
+| **Term loan** | A fixed amount repaid in instalments |
+| **Revolving line** | A limit drawn and repaid repeatedly |
+| **Sanction** | Approval of the loan or limit |
+| **Drawing power** | The usable part of a limit |
+| **Review / renewal** | Periodic check / reset at expiry |
+
+## iv. Risk
+
+| Term | Meaning |
+|---|---|
+| **DPD** | Days past due |
+| **SMA-0 / 1 / 2** | Early stress stages |
+| **NPA** | Non-performing asset |
+| **Substandard / Doubtful / Loss** | NPA asset classes |
+| **Write-off / Settled** | Removed from books / closed for less than owed |
+| **CIBIL, CRIF High Mark, Experian, Equifax** | Credit bureaus |
+| **Tradeline** | One credit account on a bureau report |
+| **Hit / no hit** | Found or not found at the bureau |
+
+## v. Data
+
+| Term | Meaning |
+|---|---|
+| **End use monitoring** | Checking loan money is used as intended |
+| **Churn** | Credits versus peak outstanding |
+| **PSL** | Priority sector lending |
+| **PDD** | Post disbursement documents |
+| **CASA** | Current and savings accounts |
+| **EOD balance** | End-of-day balance |
+| **TPOS** | Total principal outstanding |
+
+# 11. Further Reading
+
+- RBI, *Master Direction: Interest Rate on Advances* (MCLR and external benchmark rules)
+- RBI, *Master Circular: Prudential norms on Income Recognition, Asset Classification and Provisioning (IRACP)*
+- RBI, *Report of the Internal Study Group to Review the Working of the MCLR System* (2017)
+- RBI, *Monetary Policy Statement, December 2026*: [rbi.org.in](https://www.rbi.org.in/scripts/FS_PressRelease.aspx?prid=64116)
+
+> **If you remember one line from this post:** the benchmark is the price of money, the spread is the price of the borrower, and India spent 25 years making the first one harder for banks to bend.

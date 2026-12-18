@@ -292,12 +292,37 @@ export const Directory = defineDocumentType(() => ({
   computedFields,
 }));
 
+// remark-math@6 keeps parser state on `this.data`, but the mdast-util-from-markdown@1
+// bundled with Contentlayer's MDX only has getData/setData. Bridge the two, otherwise
+// any `$$` block crashes the build.
+function remarkMathCompat() {
+  remarkMath.call(this);
+  const extension = this.data().fromMarkdownExtensions.at(-1);
+
+  for (const handlers of [extension.enter, extension.exit]) {
+    for (const [name, handler] of Object.entries(handlers)) {
+      handlers[name] = function (token) {
+        const context = this;
+        context.data ??= {
+          get mathFlowInside() {
+            return context.getData("mathFlowInside");
+          },
+          set mathFlowInside(value) {
+            context.setData("mathFlowInside", value);
+          },
+        };
+        return handler.call(context, token);
+      };
+    }
+  }
+}
+
 export default makeSource({
   contentDirPath: "./content",
   contentDirExclude: ["research/**/*.ipynb", "notes/**/*.ipynb"],
   documentTypes: [Home, Blog, Research, Note, Chat, Gear, Art, Project, Directory],
   mdx: {
-    remarkPlugins: [remarkGfm, codeImport, remarkMath],
+    remarkPlugins: [remarkGfm, codeImport, remarkMathCompat],
     rehypePlugins: [
       rehypeKatex,
       rehypeSlug,

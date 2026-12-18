@@ -215,14 +215,25 @@ const components = {
     alt,
     ...props
   }: React.ImgHTMLAttributes<HTMLImageElement>) => (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      className={cn("rounded-md border", className)}
-      alt={alt}
-      loading="lazy"
-      decoding="async"
-      {...props}
-    />
+    // Spans, not figure/figcaption: MDX wraps images in a <p>, which can't contain a <figure>.
+    <span className="my-12 block">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        className={cn("mx-auto rounded-md border", className)}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        {...props}
+      />
+      {alt && (
+        <span
+          aria-hidden="true"
+          className="mx-auto mt-4 block max-w-prose text-balance text-center text-sm leading-6 text-gray-500"
+        >
+          {alt}
+        </span>
+      )}
+    </span>
   ),
   hr: ({ ...props }) => (
     <hr className="my-8 h-px w-[50px] mx-auto border-0 bg-border" {...props} />

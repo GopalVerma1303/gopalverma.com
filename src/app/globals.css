@@ -287,3 +287,10 @@ code {
     -webkit-mask-size: 150vmax;
   }
 }
+
+/* Keep wide formulas scrolling inside the column instead of widening the page on phones */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.25rem;
+}
