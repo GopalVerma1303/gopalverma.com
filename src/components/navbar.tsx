@@ -67,10 +67,12 @@ export default function Navbar() {
   return (
     <>
       <Link href="/" className="xl:fixed absolute top-[26.5px] left-6 z-50">
-        <img
-          alt={"Gopal Verma"}
-          src={"/me-icon.svg"}
-          className="size-12 rounded-full"
+        {/* Masked rather than <img>: Safari resolves the SVG's own
+            prefers-color-scheme from the OS, ignoring the site theme. */}
+        <span
+          role="img"
+          aria-label="Gopal Verma"
+          className="block size-12 bg-[#1e2129] dark:bg-white [mask:url(/me-icon.svg)_center/contain_no-repeat]"
         />
       </Link>
 
