@@ -63,7 +63,7 @@ export default function GearCard({
           </div>
         </CardContent>
         <CardFooter className="flex flex-col items-center pt-4 pb-2">
-          <h3 className="font-medium text-md text-center">{item.name}</h3>
+          <h3 className="text-md text-center">{item.name}</h3>
           {/* <p className="text-sm text-muted-foreground mt-1">{item.category}</p> */}
         </CardFooter>
       </Card>

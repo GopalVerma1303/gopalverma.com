@@ -75,7 +75,7 @@ export default async function PostPage({ params }: PostPageProps) {
           className="mt-10 slide-enter"
           style={{ "--enter-stage": categoryIndex + 1 } as React.CSSProperties}
         >
-          <h2 className="mb-10 text-center text-xl font-semibold tracking-tight">
+          <h2 className="mb-10 text-center text-xl font-bold tracking-tight">
             {category}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
