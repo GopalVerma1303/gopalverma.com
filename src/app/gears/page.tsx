@@ -33,12 +33,23 @@ async function getPostFromParams(slug: string) {
   return post || null;
 }
 
+// Sections follow the order in which categories first appear in gears.mdx.
+function groupByCategory(items: GearItem[]): [string, GearItem[]][] {
+  const groups = new Map<string, GearItem[]>();
+  for (const item of items) {
+    groups.set(item.category, [...(groups.get(item.category) ?? []), item]);
+  }
+  return Array.from(groups);
+}
+
 export default async function PostPage({ params }: PostPageProps) {
   const post = await getPostFromParams(params.slug);
 
   if (!post) {
     notFound();
   }
+
+  const categories = groupByCategory(post.items);
 
   return (
     <article className="mx-auto h-full min-h-screen">
@@ -58,26 +69,30 @@ export default async function PostPage({ params }: PostPageProps) {
           <hr className="my-3 h-0.5 w-[100px] border-t-0 bg-border"></hr>
         </div>
       </section>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
-        {post.items.map((item: GearItem, index: number) => (
-          <div
-            key={index}
-            className="slide-enter"
-            style={
-              {
-                "--enter-stage": index + 2,
-                "--enter-step": "60ms",
-              } as React.CSSProperties
-            }
-          >
-            <GearCard item={item} priority={index < 2} />
+      {categories.map(([category, items], categoryIndex) => (
+        <section
+          key={category}
+          className="mt-16 slide-enter"
+          style={{ "--enter-stage": categoryIndex + 1 } as React.CSSProperties}
+        >
+          <h2 className="mb-10 text-center text-2xl font-semibold tracking-tight">
+            {category}
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {items.map((item, index) => (
+              <GearCard
+                key={item.name}
+                item={item}
+                priority={categoryIndex === 0 && index < 2}
+              />
+            ))}
           </div>
-        ))}
-      </div>
+        </section>
+      ))}
       <div
         className="mt-12 slide-enter"
         style={
-          { "--enter-stage": post.items.length + 2 } as React.CSSProperties
+          { "--enter-stage": categories.length + 1 } as React.CSSProperties
         }
       >
         <Mdx code={post.body.code} />
