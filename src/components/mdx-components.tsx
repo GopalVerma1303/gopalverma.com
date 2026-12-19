@@ -6,6 +6,7 @@ import Image from "next/image";
 import dynamic from "next/dynamic";
 import { useMDXComponent } from "next-contentlayer/hooks";
 import { cn } from "@/lib/utils";
+import { useTapReveal } from "@/lib/use-tap-reveal";
 import { Callout } from "@/components/callout";
 import { MdxCard } from "@/components/mdx-card";
 import { MdxWrapper } from "@/components/mdx-wrapper";
@@ -27,7 +28,7 @@ const createHeaderComponent = (
     className,
     ...props
   }: React.HTMLAttributes<HTMLHeadingElement>) => {
-    const [isHovered, setIsHovered] = React.useState(false);
+    const { ref, isActive, onClick } = useTapReveal<HTMLHeadingElement>();
     const Tag = tag;
     const id =
       props.id || props.children?.toString().toLowerCase().replace(/\s+/g, "-");
@@ -43,17 +44,14 @@ const createHeaderComponent = (
 
     return (
       <Tag
+        ref={ref}
         id={id}
         className={cn(
           baseClassName,
           className,
           "group relative"
         )}
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseMove={() => !isHovered && setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
-        onClick={() => setIsHovered(true)}
-        onTouchStart={() => setIsHovered(true)}
+        onClick={onClick}
         {...props}
       >
         {props.children}
@@ -61,8 +59,8 @@ const createHeaderComponent = (
           href={`#${id}`}
           onClick={handleClick}
           className={cn(
-            "text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity no-underline ml-2",
-            isHovered && "opacity-100"
+            "text-muted-foreground opacity-0 [@media(hover:hover)]:group-hover:opacity-100 transition-opacity no-underline ml-2",
+            isActive && "opacity-100"
           )}
           aria-hidden="true"
         >

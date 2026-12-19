@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { cn } from "@/lib/utils";
+import { useTapReveal } from "@/lib/use-tap-reveal";
 
 interface SectionAnchorHeadingProps
   extends React.HTMLAttributes<HTMLHeadingElement> {
@@ -13,7 +14,7 @@ export function SectionAnchorHeading({
   children,
   ...props
 }: SectionAnchorHeadingProps) {
-  const [isHovered, setIsHovered] = React.useState(false);
+  const { ref, isActive, onClick } = useTapReveal<HTMLHeadingElement>();
   const id =
     props.id || children?.toString().toLowerCase().replace(/\s+/g, "-");
 
@@ -28,16 +29,13 @@ export function SectionAnchorHeading({
 
   return (
     <h2
+      ref={ref}
       id={id}
       className={cn(
         "group text-2xl font-extrabold mb-8 pb-1 relative z-10 tracking-tight mdx gap-2 flex border-b",
         className,
       )}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseMove={() => !isHovered && setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      onClick={() => setIsHovered(true)}
-      onTouchStart={() => setIsHovered(true)}
+      onClick={onClick}
       {...props}
     >
       {children}
@@ -45,8 +43,8 @@ export function SectionAnchorHeading({
         href={`#${id}`}
         onClick={handleClick}
         className={cn(
-          "text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity no-underline",
-          isHovered && "opacity-100",
+          "text-muted-foreground opacity-0 [@media(hover:hover)]:group-hover:opacity-100 transition-opacity no-underline",
+          isActive && "opacity-100",
         )}
         aria-hidden="true"
       >
