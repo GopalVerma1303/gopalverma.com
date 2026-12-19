@@ -318,6 +318,7 @@ function remarkMathCompat() {
 }
 
 export default makeSource({
+  disableImportAliasWarning: true,
   contentDirPath: "./content",
   contentDirExclude: ["research/**/*.ipynb", "notes/**/*.ipynb"],
   documentTypes: [Home, Blog, Research, Note, Chat, Gear, Art, Project, Directory],
