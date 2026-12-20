@@ -26,7 +26,7 @@ const config = {
       },
 
       fontFamily: {
-        sans: ["var(--font-sans)", ...fontFamily.sans],
+        sans: ["var(--font-sans)", ...fontFamily.serif],
         anton: ["var(--font-anton)", ...fontFamily.sans],
         roboto: ["var(--font-roboto)", ...fontFamily.sans],
         mono: ["var(--font-dm-mono)", ...fontFamily.mono],

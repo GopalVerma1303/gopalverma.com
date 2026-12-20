@@ -5,7 +5,7 @@ import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
 import {
-  Inter as FontSans,
+  Source_Serif_4 as FontSans,
   Roboto_Condensed,
   DM_Mono,
   Anton,
@@ -16,6 +16,14 @@ import NextTopLoader from "nextjs-toploader";
 import DynamicWidth from "@/components/DynamicWidth";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+
+// Development only: try fonts across the site. Never bundled in production.
+const FontPicker =
+  process.env.NODE_ENV === "development"
+    ? (
+        require("@/components/font-picker") as typeof import("@/components/font-picker")
+      ).FontPicker
+    : null;
 
 const fontAnton = Anton({
   weight: ["400"],
@@ -33,6 +41,7 @@ const fontRoboto = Roboto_Condensed({
 
 const fontSans = FontSans({
   subsets: ["latin"],
+  style: ["normal", "italic"],
   display: "swap",
   variable: "--font-sans",
 });
@@ -126,6 +135,9 @@ export default function RootLayout({
               <div className="w-full sm:mt-10 my-20">{children}</div>
             </DynamicWidth>
             <Footer />
+            {FontPicker && (
+              <FontPicker siteFont={fontSans.style.fontFamily} />
+            )}
           </TooltipProvider>
         </ThemeProvider>
         <Analytics />

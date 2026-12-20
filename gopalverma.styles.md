@@ -13,7 +13,7 @@
 2. **Hierarchy Through Opacity, Not Color:** Visual depth is achieved almost entirely by stepping foreground opacity (`100%` → `80%` → `70%` → `60%` → `50%` → `40%` → `25%` → `6%`) rather than introducing brand hues or colored card fills.
 3. **Flat, Shadow-Free Architecture:** Cards, list rows, buttons, and navigation bars are flat (`1px` hairline borders or borderless opacity shifts). Heavy drop shadows, glow effects, and decorative gradients are avoided.
 4. **Editorial Reading Width + Selective Wide Showcases:** Long-form reading, bio, diary lists, gears, and chat live in a tight, comfortable `max-w-2xl` (`672px`) column; visual/grid showcases (`/projects`, `/arts`) expand to `max-w-5xl` (`1024px`).
-5. **Restrained Micro-Typography & Brutalist Ghost Watermarks:** Primary UI & prose use `Inter` (`font-sans`), inline entity pills use condensed `Roboto Condensed` (`font-roboto`), terminal/code accents use `DM Mono` (`font-mono`), and background section markers (years/categories) explode into giant `6%`-opacity `Anton` (`font-anton`) watermarks.
+5. **Restrained Micro-Typography & Brutalist Ghost Watermarks:** Primary UI & prose use `Source Serif 4` (`font-sans`), inline entity pills use condensed `Roboto Condensed` (`font-roboto`), terminal/code accents use `DM Mono` (`font-mono`), and background section markers (years/categories) explode into giant `6%`-opacity `Anton` (`font-anton`) watermarks.
 6. **Color as Punctuation Only:** Saturated color only appears in:
    - Syntax highlighting (`vitesse-dark` / `vitesse-light` via Shiki)
    - Subtle hover-only pastel tints on `SponsorButton` pills (`rose`, `blue`, `yellow`, etc.)
@@ -129,7 +129,7 @@ Reserved exclusively for interactive action pills (`inline-flex items-center px-
 
 | Role | Font Family | CSS Variable | Tailwind Class | Weights Loaded | Usage |
 | --- | --- | --- | --- | --- | --- |
-| **Primary / Body** | `Inter` | `--font-sans` | `font-sans` | Variable (default) | Body text, headings, nav, timeline, cards, descriptions |
+| **Primary / Body** | `Source Serif 4` | `--font-sans` | `font-sans` | Variable (default) | Body text, headings, nav, timeline, cards, descriptions |
 | **Watermark Display** | `Anton` | `--font-anton` | `font-anton` | `400` | Giant `6%`-opacity background labels (`2025`, `Current`, `Websites`, etc.) |
 | **Condensed Badge** | `Roboto Condensed` | `--font-roboto` | `font-roboto` | `400` | Inline `BrandLink` pills (e.g., `[logo] ICICI Bank`, `[logo] Doma`) |
 | **Monospace** | `DM Mono` | `--font-dm-mono` | `font-mono` | `300`, `400`, `500` | Code blocks, inline code, `> cd ..`, `> Comment on`, notebook `In [1]:` / `Out [1]:` / outputs |
@@ -404,7 +404,7 @@ Wrapped in `@media (prefers-reduced-motion: no-preference)`:
 
 ### Do This (Signature DNA)
 - **Always** default to dark mode (`0 0% 2%` / `#050505`) with a pure white light mode (`0 0% 100%` / `#FFFFFF`) and the `0.7s` top-right radial View Transitions theme reveal.
-- **Always** pair `Inter` (UI/prose), `Anton` (`opacity-[6%]` background watermarks), `Roboto Condensed` (inline brand pills), and `DM Mono` (code & terminal controls `> cd ..`).
+- **Always** pair `Source Serif 4` (UI/prose), `Anton` (`opacity-[6%]` background watermarks), `Roboto Condensed` (inline brand pills), and `DM Mono` (code & terminal controls `> cd ..`).
 - **Always** constrain reading views to `max-w-2xl` (`672px`) and expand only visual grids (`/projects`, `/arts`) to `max-w-5xl` (`1024px`).
 - **Always** build hierarchy via opacity steps (`opacity-70 hover:opacity-100`, `text-muted-foreground`, `opacity-50`, `/40`, `/60`) and `1px` hairline borders.
 - **Always** animate content blocks in with `slide-enter` / `slide-enter-content` (`10px` upward fade, `90ms` or `60ms` stagger, honoring `prefers-reduced-motion`).
@@ -452,7 +452,7 @@ const config = {
         track: "hsl(var(--background))",
       },
       fontFamily: {
-        sans: ["var(--font-sans)", ...fontFamily.sans],
+        sans: ["var(--font-sans)", ...fontFamily.serif],
         anton: ["var(--font-anton)", ...fontFamily.sans],
         roboto: ["var(--font-roboto)", ...fontFamily.sans],
         mono: ["var(--font-dm-mono)", ...fontFamily.mono],
@@ -740,7 +740,7 @@ code {
 ### 10.3 Root Font & Layout Shell (`src/app/layout.tsx`)
 ```tsx
 import {
-  Inter as FontSans,
+  Source_Serif_4 as FontSans,
   Roboto_Condensed,
   DM_Mono,
   Anton,
@@ -762,6 +762,7 @@ const fontRoboto = Roboto_Condensed({
 
 const fontSans = FontSans({
   subsets: ["latin"],
+  style: ["normal", "italic"],
   display: "swap",
   variable: "--font-sans",
 });
