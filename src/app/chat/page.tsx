@@ -7,7 +7,7 @@ import { Mdx } from "@/components/mdx-components";
 
 import { env } from "@/env.mjs";
 import { Metadata } from "next";
-import Image from "next/image";
+import Image from "@/components/SmartImage";
 import Link from "next/link";
 
 import { cn, formatDate } from "@/lib/utils";

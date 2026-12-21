@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
+import Image from "@/components/SmartImage";
 import Link from "next/link";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 
@@ -52,9 +52,6 @@ export default function GearCard({
               alt={item.name}
               fill
               priority={priority}
-              // Served as-is: Vercel image optimization quota is exhausted, so
-              // new images through /_next/image return 402 and never render.
-              unoptimized
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               className={`object-cover rounded-lg transition-opacity duration-300 ease-in-out ${
                 imageLoaded ? "opacity-100" : "opacity-0"

@@ -2,7 +2,7 @@
 
 import type React from "react";
 import { useCallback, useState } from "react";
-import Image from "next/image";
+import Image from "@/components/SmartImage";
 import { motion, AnimatePresence } from "framer-motion";
 import { RiMapPin2Fill } from "react-icons/ri";
 import { FaCalendar } from "react-icons/fa";
