@@ -1,7 +1,7 @@
 //@ts-nocheck
 import { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
+import Image from "@/components/SmartImage";
 import { allProjects } from "contentlayer/generated";
 import React from "react";
 import { generatePageMetadata } from "@/lib/metadata";
