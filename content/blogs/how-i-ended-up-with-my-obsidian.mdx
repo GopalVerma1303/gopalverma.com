@@ -1,0 +1,163 @@
+---
+title: "How I Ended Up With My Obsidian"
+publishedAt: "2026-12-26"
+summary: "The setup I kept after turning off nine plugins. What I use Obsidian for, what I keep out of it, how it compares with Logseq, how GitHub, Vercel and Claude Code fit around it, and who I would and wouldn't suggest it to."
+duration: "10min"
+---
+
+I turned off nine plugins before Obsidian became useful to me.
+
+I had installed eleven, along with eighteen themes, because each one looked like something a proper second brain should have. What I had built was a hobby. What I needed was a place to look when I forgot something.
+
+This is the setup I ended up with. I'll cover what it does for me, what I keep out of it, what else I could have picked, and how it works when I'm at my desk and when I'm not.
+
+![My vault in Obsidian, with the folders on the left, a note in the middle and the graph on the right](/diary/blogs/how-i-ended-up-with-my-obsidian/vault.webp)
+
+One warning first. I have used it seriously for seven days. That is long enough to know why I chose it, and too short to call it a habit.
+
+# What I use it for
+
+Obsidian holds the things I want to think about again.
+
+- **Daily notes.** Tasks carried over from yesterday, today's tasks, and the scribbles worth keeping from my paper diary.
+- **Study notes.** One folder per subject, one topic per note, with a table that shows which lessons are done.
+- **Book notes.** A few ideas in my own words, and where I might use them.
+- **Meetings and people.** Each person is a note. Open it, and the backlinks show every meeting that mentions them.
+- **Side projects.** A status, a next step, and links to everything around them.
+
+The tables come from Bases, which is built in. A base is a live view of my notes. I write the note once, and the table updates itself.
+
+# What I don't use it for
+
+This list did more for me than any plugin.
+
+| Job                                  | Where it lives         | Why not Obsidian                                        |
+| :----------------------------------- | :--------------------- | :------------------------------------------------------ |
+| Rough notes during the day           | Paper                  | A pen is faster, and it has no settings                 |
+| Time and reminders                   | Google Calendar        | A note doesn't ring                                     |
+| Money and anything with numbers      | Google Sheets          | Sums belong in a spreadsheet                            |
+| Status of work projects              | Excel                  | One row per project is enough there                     |
+| Confidential work data and passwords | Nowhere near the vault | The vault syncs to GitHub, and I found no built-in lock |
+
+When each tool has one job, I don't have to decide where something goes.
+
+# What else I could have picked
+
+I had three conditions. The files had to be mine, in a format that outlives the app. They had to work with Git. And I had to be able to change the tool when it annoyed me.
+
+**Notion** is the one most people would suggest. It is better than Obsidian at working with other people, and its databases are excellent. But the notes live in Notion's cloud. Offline, you [download pages one by one](https://www.notion.com/help/use-pages-offline), and a database brings only the first 50 rows of its first view. For a shared team space I would pick it. For my own thinking, I want a folder.
+
+**A plain Markdown editor**, such as Typora or VS Code, passes all three conditions. I asked myself whether I was using Obsidian as nothing more than that. What a plain editor doesn't give me out of the box is the layer on top: backlinks, a graph, and tables built from my notes.
+
+**Logseq** came closest.
+
+# Obsidian and Logseq, side by side
+
+Both are built around linked notes, both have a graph and plugins, and both keep your data on your own machine. This is how they compare as of December 2026.
+
+|                     | Obsidian                                                       | Logseq                                                                                                                                         |
+| :------------------ | :------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Basic unit**      | A page                                                         | A bullet, inside an outline                                                                                                                    |
+| **Storage**         | [Plain Markdown files](https://obsidian.md/help/data-storage)  | Markdown in the original version, a [SQLite database](https://github.com/logseq/docs/blob/master/db-version.md) in the new one                 |
+| **Source code**     | Closed                                                         | [Open source](https://github.com/logseq/logseq)                                                                                                |
+| **Price**           | [Free](https://obsidian.md/pricing), also for work             | Free                                                                                                                                           |
+| **Paid sync**       | \$4 a month, billed yearly                                     | [For sponsors](https://github.com/logseq/docs/blob/master/db-version.md#sync), from \$5 a month, or host it yourself                           |
+| **Phone**           | Official Android and iOS apps                                  | [Less polished](https://itsfoss.com/comparison/obsidian-vs-logseq/), with the new version focused on iOS first                                 |
+| **Plugins**         | One of the largest collections                                 | A smaller one, with flashcards and PDF notes built in                                                                                          |
+| **State right now** | Stable                                                         | [New version in beta](https://github.com/logseq/logseq), with a warning that data loss is possible                                             |
+
+Logseq wins on openness, and that matters to me as a developer. If you think in bullet points, it may suit you better too.
+
+Two things decided it for me. I write in pages, not bullets. And Logseq is moving its new version from files to a database, while Obsidian's files are the reason I came. A Markdown file shows me exactly what changed in a Git diff. A database file doesn't.
+
+# The plugins that stayed
+
+I went from 11 plugins to 2, and then slowly to 13. The second climb was different. Each one had to fix something that kept bothering me.
+
+| What bothered me                         | What fixed it                                                                                    |
+| :--------------------------------------- | :----------------------------------------------------------------------------------------------- |
+| Losing work, or not knowing what changed | Git                                                                                              |
+| Getting to a day quickly                 | Calendar                                                                                         |
+| Reaching for the mouse                   | Sidebar Keyboard Navigation, and Sidebar Focus Toggle, a small custom plugin made for this vault |
+| Notes opening in the wrong place         | Open Tab Settings                                                                                |
+| Numbering headings by hand               | Number Headings                                                                                  |
+| Typing symbols and arrows                | Substitutions                                                                                    |
+| Opening CSV files                        | Tablite                                                                                          |
+| Linking people                           | At People                                                                                        |
+| Asking questions about my own notes      | Copilot, running Claude Code                                                                     |
+| Sketching an idea                        | Excalidraw                                                                                       |
+| Putting notes online                     | Quartz Syncer                                                                                    |
+| Opening interactive HTML pages           | An HTML plugin                                                                                   |
+
+Obsidian's own Vim mode is on, so I write the way I do in Neovim. Templates, Bases and Canvas are built in. I would learn those three before installing anything.
+
+# A vault that behaves like a codebase
+
+This is where Obsidian stopped feeling like a notes app to me. A vault is a folder of text files, and I already know what to do with one of those.
+
+![How the vault, GitHub, Claude Code and Vercel connect](/diary/blogs/how-i-ended-up-with-my-obsidian/how-it-connects.svg)
+
+**GitHub** holds the whole vault in one private repository, settings included. I get history, a backup, and a way to undo a bad evening. Bigger changes arrive as pull requests, so I read them before they touch my notes.
+
+**Claude Code** works on the same files. It keeps the bases and CSS in order, cleans up rough notes, and drafts lessons that I then work through. A `CLAUDE.md` file in the vault tells it how I write and where things go, the same way it would in a code project. Its notes stay in their own folder. My daily note is mine.
+
+**Vercel** serves the part I want to share. I mark a note with `publish: true`, and it ends up on [obsidian.gopalverma.com](https://obsidian.gopalverma.com).
+
+One lesson came the hard way. I tracked every file, including two shortcuts that pointed to a folder on my Mac. My phone couldn't create them, and every pull failed until I took them out. Sync your settings, but never sync something that exists on only one machine.
+
+# When I'm at my computer
+
+I open today's note with `Cmd+Shift+D` and move around with the keyboard. If I need help with a note, `Ctrl+K` opens Claude Code in the right sidebar, next to what I'm writing. It can read the vault, so I don't paste anything into a chat window.
+
+For a bigger job, such as reorganising a folder, I describe it in the Claude app. It works in the vault folder on my Mac, and I watch the files change in Obsidian.
+
+# When I'm away from it
+
+My phone does two different jobs.
+
+**Reading and small edits** happen in Obsidian on Android. The vault is a Git clone, and I pull before I read. I should be honest about this part: the Git plugin's own page calls mobile support [very unstable](https://github.com/Vinzent03/obsidian-git#mobile-support-experimental), and I have fought a screen full of merge conflicts to confirm it.
+
+**Everything else** happens by message. I open the Claude app and type what I need, or say it out loud. I can send a photo of a notebook page and get it back as a structured note.
+
+What happens next depends on my Mac. If it is awake, the change goes straight into the vault. If it isn't, the change goes to GitHub as a pull request. I read it on my phone, merge it, and pull.
+
+![How a message from my phone reaches the vault](/diary/blogs/how-i-ended-up-with-my-obsidian/phone-to-vault.svg)
+
+|             | At my computer             | On my phone                       |
+| :---------- | :------------------------- | :-------------------------------- |
+| **Write**   | Obsidian, with Vim keys    | Obsidian for small edits          |
+| **Ask**     | Claude Code in the sidebar | The Claude app, by text or voice  |
+| **Capture** | A template                 | A photo of the page               |
+| **Save**    | Commit and sync            | Merge the pull request, then pull |
+
+The laptop can stay closed, and the notes still move.
+
+# The aftertaste
+
+**Setting it up** was exciting first and exhausting soon after. On the first day I wrote that it felt "calm and personal, not like another app that holds my data". Two days later I was overwhelmed by it. Both were true. Obsidian lets you change everything, and changing things feels a lot like working.
+
+**Using it** is quieter. The useful moments are small. A person's note lists every meeting that mentions them. One word in search brings back a page from my notebook.
+
+What bothers me is the gap between the two. I have many more lessons in the vault than I have finished. The tool can hold my notes. It can't do the thinking, and no plugin will fix that.
+
+# Who I'd suggest it to
+
+- **Developers.** You already know Markdown, Git and folders. Most of the learning curve is gone before you start.
+- **People who learn across subjects.** Links pay off when one topic keeps leading to another.
+- **People who want to keep notes for years.** If Obsidian disappeared tomorrow, I would still have a folder I can open anywhere.
+- **Keyboard people.** Nearly everything can have a hotkey.
+
+# Who I wouldn't
+
+- **Teams that write together.** Use Notion or Google Docs. Obsidian is at its best with one person.
+- **People who want it ready on day one.** An empty vault is really empty. Apple Notes or Google Keep will serve you sooner.
+- **People who live on their phone.** The app is good, but free sync through Git is not. Pay for Obsidian Sync, or choose something else.
+- **People who love tweaking more than writing.** I say this with affection, because I'm one of them. If you go ahead, set a limit first. Mine is that a plugin must solve a problem I've had more than once.
+
+# Where I ended up
+
+I came looking for a second brain. What I have is a folder that I own, with a good app on top, a history behind it, and an assistant that knows the rules of the house. That is less magical than what I had imagined, and more useful.
+
+If you want to try it, start with one folder and three templates. Add the first plugin when something has annoyed you twice.
+
+I also built my own version of Obsidian Publish, so some of these notes are now a website. I wrote down how it works, what I compared, and what to watch out for: [Publishing My Obsidian Notes with Quartz 5](https://gopalverma.com/diary/notes/publish-obsidian-with-quartz).
