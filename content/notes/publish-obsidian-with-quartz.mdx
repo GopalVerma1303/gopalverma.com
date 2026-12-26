@@ -1,0 +1,166 @@
+---
+title: "Publishing My Obsidian Notes with Quartz 5"
+summary: "Why I built obsidian.gopalverma.com instead of paying for Obsidian Publish, the other options out there, and how Quartz 5, Quartz Syncer and Vercel turn my notes into a website."
+publishedAt: 2026-12-26
+subject: "Web Development"
+duration: 8min
+---
+
+I take notes in [Obsidian](https://obsidian.md/), and some of them are worth sharing. They now live at [obsidian.gopalverma.com](https://obsidian.gopalverma.com), a free, self-hosted stand-in for Obsidian Publish, built with [Quartz 5](https://quartz.jzhao.xyz).
+
+![A book note on obsidian.gopalverma.com, with the file explorer on the left and the graph on the right](/diary/notes/publish-obsidian-with-quartz/site.webp)
+
+# Why Not Just Copy Notes into This Website?
+
+This website is built with Next.js and MDX, and each post is written for it. Obsidian notes are different. They use `[[wikilinks]]`, callouts, embeds, tags and properties, and much of their value is in how they link to each other. Plain MDX understands none of that, so every note would need converting by hand, and again after every edit.
+
+I needed something that:
+
+- Reads Obsidian's own Markdown, with no conversion
+- Publishes only the notes I pick, from inside Obsidian
+- Keeps the graph, backlinks, search and link previews
+- Runs on my own domain, for free
+- Can be made to look like my vault
+
+# The Options
+
+Prices and features are as of December 2026.
+
+| Option | Cost | What you get | The catch |
+|--------|------|--------------|-----------|
+| [Obsidian Publish](https://obsidian.md/publish) | \$8 per site a month billed yearly, \$10 billed monthly | The official service: no setup, graph, search, passwords, custom domain | A recurring cost, and plugins that render code blocks, like Dataview, don't work by default |
+| [Digital Garden](https://github.com/oleeskild/obsidian-digital-garden) | Free | A plugin that publishes to your GitHub repo, hosted on Vercel or Netlify, with graph, search and Obsidian themes | Updating the template replaces its layout files, along with any changes you made to them |
+| [Flowershow](https://flowershow.app/pricing) | Free plan, or Premium from \$3 a month billed yearly | Hosted, with sync from Obsidian or GitHub | Custom domain and full-text search need Premium |
+| [Webpage HTML Export](https://github.com/KosmosisDire/obsidian-webpage-export) | Free | Exports a vault as HTML that looks like Obsidian, with search and graph | It only makes the files; hosting them is up to you |
+| [Enveloppe](https://github.com/Enveloppe/obsidian-enveloppe) with Hugo, Jekyll or MkDocs | Free | Converts notes and pushes them to GitHub for any site generator | You put together the graph, backlinks and previews yourself |
+| [Quartz 5](https://quartz.jzhao.xyz) | Free | A site generator made for linked notes, with plugins and full access to the code | You run and update it yourself |
+
+# Why Quartz 5
+
+**Obsidian Publish** is the easiest choice, and the right one if you never want to touch a terminal. It costs \$96 a year for one site, though, and I already have a domain and a Vercel account.
+
+**Digital Garden** is the closest competitor, so it deserves a proper comparison.
+
+## Quartz 5 vs Digital Garden
+
+They have a lot in common. Both are free and open source, publish only the notes you mark, and can deploy to Vercel. Both handle wikilinks, callouts, embeds, Mermaid, maths, Canvas, Bases and Excalidraw, and both have search, a graph, backlinks, link previews, plugins and Obsidian themes.
+
+**What Digital Garden does better** is convenience. One plugin covers everything: publishing, Dataview queries, themes and site settings all live inside Obsidian, and a button opens a pull request when the site template has an update. Quartz on its own is a command-line tool configured in YAML.
+
+[Quartz Syncer](https://github.com/saberzero1/quartz-syncer) closes much of that gap. It publishes from inside Obsidian, on desktop or mobile, with no terminal, and turns Dataview queries into plain content on the way. It was even built on top of Digital Garden at first. You still set up and customise the site in code, though.
+
+**What Quartz 5 does better** is the website itself:
+
+| | Quartz 5 | Digital Garden |
+|---|----------|----------------|
+| **Page layout** | Page frames: a different layout for each type of page, chosen in the config | One note template, with slots for plugins and your own components |
+| **Updates** | A Git merge that keeps your changes and shows conflicts | A pull request that replaces the template's files, including any you edited |
+| **Moving between notes** | Fetches linked notes ahead of time and opens them without a full reload | A normal page load |
+| **Social previews** | An image made for every page | Tags you add yourself |
+| **Password-protected notes** | A built-in plugin encrypts the page | Not built in |
+| **Tags** | A page for every tag | Clicking a tag opens a search |
+| **Extras** | Reader mode, short links and citations, as plugins | PlantUML diagrams and note icons |
+
+**For me, the first two rows matter most.** My notes site looks like the Obsidian app, which meant replacing the whole page and not just restyling it. In Quartz, that is a new frame in its own file, plus a few small edits to existing ones, and an upgrade merges around it. In Digital Garden, I would be editing the note template, and every template update would propose putting the original back.
+
+So the trade is convenience for control, and with Quartz Syncer I give up very little convenience.
+
+# How It Works
+
+```txt
+Obsidian vault
+   |   add "publish: true" to a note, then publish with Quartz Syncer
+   v
+GitHub repo (content/)
+   |   every push to main starts a deploy
+   v
+Vercel runs "npx quartz build"
+   |
+   v
+obsidian.gopalverma.com (static files)
+```
+
+## 1. Pick a note
+
+A note is offered for publishing only when its properties say so:
+
+```yaml
+---
+publish: true
+tags:
+  - book
+---
+```
+
+## 2. Publish from Obsidian
+
+The [Quartz Syncer](https://github.com/saberzero1/quartz-syncer) plugin compares the vault with the site, shows what changed, and commits the notes to the repo. It needs the repo, the branch, the content folder and a GitHub token that can write to that repo.
+
+## 3. Configure Quartz
+
+The configuration is a list of plugins with their options and positions. This is a shortened version of mine:
+
+```yaml
+configuration:
+  pageTitle: Gopal's Obsidian Publications
+  baseUrl: obsidian.gopalverma.com
+plugins:
+  - source: "@quartz-community/obsidian-flavored-markdown"
+    enabled: true
+    order: 40
+  - source: "@quartz-themes/core"
+    enabled: true
+    options:
+      theme: Things
+      snippets:
+        - ./snippets/clean-tables.css
+        - ./snippets/h2-line.css
+  - source: "@quartz-community/backlinks"
+    enabled: true
+    layout:
+      position: right
+      priority: 50
+```
+
+## 4. Deploy on Vercel
+
+The build settings live in `vercel.json`, so there is nothing to fill in on the dashboard:
+
+```json
+{
+  "framework": null,
+  "installCommand": "npm ci",
+  "buildCommand": "(git fetch --unshallow || true) && npx quartz plugin install && npx quartz build",
+  "outputDirectory": "public",
+  "cleanUrls": true
+}
+```
+
+The `git fetch --unshallow` part is there because Vercel clones only recent history, and Quartz uses the Git history to date notes that have no date of their own.
+
+# Making It Look Like Obsidian
+
+The default Quartz layout is a clean blog-like page. I wanted the site to feel like opening my vault, so I wrote a custom page frame that follows the desktop app:
+
+- **Left:** the file explorer and search
+- **Middle:** tabs, back and forward arrows, a reading view and a status bar
+- **Right:** the outline, graph and backlinks, one pane at a time
+
+It comes to roughly 2,300 lines across the frame, its styles, the tab and sidebar behaviour, and a graph I wrote to match Obsidian's own.
+
+# What to Watch Out For
+
+- **`publish: true` is checked by Quartz Syncer, not by the build.** A note copied into `content/` by hand goes live without it, unless you turn on the `explicit-publish` plugin.
+- **Every file in `content/` is published,** including images and PDFs that no note links to.
+- **Drafts and passwords protect the website, not the repo.** The note and its password are still plain text in Git, so think twice before making the repo public.
+- **`npx quartz sync` can be risky next to Quartz Syncer.** With `--no-pull` it force-pushes, which can erase notes published from Obsidian. I use plain `git pull` and `git push`.
+- **Updates are my job.** Quartz upgrades are merged by hand, and the more I customise, the more conflicts I can expect.
+
+# Which One Should You Pick?
+
+- **No setup, and paying is fine:** Obsidian Publish
+- **Free, quick to set up, and managed from inside Obsidian:** Digital Garden
+- **You already have a Hugo, Jekyll or MkDocs site:** Enveloppe
+- **Free, fast to browse, and yours to shape:** Quartz 5
+
+You can see the result at [obsidian.gopalverma.com](https://obsidian.gopalverma.com). The [Meditations](https://obsidian.gopalverma.com/book-notes/meditations) note is a good place to start.
