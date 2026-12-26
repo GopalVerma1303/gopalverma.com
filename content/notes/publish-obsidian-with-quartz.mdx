@@ -3,7 +3,7 @@ title: "Publishing My Obsidian Notes with Quartz 5"
 summary: "Why I built obsidian.gopalverma.com instead of paying for Obsidian Publish, the other options out there, and how Quartz 5, Quartz Syncer and Vercel turn my notes into a website."
 publishedAt: 2026-12-26
 subject: "Web Development"
-duration: 7min
+duration: 8min
 ---
 
 I take notes in [Obsidian](https://obsidian.md/), and some of them are worth sharing. They now live at [obsidian.gopalverma.com](https://obsidian.gopalverma.com), a free, self-hosted stand-in for Obsidian Publish, built with [Quartz 5](https://quartz.jzhao.xyz).
@@ -29,7 +29,7 @@ Prices and features are as of December 2026.
 | Option | Cost | What you get | The catch |
 |--------|------|--------------|-----------|
 | [Obsidian Publish](https://obsidian.md/publish) | \$8 per site a month billed yearly, \$10 billed monthly | The official service: no setup, graph, search, passwords, custom domain | A recurring cost, and plugins that render code blocks, like Dataview, don't work by default |
-| [Digital Garden](https://github.com/oleeskild/obsidian-digital-garden) | Free | A plugin that publishes to your GitHub repo, hosted on Vercel or Netlify, with graph, search and Obsidian themes | You maintain the site yourself |
+| [Digital Garden](https://github.com/oleeskild/obsidian-digital-garden) | Free | A plugin that publishes to your GitHub repo, hosted on Vercel or Netlify, with graph, search and Obsidian themes | Updating the template replaces its layout files, along with any changes you made to them |
 | [Flowershow](https://flowershow.app/pricing) | Free plan, or Premium from \$3 a month billed yearly | Hosted, with sync from Obsidian or GitHub | Custom domain and full-text search need Premium |
 | [Webpage HTML Export](https://github.com/KosmosisDire/obsidian-webpage-export) | Free | Exports a vault as HTML that looks like Obsidian, with search and graph | It only makes the files; hosting them is up to you |
 | [Enveloppe](https://github.com/Enveloppe/obsidian-enveloppe) with Hugo, Jekyll or MkDocs | Free | Converts notes and pushes them to GitHub for any site generator | You put together the graph, backlinks and previews yourself |
@@ -39,12 +39,27 @@ Prices and features are as of December 2026.
 
 **Obsidian Publish** is the easiest choice, and the right one if you never want to touch a terminal. It costs \$96 a year for one site, though, and I already have a domain and a Vercel account.
 
-**Digital Garden** comes closest among the free options, and would have done most of the job. **Quartz** suited this project for four reasons:
+**Digital Garden** is the closest competitor, so it deserves a proper comparison.
 
-1. **It reads Obsidian's Markdown.** Wikilinks, callouts, embeds, block references, Mermaid, maths, Canvas, Bases and Excalidraw all work through plugins.
-2. **Features are plugins in one YAML file.** In version 5, each one can be switched on, off or moved in `quartz.config.yaml`.
-3. **It can use Obsidian themes.** My site loads the same Things theme and CSS snippets as my vault.
-4. **The layout is code I can change.** Version 5 has page frames, so I could replace the whole page layout without rewriting the generator.
+## Quartz 5 vs Digital Garden
+
+They have a lot in common. Both are free and open source, publish only the notes you mark, and can deploy to Vercel. Both handle wikilinks, callouts, embeds, Mermaid, maths, Canvas, Bases and Excalidraw, and both have search, a graph, backlinks, link previews, plugins and Obsidian themes. Quartz Syncer, the plugin I publish with, was even [built on top of Digital Garden](https://github.com/saberzero1/quartz-syncer#readme) at first.
+
+The differences are in how the site itself is built:
+
+| | Quartz 5 | Digital Garden |
+|---|----------|----------------|
+| **Page layout** | Page frames: add your own and choose it in the config | One note template, with slots for plugins and your own components |
+| **Updates** | A Git merge that keeps your changes and shows conflicts | A pull request that replaces the template's files with the latest version |
+| **Tags** | A page for every tag | Clicking a tag opens a search |
+| **Moving between notes** | Loads the next note without a full page reload | A normal page load |
+| **Link previews on social media** | An image made for every page | Tags you add yourself |
+| **Password-protected notes** | A plugin encrypts the page | Not built in |
+| **Setup** | A site generator, plus a separate plugin to publish | One plugin and a deploy button, or managed hosting on Forestry.md |
+
+**The first two rows decided it.** I wanted the site to look like the Obsidian app, which means replacing the whole page and not just restyling it. In Quartz, that is a new frame in its own file, plus a few small edits to existing ones, and an upgrade merges around it. In Digital Garden, I would be editing the note template, and every template update would propose putting the original back.
+
+**Digital Garden is still the better pick** if you want to be online quickly, are happy with its layout, or use PlantUML diagrams, which it supports out of the box.
 
 # How It Works
 
@@ -140,7 +155,7 @@ It comes to roughly 2,300 lines across the frame, its styles, the tab and sideba
 # Which One Should You Pick?
 
 - **No setup, and paying is fine:** Obsidian Publish
-- **Free, and close to ready-made:** Digital Garden
+- **Free, quick to set up, and you like its layout:** Digital Garden
 - **You already have a Hugo, Jekyll or MkDocs site:** Enveloppe
 - **Free, and you want to shape every part of it:** Quartz 5
 
