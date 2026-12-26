@@ -43,23 +43,27 @@ Prices and features are as of December 2026.
 
 ## Quartz 5 vs Digital Garden
 
-They have a lot in common. Both are free and open source, publish only the notes you mark, and can deploy to Vercel. Both handle wikilinks, callouts, embeds, Mermaid, maths, Canvas, Bases and Excalidraw, and both have search, a graph, backlinks, link previews, plugins and Obsidian themes. Quartz Syncer, the plugin I publish with, was even [built on top of Digital Garden](https://github.com/saberzero1/quartz-syncer#readme) at first.
+They have a lot in common. Both are free and open source, publish only the notes you mark, and can deploy to Vercel. Both handle wikilinks, callouts, embeds, Mermaid, maths, Canvas, Bases and Excalidraw, and both have search, a graph, backlinks, link previews, plugins and Obsidian themes.
 
-The differences are in how the site itself is built:
+**What Digital Garden does better** is convenience. One plugin covers everything: publishing, Dataview queries, themes and site settings all live inside Obsidian, and a button opens a pull request when the site template has an update. Quartz on its own is a command-line tool configured in YAML.
+
+[Quartz Syncer](https://github.com/saberzero1/quartz-syncer) closes much of that gap. It publishes from inside Obsidian, on desktop or mobile, with no terminal, and turns Dataview queries into plain content on the way. It was even built on top of Digital Garden at first. You still set up and customise the site in code, though.
+
+**What Quartz 5 does better** is the website itself:
 
 | | Quartz 5 | Digital Garden |
 |---|----------|----------------|
-| **Page layout** | Page frames: add your own and choose it in the config | One note template, with slots for plugins and your own components |
-| **Updates** | A Git merge that keeps your changes and shows conflicts | A pull request that replaces the template's files with the latest version |
+| **Page layout** | Page frames: a different layout for each type of page, chosen in the config | One note template, with slots for plugins and your own components |
+| **Updates** | A Git merge that keeps your changes and shows conflicts | A pull request that replaces the template's files, including any you edited |
+| **Moving between notes** | Fetches linked notes ahead of time and opens them without a full reload | A normal page load |
+| **Social previews** | An image made for every page | Tags you add yourself |
+| **Password-protected notes** | A built-in plugin encrypts the page | Not built in |
 | **Tags** | A page for every tag | Clicking a tag opens a search |
-| **Moving between notes** | Loads the next note without a full page reload | A normal page load |
-| **Link previews on social media** | An image made for every page | Tags you add yourself |
-| **Password-protected notes** | A plugin encrypts the page | Not built in |
-| **Setup** | A site generator, plus a separate plugin to publish | One plugin and a deploy button, or managed hosting on Forestry.md |
+| **Extras** | Reader mode, short links and citations, as plugins | PlantUML diagrams and note icons |
 
-**The first two rows decided it.** I wanted the site to look like the Obsidian app, which means replacing the whole page and not just restyling it. In Quartz, that is a new frame in its own file, plus a few small edits to existing ones, and an upgrade merges around it. In Digital Garden, I would be editing the note template, and every template update would propose putting the original back.
+**For me, the first two rows matter most.** My notes site looks like the Obsidian app, which meant replacing the whole page and not just restyling it. In Quartz, that is a new frame in its own file, plus a few small edits to existing ones, and an upgrade merges around it. In Digital Garden, I would be editing the note template, and every template update would propose putting the original back.
 
-**Digital Garden is still the better pick** if you want to be online quickly, are happy with its layout, or use PlantUML diagrams, which it supports out of the box.
+So the trade is convenience for control, and with Quartz Syncer I give up very little convenience.
 
 # How It Works
 
@@ -155,8 +159,8 @@ It comes to roughly 2,300 lines across the frame, its styles, the tab and sideba
 # Which One Should You Pick?
 
 - **No setup, and paying is fine:** Obsidian Publish
-- **Free, quick to set up, and you like its layout:** Digital Garden
+- **Free, quick to set up, and managed from inside Obsidian:** Digital Garden
 - **You already have a Hugo, Jekyll or MkDocs site:** Enveloppe
-- **Free, and you want to shape every part of it:** Quartz 5
+- **Free, fast to browse, and yours to shape:** Quartz 5
 
 You can see the result at [obsidian.gopalverma.com](https://obsidian.gopalverma.com). The [Meditations](https://obsidian.gopalverma.com/book-notes/meditations) note is a good place to start.
