@@ -39,7 +39,7 @@ const NOTEBOOK_MARKDOWN_CLASSES = cn(
   "[&_ol]:my-6 [&_ol]:ml-6 [&_ol]:list-decimal",
   "[&_li]:text-muted-foreground [&_li:not(:first-child)]:mt-3",
   "[&_blockquote]:mt-6 [&_blockquote]:border-l-4 [&_blockquote]:pl-6 [&_blockquote>*]:text-muted-foreground/60",
-  "[&_img]:rounded-md [&_img]:border",
+  "[&_img]:rounded-md",
   "[&_hr]:my-8 [&_hr]:h-px [&_hr]:w-[50px] [&_hr]:mx-auto [&_hr]:border-0 [&_hr]:bg-border",
   "[&_table]:my-6 [&_table]:w-full [&_table]:border-collapse",
   "[&_tr]:m-0 [&_tr]:border-b last:[&_tr]:border-none [&_tr]:p-0",
@@ -150,7 +150,7 @@ function NotebookOutputView({ output }: { output: RenderedNotebookOutput }) {
         )}
 
       {output.imageData && output.imageMime && (
-        <div className="rounded-lg border border-[#e5e5e5] bg-white p-4 flex justify-center overflow-x-auto [color-scheme:light]">
+        <div className="rounded-lg bg-white p-4 flex justify-center overflow-x-auto [color-scheme:light]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={`data:${output.imageMime};base64,${output.imageData}`}
@@ -164,7 +164,7 @@ function NotebookOutputView({ output }: { output: RenderedNotebookOutput }) {
 
       {output.svg && (
         <div
-          className="rounded-lg border border-[#e5e5e5] bg-white p-4 flex justify-center overflow-x-auto text-[#050505] [color-scheme:light]"
+          className="rounded-lg bg-white p-4 flex justify-center overflow-x-auto text-[#050505] [color-scheme:light]"
           dangerouslySetInnerHTML={{ __html: output.svg }}
         />
       )}

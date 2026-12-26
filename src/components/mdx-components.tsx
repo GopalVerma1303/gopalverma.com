@@ -217,7 +217,7 @@ const components = {
     <span className="my-12 block">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        className={cn("mx-auto rounded-md border", className)}
+        className={cn("mx-auto rounded-md", className)}
         alt={alt}
         loading="lazy"
         decoding="async"

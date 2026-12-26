@@ -248,7 +248,7 @@ All 4 fonts use `subsets: ["latin"]` and `display: "swap"`. `<body>` applies:
 - `br`: `my-6`
 - `ul` / `ol`: `my-6 ml-6 list-disc` / `list-decimal`; `li`: `text-muted-foreground [&:not(:first-child)]:mt-3`
 - `blockquote`: `mt-6 border-l-4 pl-6 [&>*]:text-muted-foreground/60`
-- `img`: `rounded-md border` (`loading="lazy" decoding="async"`)
+- `img`: `rounded-md`, no border (`loading="lazy" decoding="async"`)
 - `hr`: `my-8 h-px w-[50px] mx-auto border-0 bg-border` (`50px × 1px` centered divider)
 - `pre`: wrapper `relative group mb-4 mt-6`; `<pre>` `overflow-x-auto rounded-lg border py-4 px-0 dark:bg-[#121212] bg-[#FAFBFB]`
 - `table`: wrapper `my-6 w-full overflow-y-auto`; `th`: `px-4 py-2 border-b text-sm text-foreground text-left font-bold`; `td`: `px-4 py-2 text-left text-sm text-muted-foreground`; `tr`: `m-0 border-b last:border-none p-0`
