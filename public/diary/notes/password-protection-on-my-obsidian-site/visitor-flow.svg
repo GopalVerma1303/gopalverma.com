@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 590" width="640" height="590" role="img" aria-labelledby="t d" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="t">What happens when a visitor opens a locked note</title>
+<desc id="d">The visitor opens the link, the browser receives the locked page, and the visitor types a password. If it is right, the note appears. If not, they try again.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#767676"/></marker></defs>
+<rect x="170" y="12" width="300" height="64" rx="8" fill="#767676" fill-opacity="0.06" stroke="#767676" stroke-width="1.5"/><text x="320.0" y="50.0" fill="#767676" font-size="18" font-weight="600" text-anchor="middle">Visitor opens the link</text>
+<path d="M320 76V108" fill="none" stroke="#767676" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="170" y="112" width="300" height="76" rx="8" fill="#767676" fill-opacity="0.06" stroke="#767676" stroke-width="1.5"/><text x="320.0" y="145.0" fill="#767676" font-size="18" font-weight="600" text-anchor="middle">Browser gets the locked page</text><text x="320.0" y="167.0" fill="#767676" font-size="15" font-weight="400" text-anchor="middle">with a password box</text>
+<path d="M320 188V220" fill="none" stroke="#767676" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="170" y="224" width="300" height="76" rx="8" fill="#767676" fill-opacity="0.12" stroke="#767676" stroke-width="2.5"/><text x="320.0" y="257.0" fill="#767676" font-size="18" font-weight="600" text-anchor="middle">Visitor types the password</text><text x="320.0" y="279.0" fill="#767676" font-size="15" font-weight="400" text-anchor="middle">it never leaves the browser</text>
+<path d="M320 300V332" fill="none" stroke="#767676" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M320 336L450 392L320 448L190 392Z" fill="#767676" fill-opacity=".06" stroke="#767676" stroke-width="1.5" stroke-linejoin="round"/><text x="320" y="387" fill="#767676" font-size="16" font-weight="600" text-anchor="middle">Does it unlock</text><text x="320" y="409" fill="#767676" font-size="16" font-weight="600" text-anchor="middle">the page?</text>
+<path d="M450 392H560V262H474" fill="none" stroke="#767676" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="505" y="382" fill="#767676" font-size="16" font-weight="600" text-anchor="middle">No</text>
+<text x="570" y="340" fill="#767676" font-size="15" font-weight="400" text-anchor="start">try</text>
+<text x="570" y="360" fill="#767676" font-size="15" font-weight="400" text-anchor="start">again</text>
+<path d="M320 448V490" fill="none" stroke="#767676" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="334" y="474" fill="#767676" font-size="16" font-weight="600" text-anchor="start">Yes</text>
+<rect x="130" y="494" width="380" height="84" rx="8" fill="#767676" fill-opacity="0.06" stroke="#767676" stroke-width="1.5"/><text x="320.0" y="531.0" fill="#767676" font-size="18" font-weight="600" text-anchor="middle">The note appears</text><text x="320.0" y="553.0" fill="#767676" font-size="15" font-weight="400" text-anchor="middle">the password is remembered for this tab</text>
+</svg>
