@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 732" width="640" height="732" role="img" aria-labelledby="t d" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="t">Which Quartz privacy switch to use</title>
+<desc id="d">If a leak would really hurt, don't publish. If anyone can read it, use publish: true, with unlisted: true to keep it out of listings. If it can be listed, add a password. If it should be listed after unlocking, use password and unlisted: true. Otherwise use password and stealth: true.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#767676"/></marker></defs>
+<path d="M150 12L286 74L150 136L14 74Z" fill="#767676" fill-opacity=".06" stroke="#767676" stroke-width="1.5" stroke-linejoin="round"/><text x="150" y="69" fill="#767676" font-size="16" font-weight="600" text-anchor="middle">Would a leak</text><text x="150" y="91" fill="#767676" font-size="16" font-weight="600" text-anchor="middle">really hurt?</text>
+<path d="M286 74H344" fill="none" stroke="#767676" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="312" y="64" fill="#767676" font-size="16" font-weight="600" text-anchor="middle">Yes</text>
+<rect x="348" y="30" width="280" height="88" rx="8" fill="#767676" fill-opacity="0.06" stroke="#767676" stroke-width="1.5"/><text x="488.0" y="69.0" fill="#767676" font-size="18" font-weight="600" text-anchor="middle">Don't publish it</text><text x="488.0" y="91.0" fill="#767676" font-size="15" font-weight="400" text-anchor="middle">no switch is enough</text>
+<path d="M150 136V164" fill="none" stroke="#767676" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="164" y="156" fill="#767676" font-size="16" font-weight="600" text-anchor="start">No</text>
+<path d="M150 168L286 230L150 292L14 230Z" fill="#767676" fill-opacity=".06" stroke="#767676" stroke-width="1.5" stroke-linejoin="round"/><text x="150" y="225" fill="#767676" font-size="16" font-weight="600" text-anchor="middle">Can anyone</text><text x="150" y="247" fill="#767676" font-size="16" font-weight="600" text-anchor="middle">read it?</text>
+<path d="M286 230H344" fill="none" stroke="#767676" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="312" y="220" fill="#767676" font-size="16" font-weight="600" text-anchor="middle">Yes</text>
+<rect x="348" y="186" width="280" height="88" rx="8" fill="#767676" fill-opacity="0.06" stroke="#767676" stroke-width="1.5"/><text x="488.0" y="214.0" fill="#767676" font-size="18" font-weight="600" text-anchor="middle">publish: true</text><text x="488.0" y="236.0" fill="#767676" font-size="15" font-weight="400" text-anchor="middle">add unlisted: true to keep</text><text x="488.0" y="258.0" fill="#767676" font-size="15" font-weight="400" text-anchor="middle">it out of the listings</text>
+<path d="M150 292V320" fill="none" stroke="#767676" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="164" y="312" fill="#767676" font-size="16" font-weight="600" text-anchor="start">No</text>
+<path d="M150 324L286 386L150 448L14 386Z" fill="#767676" fill-opacity=".06" stroke="#767676" stroke-width="1.5" stroke-linejoin="round"/><text x="150" y="381" fill="#767676" font-size="16" font-weight="600" text-anchor="middle">Can it show in</text><text x="150" y="403" fill="#767676" font-size="16" font-weight="600" text-anchor="middle">the explorer?</text>
+<path d="M286 386H344" fill="none" stroke="#767676" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="312" y="376" fill="#767676" font-size="16" font-weight="600" text-anchor="middle">Yes</text>
+<rect x="348" y="342" width="280" height="88" rx="8" fill="#767676" fill-opacity="0.06" stroke="#767676" stroke-width="1.5"/><text x="488.0" y="381.0" fill="#767676" font-size="18" font-weight="600" text-anchor="middle">password</text><text x="488.0" y="403.0" fill="#767676" font-size="15" font-weight="400" text-anchor="middle">locked, but listed</text>
+<path d="M150 448V476" fill="none" stroke="#767676" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="164" y="468" fill="#767676" font-size="16" font-weight="600" text-anchor="start">No</text>
+<path d="M150 480L286 542L150 604L14 542Z" fill="#767676" fill-opacity=".06" stroke="#767676" stroke-width="1.5" stroke-linejoin="round"/><text x="150" y="537" fill="#767676" font-size="16" font-weight="600" text-anchor="middle">List it after</text><text x="150" y="559" fill="#767676" font-size="16" font-weight="600" text-anchor="middle">unlocking?</text>
+<path d="M286 542H344" fill="none" stroke="#767676" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="312" y="532" fill="#767676" font-size="16" font-weight="600" text-anchor="middle">Yes</text>
+<rect x="348" y="498" width="280" height="88" rx="8" fill="#767676" fill-opacity="0.06" stroke="#767676" stroke-width="1.5"/><text x="488.0" y="537.0" fill="#767676" font-size="18" font-weight="600" text-anchor="middle">password + unlisted: true</text><text x="488.0" y="559.0" fill="#767676" font-size="15" font-weight="400" text-anchor="middle">locked and hidden</text>
+<path d="M150 604V640" fill="none" stroke="#767676" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="164" y="626" fill="#767676" font-size="16" font-weight="600" text-anchor="start">No</text>
+<rect x="12" y="644" width="276" height="76" rx="8" fill="#767676" fill-opacity="0.06" stroke="#767676" stroke-width="1.5"/><text x="150.0" y="677.0" fill="#767676" font-size="18" font-weight="600" text-anchor="middle">password + stealth: true</text><text x="150.0" y="699.0" fill="#767676" font-size="15" font-weight="400" text-anchor="middle">locked, never listed</text>
+</svg>
