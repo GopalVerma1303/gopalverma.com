@@ -1,0 +1,231 @@
+---
+title: "What to Do When Claude Runs Out"
+summary: "Claude Code stops when its usage limit is reached, usually in the middle of something. The options that keep me on Claude, three free tools that can take over, and how to set up one folder so that all of them follow the same rules."
+publishedAt: 2026-12-29
+subject: "AI Workflow"
+duration: 9min
+---
+
+Claude Code never runs out at a good time. It stops in the middle of a job, with half the files changed.
+
+I wanted a backup for those hours: something free that works on local files, runs on a Mac, and follows the rules I already wrote for Claude.
+
+My pick is **OpenCode**. This note covers why, what else I compared, and the setup that lets me switch without starting over.
+
+One warning first. Free plans change quickly. Everything here was checked on 28 December 2026, and I link the page behind each claim so you can check it again.
+
+# First, Do You Need a Backup?
+
+Four questions settle it. Start at the top and stop at the first "yes".
+
+![A decision chart: wait for the reset, buy usage credits, use a local model, use Antigravity, or use OpenCode](/diary/notes/what-to-do-when-claude-runs-out/which-backup.svg)
+
+The first two answers keep you on Claude:
+
+- **Wait.** Session limits reset [every five hours](https://support.claude.com/en/articles/8324991-about-claude-s-pro-plan-usage), and weekly limits once a week. `/usage` in Claude Code shows where you stand.
+- **Look for a free reset.** Anthropic sometimes gives eligible plans a one-time [limit reset](https://support.claude.com/en/articles/17007452-what-is-a-limit-reset). If you have one, it is on claude.ai under Settings > Usage, not in the terminal.
+- **Pay for the overflow.** [Usage credits](https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans) let a paid plan continue at standard API rates. Set the monthly spend limit before you turn it on.
+
+If the job is small and urgent, credits may cost less than the time it takes to switch tools. For everything else, there is a backup.
+
+# The Free Tools, Side by Side
+
+| | OpenCode | Google Antigravity | OpenAI Codex |
+|---|----------|--------------------|--------------|
+| **What it is** | Open-source terminal app, with a desktop app in beta | Desktop app, CLI and a separate IDE | Desktop app, CLI and IDE extension |
+| **Account** | [Not needed](https://opencode.ai) for the free models | Google account | ChatGPT account |
+| **Free models** | [About ten](https://opencode.ai/docs/zen), and the list keeps changing | [Gemini Hydrogen and Helium](https://antigravity.google/docs/plans) | [GPT-6 Luna](https://learn.chatgpt.com/docs/pricing), in the desktop app |
+| **Free limit** | Daily, size not published | Weekly, size not published | Not published |
+| **Your own API key** | Yes, many providers | [Gemini keys only](https://antigravity.google/docs/gemini-api), in the app and CLI | Yes, OpenAI's |
+| **Offline models** | Yes, through Ollama | No | Yes, in the CLI |
+| **Best at** | Files, notes, terminal work | Web apps it can open and test in a browser | Small coding tasks |
+
+**Antigravity** does something the other two don't put first: it can drive a browser and check its own work on the page. For a web app, I would try it before OpenCode. What holds it back as a backup is the weekly limit. If I use it up on Monday, it is gone for the week, and the free plan can't buy more.
+
+**Codex** is the closest relative of Claude Code. But OpenAI calls the free plan ["limited trial access"](https://chatgpt.com/codex/pricing/), and its price page promises free users only the desktop app. The CLI [has worked on a free account](https://bigideasdb.com/is-codex-free) for others. I wouldn't plan around it.
+
+**OpenCode** wins for me because it is the easiest to pick up in a hurry. There is no account to create, the limit is counted by the day, and it reads Claude's files without any setup.
+
+If you were thinking of **Gemini CLI**, Google [stopped serving it](https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals) for personal accounts in June 2026. Antigravity took its place.
+
+# Installing OpenCode
+
+```bash
+brew install anomalyco/tap/opencode-v2
+```
+
+The `-v2` matters. The older `anomalyco/tap/opencode` still installs version 1, and [version 1 no longer supports the free models](https://github.com/anomalyco/opencode/issues/59387). If you have it, remove it first with `brew uninstall opencode`.
+
+Then open it inside the folder you want to work on:
+
+```bash
+cd ~/my-vault
+opencode
+```
+
+Inside it, `/models` lists what you can use. `opencode models` prints the same kind of list in the terminal. These are the free ones it showed on 28 December 2026:
+
+```text
+opencode/big-pickle
+opencode/deepseek-v4.1-flash-free
+opencode/flint-v1.1-free
+opencode/hy4-flash-free
+opencode/iceman-free
+opencode/mimo-v2.6-flash-free
+opencode/muse-ember-1.1-free
+opencode/nemotron-3.5-lightning-free
+opencode/nemotron-3.5-super-vl-free
+opencode/subq-savant-1.4-free
+```
+
+There are two modes to know:
+
+- **Plan** reads and suggests, and doesn't edit your files.
+- **Build** makes the changes. It is the default, and it edits without asking.
+
+With a model I don't know well, I'd start in Plan.
+
+# Pick the Model by What It Keeps
+
+This is easy to miss. "Free" models don't all treat your files the same way. From [OpenCode's own list](https://opencode.ai/docs/zen):
+
+| Free model | Context | What happens to your data |
+|------------|---------|---------------------------|
+| Hy4.1 Flash | 1M tokens | Not kept, not used for training |
+| DeepSeek V4.1 Flash | 200K tokens | Not kept, not used for training |
+| Muse Ember 1.1 | 1M tokens | Kept for 30 days, not used for training |
+| Big Pickle | 200K tokens | May be used to improve the model |
+| Nemotron 3.5 Super VL | 1M tokens | Trial use only. "Do not submit personal or confidential data" |
+
+For notes, that leaves the first two. For a public repository, any of them will do.
+
+Antigravity needs the same care. Its [terms](https://antigravity.google/terms) say people at Google may review what you send, and that it is used to improve their products unless you change the setting.
+
+# One Set of Rules for Every Tool
+
+A backup is only useful if it already knows how I work. The rules and skills should live in one place, and each tool should find them there.
+
+![AGENTS.md reaches OpenCode, Codex and Antigravity directly, and Claude Code through a one-line CLAUDE.md. The skills folder reaches Claude Code and OpenCode directly, and Codex and Antigravity through a link](/diary/notes/what-to-do-when-claude-runs-out/one-set-of-files.svg)
+
+## The rules
+
+`AGENTS.md` is the name most tools agree on. Move the rules there, and leave one line in `CLAUDE.md`:
+
+```bash
+mv CLAUDE.md AGENTS.md
+echo "@AGENTS.md" > CLAUDE.md
+```
+
+The `@` makes Claude Code [import the other file](https://code.claude.com/docs/en/memory). Recent versions can also read `AGENTS.md` with no `CLAUDE.md` at all, but the import works in the sessions where that isn't available.
+
+You'll often see a symlink suggested here. I avoid it for a folder that syncs. Two shortcuts in my own vault once broke every pull on my phone, because Android couldn't create them. A one-line text file works everywhere.
+
+## The skills
+
+Keep them in `.claude/skills`. Claude Code and [OpenCode](https://opencode.ai/v2/docs/skills/) both look there.
+
+[Codex](https://learn.chatgpt.com/docs/build-skills) and [Antigravity](https://antigravity.google/docs/customization-discovery) look in `.agents/skills` instead. If you use one of them, a link is the simplest way, kept out of Git so that it stays on one machine:
+
+```bash
+mkdir -p .agents
+ln -s ../.claude/skills .agents/skills
+echo ".agents/skills" >> .gitignore
+```
+
+Codex says it follows links. Antigravity's page doesn't mention them, so check that your skills show up.
+
+One more thing helps smaller models: an example. "Use the standard properties" is enough for Claude. A free model does better with the exact block to copy.
+
+# Your Blocked Folders Don't Come Along
+
+The rules carry over. **The permissions don't.**
+
+I had Claude test this with OpenCode 2.6.7 in a sample folder. A private folder blocked in Claude's `.claude/settings.json` was wide open to OpenCode. It needs its own block, in `opencode.json`:
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permissions": [
+    { "action": "read", "resource": "Private/*", "effect": "deny" },
+    { "action": "grep", "resource": "*", "effect": "ask" },
+    { "action": "shell", "resource": "*", "effect": "ask" }
+  ]
+}
+```
+
+The last two lines matter as much as the first. With only the `read` rule, a search across the folder still returned the private text. Now OpenCode asks before it searches or runs a command.
+
+It is still a habit, not a lock. Anything that would really hurt to leak shouldn't be in the folder at all.
+
+# Switching in the Middle of a Job
+
+Once the limit hits, I can't ask Claude what it was doing. So the handover has to exist before that. For any job longer than a few minutes, I'd ask for this at the start:
+
+```text
+Keep a file called HANDOFF.md up to date as you work:
+the goal, what is done, what is next, and the files you changed.
+Update it after every step.
+```
+
+Then the switch is short:
+
+1. Look at `git diff`, and commit what is good.
+2. Open OpenCode in the same folder, in Plan mode.
+3. Type: `Read HANDOFF.md and tell me the next step. Don't edit anything yet.`
+4. If the answer makes sense, switch to Build.
+
+The commit is important. OpenCode has an `/undo` that puts files back, but [only inside a Git repository](https://opencode.ai/docs/snapshots). It skips ignored files and new files over 2 MB, and it can't reverse what a shell command did.
+
+# What to Give the Backup
+
+I wouldn't hand it everything. A free model is good at work that is dull and easy to check:
+
+- **Properties and tags.** Make the dates, names and tags match across a folder.
+- **Links and attachments.** List broken links and images that no note uses.
+- **Tables and bases.** Fix an Obsidian `.base` file that doesn't show the right notes.
+- **Small code fixes.** One file, with a test that says whether it worked.
+
+Try it on two files first, read the diff, then let it do the rest. Design decisions, long refactors and anything I can't check quickly can wait for Claude.
+
+# When You're Offline, or It's Private
+
+A local model has no limit and sends nothing out. [Ollama](https://docs.ollama.com/integrations/opencode) can start OpenCode with one:
+
+```bash
+ollama launch opencode
+```
+
+It can also run [Claude Code itself](https://docs.ollama.com/integrations/claude-code) on a local model, with `ollama launch claude`. You keep the tool you know, and only the model changes.
+
+There are two catches. Choose a local model, because Ollama also offers cloud ones, and those do leave your machine. And coding tools need a [context of at least 64,000 tokens](https://docs.ollama.com/context-length), while Ollama starts at 4,000 on machines with less than 24 GB of graphics memory. A larger context needs more memory, so an ordinary laptop will be slow, or won't manage it.
+
+# Before the Next Limit
+
+This takes about ten minutes, and it is much easier to do while Claude still works:
+
+1. Install OpenCode v2, and open it once.
+2. Move your rules to `AGENTS.md`, and leave the one-line `CLAUDE.md`.
+3. Block your private folders in `opencode.json`, and test it with a harmless file.
+4. Choose a free model that doesn't keep your data.
+5. Ask for a `HANDOFF.md` on the next long job.
+
+Claude is still where I'd do the hard thinking. The backup is there so that a limit costs me a few minutes, and not the evening.
+
+# References
+
+**My other posts**
+
+- [How I Ended Up With My Obsidian](https://gopalverma.com/diary/blogs/how-i-ended-up-with-my-obsidian)
+
+**Limits and plans**
+
+- [Claude usage credits](https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans)
+- [OpenCode models and data policy](https://opencode.ai/docs/zen)
+- [Antigravity plans](https://antigravity.google/docs/plans)
+- [Codex pricing](https://learn.chatgpt.com/docs/pricing)
+
+**Setup**
+
+- [Claude Code: CLAUDE.md and AGENTS.md](https://code.claude.com/docs/en/memory)
+- [OpenCode instructions](https://opencode.ai/docs/instructions), [skills](https://opencode.ai/v2/docs/skills/) and [permissions](https://opencode.ai/v2/docs/permissions/)
+- [Antigravity: where it looks for rules and skills](https://antigravity.google/docs/customization-discovery)

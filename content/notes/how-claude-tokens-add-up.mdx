@@ -1,0 +1,163 @@
+---
+title: "How Claude Tokens Add Up, and How to Spend Fewer"
+summary: "The same question can cost 15 times more after a long break. How Claude's token costs work from first principles, what splitting a chat really saves, and the habits worth keeping."
+publishedAt: 2026-12-29
+subject: "AI Workflow"
+duration: 8min
+---
+
+Ask Claude a short question in a long chat. Go away for a few hours, come back, and ask another one just like it. The second can cost about 15 times more.
+
+Nothing about the question changed. So I asked Claude to explain the cost from first principles. What does a token cost, why does a long chat eat so many, and which habits really save something?
+
+This note is what I took from the answer. Two warnings first. It is reasoning from published prices, not a report of measured results. And I found no official formula for how a Pro plan counts tokens, so I use Anthropic's [API prices](https://platform.claude.com/docs/en/about-claude/pricing) as a guide. The proportions are useful. The exact numbers on your plan may differ.
+
+# What You Pay For on Pro
+
+Pro is [\$20 a month, or \$200 for a year](https://claude.com/pricing). For that you get one allowance, and [chat, Claude Code, Claude Desktop and Claude Duet all draw from it](https://support.claude.com/en/articles/11647753). It has two limits:
+
+- **The session limit** starts with your first message and resets five hours later.
+- **The weekly limit** resets at a fixed time each week.
+
+So saving tokens doesn't make the bill smaller. It gets you more work before you hit the wall. The bill only grows if you turn on usage credits, which carry on past the limit at API rates.
+
+# Claude Forgets Everything, Every Time
+
+One fact explains almost all of this. **The model has no memory between requests.** To answer your tenth message, it has to be sent the first nine again, along with its instructions and any files it has read.
+
+Tools add to this. When Claude reads a file or runs a command, the result goes back as a new request, with the whole conversation attached. One message from you can become twenty requests.
+
+What saves us is the **cache**. Anthropic's servers keep recently read text ready, and charge much less to read it again. That gives four prices:
+
+| December 2026, per million tokens | Opus 5.6 | Sonnet 5.6 | Haiku 5.5 | Compared with new input |
+|---|---|---|---|---|
+| Old text, read again from the cache | \$0.20 | \$0.10 | \$0.01 | 0.05 times (Haiku 0.1) |
+| New text | \$4 | \$2 | \$0.10 | 1 |
+| New text, saved to the one-hour cache | \$8 | \$4 | \$0.20 | 2 times |
+| What Claude writes, thinking included | \$20 | \$10 | \$0.50 | 5 times |
+
+Haiku's prices are for prompts up to 100,000 tokens. Above that, they are five times higher.
+
+Put together, the cost of a task is a sum over its requests:
+
+$$
+\text{Cost} = \sum_{\text{requests}} \left( 0.05\,R + 2\,N + 5\,O \right) \times P
+$$
+
+$R$ is the old text read again, $N$ is the new text, $O$ is what Claude writes, and $P$ is the model's price for new input. Every habit below makes one of these smaller.
+
+# The Expensive Pause
+
+Say a chat holds 100,000 tokens. You add 2,000 more, and Claude writes 1,000 back. The price depends on whether the cache is still there.
+
+![The same question costs about \$0.06 while the cache is warm and \$0.84 after it expires](/diary/notes/how-claude-tokens-add-up/warm-or-cold.svg)
+
+| | Old text | New text | Answer | Total, in units of new input |
+|---|---|---|---|---|
+| Cache still warm | 100,000 × 0.05 = 5,000 | 2,000 × 2 = 4,000 | 1,000 × 5 = 5,000 | 14,000 |
+| Cache expired | 100,000 × 2 = 200,000 | 4,000 | 5,000 | 209,000 |
+
+**The same question costs about 15 times more after a long break.** The extra is all old text, being loaded again from the start.
+
+In Claude Code on a subscription, the main conversation's cache [lasts one hour](https://code.claude.com/docs/en/prompt-caching) after the last request. Subagents get five minutes by default. For ordinary chat, Anthropic says only that caches expire after inactivity.
+
+# Does Splitting a Chat Really Save Much?
+
+"Start a new chat" is the most common advice, so here are the numbers. Suppose each message adds 2,000 tokens, and there are 40 messages to send.
+
+![Tokens read per message: one chat of 40 messages climbs to 80,000, while four chats of 10 never pass 20,000](/diary/notes/how-claude-tokens-add-up/one-chat-or-four.svg)
+
+In one chat, message 40 reads everything before it. The total comes to 1,640,000 tokens. Four chats of ten read 440,000, which is **73% fewer**.
+
+That number is true, and a little misleading. Most of those tokens are cheap cache reads. With a warm cache, and before counting the answers, the four chats cost only about 25% less.
+
+The larger savings come from two other places:
+
+- **After a break.** Coming back cold to an 80,000-token chat means paying to load all of it again. A 20,000-token chat costs a quarter of that.
+- **During tool use.** Twenty requests in a warm 100,000-token session cost about \$0.40 on Opus in re-reading alone. In a 10,000-token session, about \$0.04.
+
+So the length of a chat matters most when you leave and return, or when Claude has a lot of steps to take. A new chat isn't free either, because it loads its instructions again. Splitting one small task into five chats can cost more than it saves.
+
+# The Habits, in Order
+
+Start from the top. The first ones cost nothing.
+
+## 1. One task, one chat
+
+When the topic changes, the old conversation is only weight. In Claude Code, `/clear` starts again with an empty context, and the old conversation is still there under `/resume`.
+
+## 2. Say everything in the first message
+
+The goal, the exact file, the limits and the length of the answer. Each thing left out becomes another round. "Add input validation to the login function in `auth.ts`" lets Claude open one file. "Improve this codebase" makes it read many.
+
+If a message in chat was wrong, edit it instead of adding a correction below. The bad turn then drops out of the conversation.
+
+## 3. Finish before the break, or compact
+
+If you must stop in the middle of a long Claude Code session, run `/compact` **before** you leave. It replaces the conversation with a summary, and while the cache is warm, making that summary is cheap. Run it after the break, and it first has to read everything at full price.
+
+## 4. Use the smaller model first
+
+Sonnet costs half as much as Opus for every kind of token. On shorter prompts, Haiku costs a twentieth of Sonnet for new text and for answers.
+
+| Job | Where to start |
+|---|---|
+| A quick lookup, or a simple edit | Haiku |
+| Formatting, a summary, a small and clear code change | Sonnet, low or medium effort |
+| A hard concept, a stubborn bug, a design decision | Opus, medium or high effort |
+
+Cheaper isn't always cheaper, though. Three failed tries on Sonnet cost more than one good answer from Opus of the same length. If the answer is weak, move up in a new chat instead of asking again.
+
+Choose the model at the start. Each model has its own cache, so switching halfway makes the new one read the whole session from zero. Effort is more forgiving: on the newest models, Claude Code can change it in the middle and keep the cache.
+
+## 5. Ask for less writing
+
+What Claude writes is the heaviest kind of token, and its hidden thinking counts too. So set a length, ask for one section to be changed instead of the whole document, and choose a lower effort for simple work.
+
+For data, ask for code and a summary. A script can go through a million rows while Claude reads only the ten lines it prints.
+
+## 6. Carry less into the room
+
+- **Web pages and PDFs.** An average page is [about 2,500 tokens, and a research paper can be 125,000](https://platform.claude.com/docs/en/about-claude/pricing). Name the pages you need.
+- **`CLAUDE.md`.** It loads in every session. The [documentation](https://code.claude.com/docs/en/costs) suggests staying under 200 lines and moving long procedures into skills.
+- **Connectors.** Turn off the ones you don't use. The saving is small, because Claude Code loads only their tool names at first.
+
+# Four Commands Worth Remembering
+
+Claude Code has a long list of commands. These four do most of the work:
+
+| Command | What it does | When to use it |
+|---|---|---|
+| `/clear` | Starts a new conversation | Between unrelated tasks |
+| `/compact` | Replaces the conversation with a summary | Before a break, in the middle of a task |
+| `/context` | Shows what is filling the session | When a session feels heavy |
+| `/usage` | Shows the plan limits and what used them | Once a week, with `w` for the last 7 days |
+
+`/usage` is the one to run first. It names the biggest causes and suggests a fix for each. It only knows about Claude Code on that computer, so for the full picture, look at Settings › Usage in the Claude app.
+
+# When Not to Bother
+
+- **You never reach the limit.** Then there is nothing to save.
+- **The answer matters more than the allowance.** A wrong answer that you act on costs more than any token.
+- **The saving makes you worse at the work.** Your time is the expensive thing. Don't spend ten minutes of it trimming a prompt.
+
+# Where to Start
+
+Run `/usage`, find the kind of work that takes the most, and change one thing there. For example, do the next piece of it in a new session, on Sonnet at low effort, with the whole request in the first message. Compare the tokens and the quality with last time before you change anything else.
+
+If you want only one habit from all this, take the first. One task, one chat. Claude forgets everything between requests anyway. The trick is to give it less to be reminded of.
+
+# References
+
+**Anthropic**
+
+- [API pricing](https://platform.claude.com/docs/en/about-claude/pricing), including cache prices
+- [Claude plans](https://claude.com/pricing)
+- [How usage and length limits work](https://support.claude.com/en/articles/11647753)
+- [Usage limit best practices](https://support.claude.com/en/articles/9797557)
+
+**Claude Code documentation**
+
+- [How prompt caching works](https://code.claude.com/docs/en/prompt-caching)
+- [Managing costs](https://code.claude.com/docs/en/costs)
+- [Commands](https://code.claude.com/docs/en/commands)

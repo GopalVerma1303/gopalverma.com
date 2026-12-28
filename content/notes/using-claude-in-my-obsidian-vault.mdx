@@ -1,0 +1,223 @@
+---
+title: "Using Claude in My Obsidian Vault Without Wasting Tokens"
+summary: "Where the tokens go when Claude Code works on a notes vault, and the setup I planned to spend fewer: shorter lessons, instructions that load only when needed, blocked folders, and jobs that need no Claude."
+publishedAt: 2026-12-29
+subject: "AI Workflow"
+duration: 8min
+---
+
+An Obsidian vault can hold hundreds of notes. To write one study lesson, Claude needs one of them.
+
+That gap is what this note is about. I use Claude Code on the vault for lessons, reviews and cleanups, and I wanted to spend fewer tokens without getting less done. So I asked Claude where the tokens would go. File names, folders and sizes were enough to answer that. It didn't have to open a single note.
+
+One warning first. This is the setup I planned, and I haven't run all of it yet. The numbers below come from a made-up course, not from my vault, and they assume 4 bytes per token.
+
+# Where the Tokens Go
+
+The usual advice is to trim `CLAUDE.md`. Mine is already short, so the saving had to come from somewhere else.
+
+| Where to look | What it usually means |
+|---------------|-----------------------|
+| `CLAUDE.md` | If it is already a page or less, cutting it further saves almost nothing |
+| Drawings | An Excalidraw file is mostly drawing data. It takes many tokens to read and helps Claude very little |
+| Finished lessons | Compare their sizes. If some are twice as long as others, ask whether they teach twice as much |
+| Lessons not written yet | The biggest cost, because Claude has to write every one |
+
+The last row is the one that matters. On [Anthropic's price list](https://platform.claude.com/docs/en/about-claude/pricing) a token Claude writes costs five times as much as one it reads.
+
+# Write Less, Not Worse
+
+There are two ways to shrink that bill. Make each lesson shorter, and don't generate the ones I should be doing myself.
+
+Take an example course with 100 lessons left to write. Say half of them are practice: exercises, labs and projects. Reading a generated answer on those days would teach me less than trying. That leaves 50 theory lessons.
+
+![Output tokens for an example course: about 700,000 at full length, 300,000 if shorter, and 150,000 for the theory lessons only](/diary/notes/using-claude-in-my-obsidian-vault/lesson-cost.svg)
+
+In this example, that is about 79% less writing. It counts only the finished text. Thinking, source pages and re-reading come on top.
+
+A shorter lesson is only a saving if I still learn from it, so I set a test before starting:
+
+| Check | The short version passes if |
+|-------|-----------------------------|
+| Explain the idea a day later, without the note | I can do it in 3 lines |
+| Practice questions | At least 2 of 3 are right |
+| Extra questions I had to ask in chat | No more than 2 |
+
+If it fails, I'll raise the limit from 12 KB to 18 KB before I blame the model.
+
+# Load Only What the Job Needs
+
+Everything in `CLAUDE.md` is loaded in every session, even when I only want a typo fixed. Claude Code has better places for the rest.
+
+![What Claude Code loads: CLAUDE.md when a session starts, the study rule when it opens a study note, the lesson skill when I type its command, and nothing from a blocked folder](/diary/notes/using-claude-in-my-obsidian-vault/what-loads-when.svg)
+
+```text
+obsidian-vault/
+  CLAUDE.md                          every session
+  .claude/
+    settings.json                    blocked folders
+    rules/study-notes.md             when a study note is opened
+    skills/study-module/SKILL.md     when I type /study-module
+```
+
+Obsidian may not show the `.claude` folder, because its name starts with a dot. I'd create these files in an editor.
+
+## The rules for every session
+
+These are the lines that matter most in `CLAUDE.md`:
+
+```text
+- Open only the files I name. If a name is unclear, list the file names
+  in that folder. Never search the whole vault.
+- Plain Markdown only. No HTML, drawings or images unless I ask.
+- Never rename or move files. Tell me, and I will do it in Obsidian.
+- After an edit, reply with the file name and at most 3 lines.
+```
+
+The second line earns its place. The same lesson as an animated HTML page can be several times larger than as a note.
+
+The third is about safety. Obsidian can update the links when a note is renamed. A rename from outside can break them.
+
+## The rule for study notes
+
+`.claude/rules/study-notes.md` loads only when Claude works on a matching file:
+
+```text
+---
+paths:
+  - "Study Notes/**/*.md"
+---
+- Keep the properties at the top of the note unchanged.
+- Edit the named section only. Don't rewrite the full lesson.
+- Maths: show each step and say why it is allowed.
+```
+
+## The lesson skill
+
+A [skill](https://code.claude.com/docs/en/skills) is a set of instructions with a command. This one is shortened:
+
+```text
+---
+name: study-module
+description: Write one study lesson in an existing note.
+argument-hint: "[course] [lesson number] [pages or source]"
+disable-model-invocation: true
+model: sonnet
+effort: medium
+---
+Write the lesson for: $ARGUMENTS
+
+1. Find the note by its lesson number. Read that note only.
+2. Read only the source pages given.
+3. Write: where this fits, the intuition, a small example with numbers,
+   the formula step by step, code of 25 lines at most, and 3 practice
+   questions with hidden answers.
+4. Limit: 12 KB. For a proof-heavy topic, 18 KB.
+5. Run the code and check every number with it.
+```
+
+`disable-model-invocation: true` keeps the skill out of the context until I type its command. `model` and `effort` pick a cheaper setting for this job without changing my default.
+
+Then a lesson is one line:
+
+```text
+/study-module Statistics 12, chapter 3, pages attached
+```
+
+# Block What Claude Shouldn't Read
+
+Claude Code can read any file in the vault unless I say otherwise. Some folders are private, and some are only noise. `.claude/settings.json` handles both:
+
+```json
+{
+  "permissions": {
+    "deny": [
+      "Read(/Private/**)",
+      "Read(/.obsidian/plugins/**)",
+      "Read(/**/*.excalidraw.md)",
+      "Read(/Study Notes/**/*.html)"
+    ],
+    "ask": ["Read(/Archive/**)"]
+  }
+}
+```
+
+The folder names are examples. `Private` stands in for whatever you'd rather keep to yourself. The `/` at the start means the vault folder, not the root of the disk. `ask` makes Claude check with me each time, which suits folders it rarely needs.
+
+To test it, put a harmless file in a blocked folder, start a new session and ask Claude to read it. It should be refused.
+
+This is a strong habit, not a lock. The [documentation](https://code.claude.com/docs/en/permissions) says so: a search over a whole folder, or a script that opens files itself, can still reach a blocked file. **Passwords and confidential work don't belong in the vault at all.** Deleting them later isn't enough either, because Git keeps the old versions.
+
+# Jobs That Need No Claude
+
+The cheapest token is the one I don't use. Obsidian already does these:
+
+| Job | What does it |
+|-----|--------------|
+| Find a note or a phrase | Search, or the quick switcher |
+| List notes by date, status or folder | A base |
+| Start a daily, meeting or book note | A template |
+| Rename or move a note | Obsidian, so the links can follow |
+| Undo a bad edit | Git history |
+
+# Small Prompts That Set a Limit
+
+For everything else, I name the files and say how long the answer should be.
+
+**On a practice day**, hints instead of answers:
+
+```text
+Open "Lesson 12" only. Don't solve anything.
+Give me one hint for each question, 20 words each.
+```
+
+**At the end of the week**, seven short notes instead of the whole vault:
+
+```text
+Read this week's seven daily notes only.
+Return: 3 things finished, 2 things stuck, 1 thing to do next week.
+Maximum 10 lines, in chat. Don't edit any file.
+```
+
+**For the same fix in many notes**, a script instead of many edits:
+
+```text
+Write a script that adds property X to every note in this folder.
+Try it on 2 notes and show me the difference.
+After I approve, run it on the rest and print only the number changed.
+```
+
+Claude reads two notes, and the script changes all of them.
+
+One more habit: a new session for each job. Claude Code sends the conversation again with every request, so an old session makes even a small question cost more.
+
+# How I'll Know It Works
+
+- `/context` shows what is filling the session.
+- `/usage` shows the tokens used in it. Pressing `w` there shows the last 7 days.
+- A base sorted by file size shows any lesson that has grown far past 12 KB.
+
+I'll change one thing at a time, starting with the blocked folders, then one short lesson next to a long one on the same topic.
+
+# If You Want to Try It
+
+1. Block the folders Claude should never open, and test it with a harmless file.
+2. Look at your file sizes. Find what Claude writes most, and shorten that first.
+3. Keep `CLAUDE.md` short, and move each long job into a skill.
+4. Let Obsidian find, list and rename.
+
+The settings help. But most of the saving comes from asking for less, and from doing the practice myself.
+
+# References
+
+**My other posts**
+
+- [How I Ended Up With My Obsidian](/diary/blogs/how-i-ended-up-with-my-obsidian): the vault behind this note
+- [Publishing My Obsidian Notes with Quartz 5](/diary/notes/publish-obsidian-with-quartz)
+
+**Claude Code documentation**
+
+- [Permissions](https://code.claude.com/docs/en/permissions)
+- [Skills](https://code.claude.com/docs/en/skills)
+- [CLAUDE.md, rules and memory](https://code.claude.com/docs/en/memory)
+- [Managing costs](https://code.claude.com/docs/en/costs)
