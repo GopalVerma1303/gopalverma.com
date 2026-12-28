@@ -1,0 +1,219 @@
+---
+title: "A Good Prompt Leaves Less to Guess"
+summary: "I asked Claude to teach me prompt engineering from first principles. What I took from it: a model fills every gap you leave with its most likely guess, so a good prompt is mostly the few facts that would change the answer. Six lines to write, one round of questions, and what to do when the reply misses."
+publishedAt: 2026-12-29
+subject: "AI Workflow"
+duration: 9min
+---
+
+Ask an AI for "a note on inflation" and you will get one. It will be correct, tidy, and written for nobody in particular.
+
+The model isn't being lazy. I never said who the note was for, what it was for, how deep to go, what it should look like or how long it should be. That is five open choices, and it had to make all five for me.
+
+I asked Claude to teach me prompt engineering, and to start from how the model works instead of from a list of tricks. This is what I kept. I'm early in using it, so read it as a method I find convincing, not as years of results.
+
+# Every Gap Becomes a Guess
+
+Say each of those five choices has three reasonable options. That makes 3 × 3 × 3 × 3 × 3 = 243 different notes, and all of them are fair answers to what I typed.
+
+Now I add three short facts: who will read it, what they will use it for, and the format. Two choices stay open, so 3 × 3 = 9 notes are left.
+
+![243 possible notes when nothing is stated, 81 once the reader is known, 27 with the purpose, and 9 with the format](/diary/notes/a-good-prompt-leaves-less-to-guess/fewer-guesses.svg)
+
+The real numbers are nothing this neat. The shape is the point. Three phrases removed 234 of the 243 possibilities, which is why a prompt can be short and still be exact.
+
+A few other facts about the model explain most of the advice I've seen:
+
+- **It sees only the text it is given.** Your message, the chat so far, attached files, saved memory. What is in your head doesn't count.
+- **It writes what is likely.** A common question in vague words gets a common answer.
+- **It copies patterns.** One good example says more than "professional" or "detailed" ever will.
+- **Everything in the chat competes for attention.** Extra text can pull the answer off course.
+- **It can be wrong and sound sure.** No prompt removes that.
+
+# Six Lines Before You Type
+
+Write for a skilled stranger: someone good at the work who knows nothing about you. Anthropic's guide has [the same test](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices). Show your prompt to a colleague with little context, and if they would be confused, Claude will be too.
+
+Here is a made-up example, a composting guide for an apartment building, in six parts:
+
+| Part | Ask yourself | Weak | Strong |
+|------|--------------|------|--------|
+| Goal | What should exist at the end? | Write about composting | A one-page guide to starting a shared compost bin |
+| Use | What will I do with it? | *(missing)* | It goes on the notice board next to the bin |
+| Reader | Who reads it, and what do they know? | *(missing)* | Residents who have never composted |
+| Facts | What is true here, but not for everyone? | We have a bin | One 200-litre bin, 40 flats, emptied every Sunday |
+| Limits | What must or must not happen? | Keep it simple | No cooked food in the bin, because it attracts rats |
+| Done | How will I judge it? | Make it good | Someone can read it in a minute and know what goes in |
+
+"Done" is the easiest one to skip, and it is where the picture in your head finally gets written down.
+
+Put together, the strong column is still a short message:
+
+```text
+Write a one-page guide to starting a shared compost bin.
+It goes on the notice board next to the bin, for residents who have never composted.
+We have one 200-litre bin for 40 flats, emptied every Sunday.
+No cooked food in the bin, because it attracts rats.
+Someone should be able to read it in a minute and know what goes in.
+```
+
+"Write about composting" leaves the model to invent the reader, the bin and the rule about cooked food. This version leaves it very little to invent.
+
+## What to leave out
+
+More context isn't always better. For each fact, I ask one question: **if this changed, would the right answer change?** If not, it goes.
+
+- **Keep** your level, what you already tried, the exact error or text, the deadline, and decisions already made.
+- **Drop** the history that led nowhere, repeated points, and a whole file when one part matters.
+- **Give the reason behind a rule.** "Avoid jargon, because the readers are beginners" also settles cases you didn't list.
+- **Never paste** confidential work data or customer details. Made-up values with the same shape do the job.
+
+## When you can't describe it
+
+Sometimes I know what I want only when I see it. Then I ask for samples:
+
+```text
+Show me three short versions that differ in depth and tone. I will pick one.
+```
+
+Choosing is easier than describing.
+
+# Let It Ask, but Only Once
+
+The model could ask about the gaps instead of guessing. Left alone, it may ask one thing, then another, then a third. So I ask for all of it together:
+
+```text
+Before you start, check whether anything missing would change the result.
+If yes, ask me all of it in one message: at most 5 questions, most important first.
+Give 2 or 3 options for each and mark the one you would choose.
+After I reply, do not ask again. Use your best judgement, finish the work,
+and list your assumptions at the end.
+If nothing important is missing, start straight away.
+```
+
+The marked option lets me answer in seconds: "1 default, 2 B, 3 default". The list of assumptions shows me its guesses, so I can correct one line instead of the whole answer.
+
+This does more than save time. [A 2025 study of 15 models](https://arxiv.org/abs/2505.06120v1) gave them the same tasks in two ways: everything in one message, or spread over several turns. Spread out, performance fell by 39% on average. The models guessed early and then got stuck on the wrong guess.
+
+The part I found most useful is a smaller result in the same paper. When those scattered pieces were put into a single message as plain bullet points, the models kept about 95% of their original score. So the wording matters less than having everything there at the start. Those models are older than today's, so I trust the direction more than the exact numbers.
+
+For a quick fact or a small edit, skip all this and just ask.
+
+# Show the Format
+
+A blank template is clearer than any description of one:
+
+```text
+Use exactly this structure:
+
+## Decision
+[one sentence]
+
+## Options
+| Option | Cost in ₹ | Main risk |
+
+## Next step
+[one action I can do today]
+
+## Did not fit
+[anything important this template has no place for, or "Nothing"]
+```
+
+The last slot matters. Without it, a strict template can hide something important because it had nowhere to go.
+
+If the subject is new to me, I don't know which format is right. But I do know what I'll do with the answer, and that is enough for the model to choose:
+
+```text
+I am new to [subject]. I will use the answer to [use].
+First tell me in 5 lines or fewer:
+1. which formats experts use for this, and which one suits my use
+2. what a beginner usually forgets to ask for
+Then write the answer in the format you recommend.
+```
+
+Strict formats have a cost, though. [A 2024 study](https://arxiv.org/pdf/2408.02442) found that forcing answers into something like JSON made models worse at reasoning tasks, while on classification tasks it could even help. For a hard problem, I'd add: "Work out the answer first, then put it in this format."
+
+# Make It Short Without Losing Something
+
+What a length limit really costs is coverage. The model has to drop something, and it may drop the thing I needed. So I say what to keep, and ask to see what was cut:
+
+```text
+Keep the reply to [length]. Keep every number, risk and deadline. Cut background.
+End with one line on what you left out.
+```
+
+Bullets, rows or paragraphs are easier for it to follow than an exact word count.
+
+There is one exception. If the subject is new to me, I don't set a tight limit on the first answer, because I can't yet tell which missing part matters.
+
+# When the Answer Misses
+
+"Make it better" only asks for another guess. Something specific was missing, so name it and add one line:
+
+| What you see | What was missing | Add this |
+|--------------|------------------|----------|
+| Generic, could be for anyone | Facts about you | "In my case, …" |
+| Too basic or too hard | Your level | "I know X. I don't know Y." |
+| Correct, but not useful | The use | "I will use this to …" |
+| Too long | What to drop | "Keep X, cut Y, one page at most" |
+| Sounds sure, may be wrong | Evidence | "Give a source for each number, and mark what you're unsure of" |
+
+Where you add the line matters too:
+
+![What to do when a reply misses: for a small miss, reply with one line; for a wrong direction, edit the first message; after two failed fixes, start a new chat with one complete prompt](/diary/notes/a-good-prompt-leaves-less-to-guess/when-it-misses.svg)
+
+A wrong answer left in the chat keeps influencing the next one. Editing the first message, or starting again, takes it out. The authors of the 2025 study give users the same advice: put everything you've said into one message and try again in a new conversation.
+
+# The Template I'd Save
+
+```text
+# Goal
+[What should exist at the end], so that I can [use].
+
+# Reader
+[Who, what they already know, what they don't]
+
+# Facts
+- [true here, and would change the answer]
+- [what I already tried or decided]
+
+# Limits
+- Must: [...]
+- Must not: [...], because [reason]
+- Open for you to decide: [...]
+
+# Done means
+- [check 1]
+- [check 2]
+
+# Format and length
+[template, or "suggest the best format for this use"]. [Length].
+End with one line on what you left out.
+
+# Questions
+If something missing would change the result, ask me everything in one message
+first (at most 5, with your default for each). Then finish without asking again
+and list your assumptions.
+```
+
+Delete any line that wouldn't change the answer. Most prompts won't need all of it. When I'm in a hurry, this is enough:
+
+```text
+I want [result] so that I can [use].
+About me and the situation: [facts that change the answer].
+A good answer will [2 or 3 checks].
+```
+
+# What a Prompt Can't Fix
+
+- **Facts the model doesn't have.** Give it the document, or turn on web search.
+- **A question I haven't decided yet.** Then I should ask for options, not the finished work.
+- **Certainty.** For money, health, law or anything I publish, I still check the key facts at the source.
+
+I think that is why first principles were a better place to start than a list of magic phrases. A collection of ready-made prompts doesn't contain my facts, and my facts were what was missing.
+
+# References
+
+- Anthropic: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+- Laban and others, 2025: [LLMs Get Lost In Multi-Turn Conversation](https://arxiv.org/abs/2505.06120v1)
+- Tam and others, 2024: [Let Me Speak Freely?](https://arxiv.org/pdf/2408.02442)
