@@ -150,7 +150,10 @@ function NotebookOutputView({ output }: { output: RenderedNotebookOutput }) {
         )}
 
       {output.imageData && output.imageMime && (
-        <div className="rounded-lg bg-white p-4 flex justify-center overflow-x-auto [color-scheme:light]">
+        <div
+          data-white-canvas
+          className="rounded-lg bg-white p-4 flex justify-center overflow-x-auto [color-scheme:light]"
+        >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={`data:${output.imageMime};base64,${output.imageData}`}

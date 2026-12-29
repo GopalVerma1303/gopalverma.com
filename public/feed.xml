@@ -4,7 +4,7 @@
         <title>Gopal Verma</title>
         <link>https://gopalverma.com</link>
         <description>Gopal Verma's Portfolio</description>
-        <lastBuildDate>Thu, 12 Nov 2026 09:48:58 GMT</lastBuildDate>
+        <lastBuildDate>Tue, 29 Dec 2026 14:39:19 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <image>
@@ -14,6 +14,3320 @@
         </image>
         <copyright>CC BY-NC-SA 4.0 2026 © Gopal Verma</copyright>
         <atom:link href="https://gopalverma.com/feed.xml" rel="self" type="application/rss+xml"/>
+        <item>
+            <title><![CDATA[A Good Prompt Leaves Less to Guess]]></title>
+            <link>https://gopalverma.com/diary/notes/a-good-prompt-leaves-less-to-guess</link>
+            <guid>https://gopalverma.com/diary/notes/a-good-prompt-leaves-less-to-guess</guid>
+            <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[I asked Claude to teach me prompt engineering from first principles. What I took from it: a model fills every gap you leave with its most likely guess, so a good prompt is mostly the few facts that would change the answer. Six lines to write, one round of questions, and what to do when the reply misses.]]></description>
+            <content:encoded><![CDATA[<p>Ask an AI for &quot;a note on inflation&quot; and you will get one. It will be correct, tidy, and written for nobody in particular.</p>
+<p>The model isn't being lazy. I never said who the note was for, what it was for, how deep to go, what it should look like or how long it should be. That is five open choices, and it had to make all five for me.</p>
+<p>I asked Claude to teach me prompt engineering, and to start from how the model works instead of from a list of tricks. This is what I kept. I'm early in using it, so read it as a method I find convincing, not as years of results.</p>
+<h1>Every Gap Becomes a Guess</h1>
+<p>Say each of those five choices has three reasonable options. That makes 3 × 3 × 3 × 3 × 3 = 243 different notes, and all of them are fair answers to what I typed.</p>
+<p>Now I add three short facts: who will read it, what they will use it for, and the format. Two choices stay open, so 3 × 3 = 9 notes are left.</p>
+<p><img src="/diary/notes/a-good-prompt-leaves-less-to-guess/fewer-guesses.svg" alt="243 possible notes when nothing is stated, 81 once the reader is known, 27 with the purpose, and 9 with the format"></p>
+<p>The real numbers are nothing this neat. The shape is the point. Three phrases removed 234 of the 243 possibilities, which is why a prompt can be short and still be exact.</p>
+<p>A few other facts about the model explain most of the advice I've seen:</p>
+<ul>
+<li><strong>It sees only the text it is given.</strong> Your message, the chat so far, attached files, saved memory. What is in your head doesn't count.</li>
+<li><strong>It writes what is likely.</strong> A common question in vague words gets a common answer.</li>
+<li><strong>It copies patterns.</strong> One good example says more than &quot;professional&quot; or &quot;detailed&quot; ever will.</li>
+<li><strong>Everything in the chat competes for attention.</strong> Extra text can pull the answer off course.</li>
+<li><strong>It can be wrong and sound sure.</strong> No prompt removes that.</li>
+</ul>
+<h1>Six Lines Before You Type</h1>
+<p>Write for a skilled stranger: someone good at the work who knows nothing about you. Anthropic's guide has <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">the same test</a>. Show your prompt to a colleague with little context, and if they would be confused, Claude will be too.</p>
+<p>Here is a made-up example, a composting guide for an apartment building, in six parts:</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Ask yourself</th>
+<th>Weak</th>
+<th>Strong</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goal</td>
+<td>What should exist at the end?</td>
+<td>Write about composting</td>
+<td>A one-page guide to starting a shared compost bin</td>
+</tr>
+<tr>
+<td>Use</td>
+<td>What will I do with it?</td>
+<td><em>(missing)</em></td>
+<td>It goes on the notice board next to the bin</td>
+</tr>
+<tr>
+<td>Reader</td>
+<td>Who reads it, and what do they know?</td>
+<td><em>(missing)</em></td>
+<td>Residents who have never composted</td>
+</tr>
+<tr>
+<td>Facts</td>
+<td>What is true here, but not for everyone?</td>
+<td>We have a bin</td>
+<td>One 200-litre bin, 40 flats, emptied every Sunday</td>
+</tr>
+<tr>
+<td>Limits</td>
+<td>What must or must not happen?</td>
+<td>Keep it simple</td>
+<td>No cooked food in the bin, because it attracts rats</td>
+</tr>
+<tr>
+<td>Done</td>
+<td>How will I judge it?</td>
+<td>Make it good</td>
+<td>Someone can read it in a minute and know what goes in</td>
+</tr>
+</tbody>
+</table>
+<p>&quot;Done&quot; is the easiest one to skip, and it is where the picture in your head finally gets written down.</p>
+<p>Put together, the strong column is still a short message:</p>
+<pre><code class="language-text">Write a one-page guide to starting a shared compost bin.
+It goes on the notice board next to the bin, for residents who have never composted.
+We have one 200-litre bin for 40 flats, emptied every Sunday.
+No cooked food in the bin, because it attracts rats.
+Someone should be able to read it in a minute and know what goes in.
+</code></pre>
+<p>&quot;Write about composting&quot; leaves the model to invent the reader, the bin and the rule about cooked food. This version leaves it very little to invent.</p>
+<h2>What to leave out</h2>
+<p>More context isn't always better. For each fact, I ask one question: <strong>if this changed, would the right answer change?</strong> If not, it goes.</p>
+<ul>
+<li><strong>Keep</strong> your level, what you already tried, the exact error or text, the deadline, and decisions already made.</li>
+<li><strong>Drop</strong> the history that led nowhere, repeated points, and a whole file when one part matters.</li>
+<li><strong>Give the reason behind a rule.</strong> &quot;Avoid jargon, because the readers are beginners&quot; also settles cases you didn't list.</li>
+<li><strong>Never paste</strong> confidential work data or customer details. Made-up values with the same shape do the job.</li>
+</ul>
+<h2>When you can't describe it</h2>
+<p>Sometimes I know what I want only when I see it. Then I ask for samples:</p>
+<pre><code class="language-text">Show me three short versions that differ in depth and tone. I will pick one.
+</code></pre>
+<p>Choosing is easier than describing.</p>
+<h1>Let It Ask, but Only Once</h1>
+<p>The model could ask about the gaps instead of guessing. Left alone, it may ask one thing, then another, then a third. So I ask for all of it together:</p>
+<pre><code class="language-text">Before you start, check whether anything missing would change the result.
+If yes, ask me all of it in one message: at most 5 questions, most important first.
+Give 2 or 3 options for each and mark the one you would choose.
+After I reply, do not ask again. Use your best judgement, finish the work,
+and list your assumptions at the end.
+If nothing important is missing, start straight away.
+</code></pre>
+<p>The marked option lets me answer in seconds: &quot;1 default, 2 B, 3 default&quot;. The list of assumptions shows me its guesses, so I can correct one line instead of the whole answer.</p>
+<p>This does more than save time. <a href="https://arxiv.org/abs/2505.06120v1">A 2025 study of 15 models</a> gave them the same tasks in two ways: everything in one message, or spread over several turns. Spread out, performance fell by 39% on average. The models guessed early and then got stuck on the wrong guess.</p>
+<p>The part I found most useful is a smaller result in the same paper. When those scattered pieces were put into a single message as plain bullet points, the models kept about 95% of their original score. So the wording matters less than having everything there at the start. Those models are older than today's, so I trust the direction more than the exact numbers.</p>
+<p>For a quick fact or a small edit, skip all this and just ask.</p>
+<h1>Show the Format</h1>
+<p>A blank template is clearer than any description of one:</p>
+<pre><code class="language-text">Use exactly this structure:
+
+## Decision
+[one sentence]
+
+## Options
+| Option | Cost in ₹ | Main risk |
+
+## Next step
+[one action I can do today]
+
+## Did not fit
+[anything important this template has no place for, or &quot;Nothing&quot;]
+</code></pre>
+<p>The last slot matters. Without it, a strict template can hide something important because it had nowhere to go.</p>
+<p>If the subject is new to me, I don't know which format is right. But I do know what I'll do with the answer, and that is enough for the model to choose:</p>
+<pre><code class="language-text">I am new to [subject]. I will use the answer to [use].
+First tell me in 5 lines or fewer:
+1. which formats experts use for this, and which one suits my use
+2. what a beginner usually forgets to ask for
+Then write the answer in the format you recommend.
+</code></pre>
+<p>Strict formats have a cost, though. <a href="https://arxiv.org/pdf/2408.02442">A 2024 study</a> found that forcing answers into something like JSON made models worse at reasoning tasks, while on classification tasks it could even help. For a hard problem, I'd add: &quot;Work out the answer first, then put it in this format.&quot;</p>
+<h1>Make It Short Without Losing Something</h1>
+<p>What a length limit really costs is coverage. The model has to drop something, and it may drop the thing I needed. So I say what to keep, and ask to see what was cut:</p>
+<pre><code class="language-text">Keep the reply to [length]. Keep every number, risk and deadline. Cut background.
+End with one line on what you left out.
+</code></pre>
+<p>Bullets, rows or paragraphs are easier for it to follow than an exact word count.</p>
+<p>There is one exception. If the subject is new to me, I don't set a tight limit on the first answer, because I can't yet tell which missing part matters.</p>
+<h1>When the Answer Misses</h1>
+<p>&quot;Make it better&quot; only asks for another guess. Something specific was missing, so name it and add one line:</p>
+<table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>What was missing</th>
+<th>Add this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Generic, could be for anyone</td>
+<td>Facts about you</td>
+<td>&quot;In my case, …&quot;</td>
+</tr>
+<tr>
+<td>Too basic or too hard</td>
+<td>Your level</td>
+<td>&quot;I know X. I don't know Y.&quot;</td>
+</tr>
+<tr>
+<td>Correct, but not useful</td>
+<td>The use</td>
+<td>&quot;I will use this to …&quot;</td>
+</tr>
+<tr>
+<td>Too long</td>
+<td>What to drop</td>
+<td>&quot;Keep X, cut Y, one page at most&quot;</td>
+</tr>
+<tr>
+<td>Sounds sure, may be wrong</td>
+<td>Evidence</td>
+<td>&quot;Give a source for each number, and mark what you're unsure of&quot;</td>
+</tr>
+</tbody>
+</table>
+<p>Where you add the line matters too:</p>
+<p><img src="/diary/notes/a-good-prompt-leaves-less-to-guess/when-it-misses.svg" alt="What to do when a reply misses: for a small miss, reply with one line; for a wrong direction, edit the first message; after two failed fixes, start a new chat with one complete prompt"></p>
+<p>A wrong answer left in the chat keeps influencing the next one. Editing the first message, or starting again, takes it out. The authors of the 2025 study give users the same advice: put everything you've said into one message and try again in a new conversation.</p>
+<h1>The Template I'd Save</h1>
+<pre><code class="language-text"># Goal
+[What should exist at the end], so that I can [use].
+
+# Reader
+[Who, what they already know, what they don't]
+
+# Facts
+- [true here, and would change the answer]
+- [what I already tried or decided]
+
+# Limits
+- Must: [...]
+- Must not: [...], because [reason]
+- Open for you to decide: [...]
+
+# Done means
+- [check 1]
+- [check 2]
+
+# Format and length
+[template, or &quot;suggest the best format for this use&quot;]. [Length].
+End with one line on what you left out.
+
+# Questions
+If something missing would change the result, ask me everything in one message
+first (at most 5, with your default for each). Then finish without asking again
+and list your assumptions.
+</code></pre>
+<p>Delete any line that wouldn't change the answer. Most prompts won't need all of it. When I'm in a hurry, this is enough:</p>
+<pre><code class="language-text">I want [result] so that I can [use].
+About me and the situation: [facts that change the answer].
+A good answer will [2 or 3 checks].
+</code></pre>
+<h1>What a Prompt Can't Fix</h1>
+<ul>
+<li><strong>Facts the model doesn't have.</strong> Give it the document, or turn on web search.</li>
+<li><strong>A question I haven't decided yet.</strong> Then I should ask for options, not the finished work.</li>
+<li><strong>Certainty.</strong> For money, health, law or anything I publish, I still check the key facts at the source.</li>
+</ul>
+<p>I think that is why first principles were a better place to start than a list of magic phrases. A collection of ready-made prompts doesn't contain my facts, and my facts were what was missing.</p>
+<h1>References</h1>
+<ul>
+<li>Anthropic: <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">Prompting best practices</a></li>
+<li>Laban and others, 2025: <a href="https://arxiv.org/abs/2505.06120v1">LLMs Get Lost In Multi-Turn Conversation</a></li>
+<li>Tam and others, 2024: <a href="https://arxiv.org/pdf/2408.02442">Let Me Speak Freely?</a></li>
+</ul>
+]]></content:encoded>
+            <author>hi@gopalverma.com (Gopal Verma)</author>
+        </item>
+        <item>
+            <title><![CDATA[How Claude Tokens Add Up, and How to Spend Fewer]]></title>
+            <link>https://gopalverma.com/diary/notes/how-claude-tokens-add-up</link>
+            <guid>https://gopalverma.com/diary/notes/how-claude-tokens-add-up</guid>
+            <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[The same question can cost 15 times more after a long break. How Claude's token costs work from first principles, what splitting a chat really saves, and the habits worth keeping.]]></description>
+            <content:encoded><![CDATA[<p>Ask Claude a short question in a long chat. Go away for a few hours, come back, and ask another one just like it. The second can cost about 15 times more.</p>
+<p>Nothing about the question changed. So I asked Claude to explain the cost from first principles. What does a token cost, why does a long chat eat so many, and which habits really save something?</p>
+<p>This note is what I took from the answer. Two warnings first. It is reasoning from published prices, not a report of measured results. And I found no official formula for how a Pro plan counts tokens, so I use Anthropic's <a href="https://platform.claude.com/docs/en/about-claude/pricing">API prices</a> as a guide. The proportions are useful. The exact numbers on your plan may differ.</p>
+<h1>What You Pay For on Pro</h1>
+<p>Pro is <a href="https://claude.com/pricing">$20 a month, or $200 for a year</a>. For that you get one allowance, and <a href="https://support.claude.com/en/articles/11647753">chat, Claude Code, Claude Desktop and Claude Duet all draw from it</a>. It has two limits:</p>
+<ul>
+<li><strong>The session limit</strong> starts with your first message and resets five hours later.</li>
+<li><strong>The weekly limit</strong> resets at a fixed time each week.</li>
+</ul>
+<p>So saving tokens doesn't make the bill smaller. It gets you more work before you hit the wall. The bill only grows if you turn on usage credits, which carry on past the limit at API rates.</p>
+<h1>Claude Forgets Everything, Every Time</h1>
+<p>One fact explains almost all of this. <strong>The model has no memory between requests.</strong> To answer your tenth message, it has to be sent the first nine again, along with its instructions and any files it has read.</p>
+<p>Tools add to this. When Claude reads a file or runs a command, the result goes back as a new request, with the whole conversation attached. One message from you can become twenty requests.</p>
+<p>What saves us is the <strong>cache</strong>. Anthropic's servers keep recently read text ready, and charge much less to read it again. That gives four prices:</p>
+<table>
+<thead>
+<tr>
+<th>December 2026, per million tokens</th>
+<th>Opus 5.6</th>
+<th>Sonnet 5.6</th>
+<th>Haiku 5.5</th>
+<th>Compared with new input</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Old text, read again from the cache</td>
+<td>$0.20</td>
+<td>$0.10</td>
+<td>$0.01</td>
+<td>0.05 times (Haiku 0.1)</td>
+</tr>
+<tr>
+<td>New text</td>
+<td>$4</td>
+<td>$2</td>
+<td>$0.10</td>
+<td>1</td>
+</tr>
+<tr>
+<td>New text, saved to the one-hour cache</td>
+<td>$8</td>
+<td>$4</td>
+<td>$0.20</td>
+<td>2 times</td>
+</tr>
+<tr>
+<td>What Claude writes, thinking included</td>
+<td>$20</td>
+<td>$10</td>
+<td>$0.50</td>
+<td>5 times</td>
+</tr>
+</tbody>
+</table>
+<p>Haiku's prices are for prompts up to 100,000 tokens. Above that, they are five times higher.</p>
+<p>Put together, the cost of a task is a sum over its requests:</p>
+<p>$$<br>
+\text{Cost} = \sum_{\text{requests}} \left( 0.05,R + 2,N + 5,O \right) \times P<br>
+$$</p>
+<p>$R$ is the old text read again, $N$ is the new text, $O$ is what Claude writes, and $P$ is the model's price for new input. Every habit below makes one of these smaller.</p>
+<h1>The Expensive Pause</h1>
+<p>Say a chat holds 100,000 tokens. You add 2,000 more, and Claude writes 1,000 back. The price depends on whether the cache is still there.</p>
+<p><img src="/diary/notes/how-claude-tokens-add-up/warm-or-cold.svg" alt="The same question costs about 0.06 while the cache is warm and 0.84 after it expires"></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Old text</th>
+<th>New text</th>
+<th>Answer</th>
+<th>Total, in units of new input</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cache still warm</td>
+<td>100,000 × 0.05 = 5,000</td>
+<td>2,000 × 2 = 4,000</td>
+<td>1,000 × 5 = 5,000</td>
+<td>14,000</td>
+</tr>
+<tr>
+<td>Cache expired</td>
+<td>100,000 × 2 = 200,000</td>
+<td>4,000</td>
+<td>5,000</td>
+<td>209,000</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The same question costs about 15 times more after a long break.</strong> The extra is all old text, being loaded again from the start.</p>
+<p>In Claude Code on a subscription, the main conversation's cache <a href="https://code.claude.com/docs/en/prompt-caching">lasts one hour</a> after the last request. Subagents get five minutes by default. For ordinary chat, Anthropic says only that caches expire after inactivity.</p>
+<h1>Does Splitting a Chat Really Save Much?</h1>
+<p>&quot;Start a new chat&quot; is the most common advice, so here are the numbers. Suppose each message adds 2,000 tokens, and there are 40 messages to send.</p>
+<p><img src="/diary/notes/how-claude-tokens-add-up/one-chat-or-four.svg" alt="Tokens read per message: one chat of 40 messages climbs to 80,000, while four chats of 10 never pass 20,000"></p>
+<p>In one chat, message 40 reads everything before it. The total comes to 1,640,000 tokens. Four chats of ten read 440,000, which is <strong>73% fewer</strong>.</p>
+<p>That number is true, and a little misleading. Most of those tokens are cheap cache reads. With a warm cache, and before counting the answers, the four chats cost only about 25% less.</p>
+<p>The larger savings come from two other places:</p>
+<ul>
+<li><strong>After a break.</strong> Coming back cold to an 80,000-token chat means paying to load all of it again. A 20,000-token chat costs a quarter of that.</li>
+<li><strong>During tool use.</strong> Twenty requests in a warm 100,000-token session cost about $0.40 on Opus in re-reading alone. In a 10,000-token session, about $0.04.</li>
+</ul>
+<p>So the length of a chat matters most when you leave and return, or when Claude has a lot of steps to take. A new chat isn't free either, because it loads its instructions again. Splitting one small task into five chats can cost more than it saves.</p>
+<h1>The Habits, in Order</h1>
+<p>Start from the top. The first ones cost nothing.</p>
+<h2>1. One task, one chat</h2>
+<p>When the topic changes, the old conversation is only weight. In Claude Code, <code>/clear</code> starts again with an empty context, and the old conversation is still there under <code>/resume</code>.</p>
+<h2>2. Say everything in the first message</h2>
+<p>The goal, the exact file, the limits and the length of the answer. Each thing left out becomes another round. &quot;Add input validation to the login function in <code>auth.ts</code>&quot; lets Claude open one file. &quot;Improve this codebase&quot; makes it read many.</p>
+<p>If a message in chat was wrong, edit it instead of adding a correction below. The bad turn then drops out of the conversation.</p>
+<h2>3. Finish before the break, or compact</h2>
+<p>If you must stop in the middle of a long Claude Code session, run <code>/compact</code> <strong>before</strong> you leave. It replaces the conversation with a summary, and while the cache is warm, making that summary is cheap. Run it after the break, and it first has to read everything at full price.</p>
+<h2>4. Use the smaller model first</h2>
+<p>Sonnet costs half as much as Opus for every kind of token. On shorter prompts, Haiku costs a twentieth of Sonnet for new text and for answers.</p>
+<table>
+<thead>
+<tr>
+<th>Job</th>
+<th>Where to start</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A quick lookup, or a simple edit</td>
+<td>Haiku</td>
+</tr>
+<tr>
+<td>Formatting, a summary, a small and clear code change</td>
+<td>Sonnet, low or medium effort</td>
+</tr>
+<tr>
+<td>A hard concept, a stubborn bug, a design decision</td>
+<td>Opus, medium or high effort</td>
+</tr>
+</tbody>
+</table>
+<p>Cheaper isn't always cheaper, though. Three failed tries on Sonnet cost more than one good answer from Opus of the same length. If the answer is weak, move up in a new chat instead of asking again.</p>
+<p>Choose the model at the start. Each model has its own cache, so switching halfway makes the new one read the whole session from zero. Effort is more forgiving: on the newest models, Claude Code can change it in the middle and keep the cache.</p>
+<h2>5. Ask for less writing</h2>
+<p>What Claude writes is the heaviest kind of token, and its hidden thinking counts too. So set a length, ask for one section to be changed instead of the whole document, and choose a lower effort for simple work.</p>
+<p>For data, ask for code and a summary. A script can go through a million rows while Claude reads only the ten lines it prints.</p>
+<h2>6. Carry less into the room</h2>
+<ul>
+<li><strong>Web pages and PDFs.</strong> An average page is <a href="https://platform.claude.com/docs/en/about-claude/pricing">about 2,500 tokens, and a research paper can be 125,000</a>. Name the pages you need.</li>
+<li><strong><code>CLAUDE.md</code>.</strong> It loads in every session. The <a href="https://code.claude.com/docs/en/costs">documentation</a> suggests staying under 200 lines and moving long procedures into skills.</li>
+<li><strong>Connectors.</strong> Turn off the ones you don't use. The saving is small, because Claude Code loads only their tool names at first.</li>
+</ul>
+<h1>Four Commands Worth Remembering</h1>
+<p>Claude Code has a long list of commands. These four do most of the work:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+<th>When to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/clear</code></td>
+<td>Starts a new conversation</td>
+<td>Between unrelated tasks</td>
+</tr>
+<tr>
+<td><code>/compact</code></td>
+<td>Replaces the conversation with a summary</td>
+<td>Before a break, in the middle of a task</td>
+</tr>
+<tr>
+<td><code>/context</code></td>
+<td>Shows what is filling the session</td>
+<td>When a session feels heavy</td>
+</tr>
+<tr>
+<td><code>/usage</code></td>
+<td>Shows the plan limits and what used them</td>
+<td>Once a week, with <code>w</code> for the last 7 days</td>
+</tr>
+</tbody>
+</table>
+<p><code>/usage</code> is the one to run first. It names the biggest causes and suggests a fix for each. It only knows about Claude Code on that computer, so for the full picture, look at Settings › Usage in the Claude app.</p>
+<h1>When Not to Bother</h1>
+<ul>
+<li><strong>You never reach the limit.</strong> Then there is nothing to save.</li>
+<li><strong>The answer matters more than the allowance.</strong> A wrong answer that you act on costs more than any token.</li>
+<li><strong>The saving makes you worse at the work.</strong> Your time is the expensive thing. Don't spend ten minutes of it trimming a prompt.</li>
+</ul>
+<h1>Where to Start</h1>
+<p>Run <code>/usage</code>, find the kind of work that takes the most, and change one thing there. For example, do the next piece of it in a new session, on Sonnet at low effort, with the whole request in the first message. Compare the tokens and the quality with last time before you change anything else.</p>
+<p>If you want only one habit from all this, take the first. One task, one chat. Claude forgets everything between requests anyway. The trick is to give it less to be reminded of.</p>
+<h1>References</h1>
+<p><strong>Anthropic</strong></p>
+<ul>
+<li><a href="https://platform.claude.com/docs/en/about-claude/pricing">API pricing</a>, including cache prices</li>
+<li><a href="https://claude.com/pricing">Claude plans</a></li>
+<li><a href="https://support.claude.com/en/articles/11647753">How usage and length limits work</a></li>
+<li><a href="https://support.claude.com/en/articles/9797557">Usage limit best practices</a></li>
+</ul>
+<p><strong>Claude Code documentation</strong></p>
+<ul>
+<li><a href="https://code.claude.com/docs/en/prompt-caching">How prompt caching works</a></li>
+<li><a href="https://code.claude.com/docs/en/costs">Managing costs</a></li>
+<li><a href="https://code.claude.com/docs/en/commands">Commands</a></li>
+</ul>
+]]></content:encoded>
+            <author>hi@gopalverma.com (Gopal Verma)</author>
+        </item>
+        <item>
+            <title><![CDATA[What to Do When Claude Runs Out]]></title>
+            <link>https://gopalverma.com/diary/notes/what-to-do-when-claude-runs-out</link>
+            <guid>https://gopalverma.com/diary/notes/what-to-do-when-claude-runs-out</guid>
+            <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Claude Code stops when its usage limit is reached, usually in the middle of something. The options that keep me on Claude, three free tools that can take over, and how to set up one folder so that all of them follow the same rules.]]></description>
+            <content:encoded><![CDATA[<p>Claude Code never runs out at a good time. It stops in the middle of a job, with half the files changed.</p>
+<p>I wanted a backup for those hours: something free that works on local files, runs on a Mac, and follows the rules I already wrote for Claude.</p>
+<p>My pick is <strong>OpenCode</strong>. This note covers why, what else I compared, and the setup that lets me switch without starting over.</p>
+<p>One warning first. Free plans change quickly. Everything here was checked on 28 December 2026, and I link the page behind each claim so you can check it again.</p>
+<h1>First, Do You Need a Backup?</h1>
+<p>Four questions settle it. Start at the top and stop at the first &quot;yes&quot;.</p>
+<p><img src="/diary/notes/what-to-do-when-claude-runs-out/which-backup.svg" alt="A decision chart: wait for the reset, buy usage credits, use a local model, use Antigravity, or use OpenCode"></p>
+<p>The first two answers keep you on Claude:</p>
+<ul>
+<li><strong>Wait.</strong> Session limits reset <a href="https://support.claude.com/en/articles/8324991-about-claude-s-pro-plan-usage">every five hours</a>, and weekly limits once a week. <code>/usage</code> in Claude Code shows where you stand.</li>
+<li><strong>Look for a free reset.</strong> Anthropic sometimes gives eligible plans a one-time <a href="https://support.claude.com/en/articles/17007452-what-is-a-limit-reset">limit reset</a>. If you have one, it is on <a href="http://claude.ai">claude.ai</a> under Settings &gt; Usage, not in the terminal.</li>
+<li><strong>Pay for the overflow.</strong> <a href="https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans">Usage credits</a> let a paid plan continue at standard API rates. Set the monthly spend limit before you turn it on.</li>
+</ul>
+<p>If the job is small and urgent, credits may cost less than the time it takes to switch tools. For everything else, there is a backup.</p>
+<h1>The Free Tools, Side by Side</h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>OpenCode</th>
+<th>Google Antigravity</th>
+<th>OpenAI Codex</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>What it is</strong></td>
+<td>Open-source terminal app, with a desktop app in beta</td>
+<td>Desktop app, CLI and a separate IDE</td>
+<td>Desktop app, CLI and IDE extension</td>
+</tr>
+<tr>
+<td><strong>Account</strong></td>
+<td><a href="https://opencode.ai">Not needed</a> for the free models</td>
+<td>Google account</td>
+<td>ChatGPT account</td>
+</tr>
+<tr>
+<td><strong>Free models</strong></td>
+<td><a href="https://opencode.ai/docs/zen">About ten</a>, and the list keeps changing</td>
+<td><a href="https://antigravity.google/docs/plans">Gemini Hydrogen and Helium</a></td>
+<td><a href="https://learn.chatgpt.com/docs/pricing">GPT-6 Luna</a>, in the desktop app</td>
+</tr>
+<tr>
+<td><strong>Free limit</strong></td>
+<td>Daily, size not published</td>
+<td>Weekly, size not published</td>
+<td>Not published</td>
+</tr>
+<tr>
+<td><strong>Your own API key</strong></td>
+<td>Yes, many providers</td>
+<td><a href="https://antigravity.google/docs/gemini-api">Gemini keys only</a>, in the app and CLI</td>
+<td>Yes, OpenAI's</td>
+</tr>
+<tr>
+<td><strong>Offline models</strong></td>
+<td>Yes, through Ollama</td>
+<td>No</td>
+<td>Yes, in the CLI</td>
+</tr>
+<tr>
+<td><strong>Best at</strong></td>
+<td>Files, notes, terminal work</td>
+<td>Web apps it can open and test in a browser</td>
+<td>Small coding tasks</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Antigravity</strong> does something the other two don't put first: it can drive a browser and check its own work on the page. For a web app, I would try it before OpenCode. What holds it back as a backup is the weekly limit. If I use it up on Monday, it is gone for the week, and the free plan can't buy more.</p>
+<p><strong>Codex</strong> is the closest relative of Claude Code. But OpenAI calls the free plan <a href="https://chatgpt.com/codex/pricing/">&quot;limited trial access&quot;</a>, and its price page promises free users only the desktop app. The CLI <a href="https://bigideasdb.com/is-codex-free">has worked on a free account</a> for others. I wouldn't plan around it.</p>
+<p><strong>OpenCode</strong> wins for me because it is the easiest to pick up in a hurry. There is no account to create, the limit is counted by the day, and it reads Claude's files without any setup.</p>
+<p>If you were thinking of <strong>Gemini CLI</strong>, Google <a href="https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals">stopped serving it</a> for personal accounts in June 2026. Antigravity took its place.</p>
+<h1>Installing OpenCode</h1>
+<pre><code class="language-bash">brew install anomalyco/tap/opencode-v2
+</code></pre>
+<p>The <code>-v2</code> matters. The older <code>anomalyco/tap/opencode</code> still installs version 1, and <a href="https://github.com/anomalyco/opencode/issues/59387">version 1 no longer supports the free models</a>. If you have it, remove it first with <code>brew uninstall opencode</code>.</p>
+<p>Then open it inside the folder you want to work on:</p>
+<pre><code class="language-bash">cd ~/my-vault
+opencode
+</code></pre>
+<p>Inside it, <code>/models</code> lists what you can use. <code>opencode models</code> prints the same kind of list in the terminal. These are the free ones it showed on 28 December 2026:</p>
+<pre><code class="language-text">opencode/big-pickle
+opencode/deepseek-v4.1-flash-free
+opencode/flint-v1.1-free
+opencode/hy4-flash-free
+opencode/iceman-free
+opencode/mimo-v2.6-flash-free
+opencode/muse-ember-1.1-free
+opencode/nemotron-3.5-lightning-free
+opencode/nemotron-3.5-super-vl-free
+opencode/subq-savant-1.4-free
+</code></pre>
+<p>There are two modes to know:</p>
+<ul>
+<li><strong>Plan</strong> reads and suggests, and doesn't edit your files.</li>
+<li><strong>Build</strong> makes the changes. It is the default, and it edits without asking.</li>
+</ul>
+<p>With a model I don't know well, I'd start in Plan.</p>
+<h1>Pick the Model by What It Keeps</h1>
+<p>This is easy to miss. &quot;Free&quot; models don't all treat your files the same way. From <a href="https://opencode.ai/docs/zen">OpenCode's own list</a>:</p>
+<table>
+<thead>
+<tr>
+<th>Free model</th>
+<th>Context</th>
+<th>What happens to your data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hy4.1 Flash</td>
+<td>1M tokens</td>
+<td>Not kept, not used for training</td>
+</tr>
+<tr>
+<td>DeepSeek V4.1 Flash</td>
+<td>200K tokens</td>
+<td>Not kept, not used for training</td>
+</tr>
+<tr>
+<td>Muse Ember 1.1</td>
+<td>1M tokens</td>
+<td>Kept for 30 days, not used for training</td>
+</tr>
+<tr>
+<td>Big Pickle</td>
+<td>200K tokens</td>
+<td>May be used to improve the model</td>
+</tr>
+<tr>
+<td>Nemotron 3.5 Super VL</td>
+<td>1M tokens</td>
+<td>Trial use only. &quot;Do not submit personal or confidential data&quot;</td>
+</tr>
+</tbody>
+</table>
+<p>For notes, that leaves the first two. For a public repository, any of them will do.</p>
+<p>Antigravity needs the same care. Its <a href="https://antigravity.google/terms">terms</a> say people at Google may review what you send, and that it is used to improve their products unless you change the setting.</p>
+<h1>One Set of Rules for Every Tool</h1>
+<p>A backup is only useful if it already knows how I work. The rules and skills should live in one place, and each tool should find them there.</p>
+<p><img src="/diary/notes/what-to-do-when-claude-runs-out/one-set-of-files.svg" alt="AGENTS.md reaches OpenCode, Codex and Antigravity directly, and Claude Code through a one-line CLAUDE.md. The skills folder reaches Claude Code and OpenCode directly, and Codex and Antigravity through a link"></p>
+<h2>The rules</h2>
+<p><code>AGENTS.md</code> is the name most tools agree on. Move the rules there, and leave one line in <code>CLAUDE.md</code>:</p>
+<pre><code class="language-bash">mv CLAUDE.md AGENTS.md
+echo &quot;@AGENTS.md&quot; &gt; CLAUDE.md
+</code></pre>
+<p>The <code>@</code> makes Claude Code <a href="https://code.claude.com/docs/en/memory">import the other file</a>. Recent versions can also read <code>AGENTS.md</code> with no <code>CLAUDE.md</code> at all, but the import works in the sessions where that isn't available.</p>
+<p>You'll often see a symlink suggested here. I avoid it for a folder that syncs. Two shortcuts in my own vault once broke every pull on my phone, because Android couldn't create them. A one-line text file works everywhere.</p>
+<h2>The skills</h2>
+<p>Keep them in <code>.claude/skills</code>. Claude Code and <a href="https://opencode.ai/v2/docs/skills/">OpenCode</a> both look there.</p>
+<p><a href="https://learn.chatgpt.com/docs/build-skills">Codex</a> and <a href="https://antigravity.google/docs/customization-discovery">Antigravity</a> look in <code>.agents/skills</code> instead. If you use one of them, a link is the simplest way, kept out of Git so that it stays on one machine:</p>
+<pre><code class="language-bash">mkdir -p .agents
+ln -s ../.claude/skills .agents/skills
+echo &quot;.agents/skills&quot; &gt;&gt; .gitignore
+</code></pre>
+<p>Codex says it follows links. Antigravity's page doesn't mention them, so check that your skills show up.</p>
+<p>One more thing helps smaller models: an example. &quot;Use the standard properties&quot; is enough for Claude. A free model does better with the exact block to copy.</p>
+<h1>Your Blocked Folders Don't Come Along</h1>
+<p>The rules carry over. <strong>The permissions don't.</strong></p>
+<p>I had Claude test this with OpenCode 2.6.7 in a sample folder. A private folder blocked in Claude's <code>.claude/settings.json</code> was wide open to OpenCode. It needs its own block, in <code>opencode.json</code>:</p>
+<pre><code class="language-json">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;permissions&quot;: [
+    { &quot;action&quot;: &quot;read&quot;, &quot;resource&quot;: &quot;Private/*&quot;, &quot;effect&quot;: &quot;deny&quot; },
+    { &quot;action&quot;: &quot;grep&quot;, &quot;resource&quot;: &quot;*&quot;, &quot;effect&quot;: &quot;ask&quot; },
+    { &quot;action&quot;: &quot;shell&quot;, &quot;resource&quot;: &quot;*&quot;, &quot;effect&quot;: &quot;ask&quot; }
+  ]
+}
+</code></pre>
+<p>The last two lines matter as much as the first. With only the <code>read</code> rule, a search across the folder still returned the private text. Now OpenCode asks before it searches or runs a command.</p>
+<p>It is still a habit, not a lock. Anything that would really hurt to leak shouldn't be in the folder at all.</p>
+<h1>Switching in the Middle of a Job</h1>
+<p>Once the limit hits, I can't ask Claude what it was doing. So the handover has to exist before that. For any job longer than a few minutes, I'd ask for this at the start:</p>
+<pre><code class="language-text">Keep a file called HANDOFF.md up to date as you work:
+the goal, what is done, what is next, and the files you changed.
+Update it after every step.
+</code></pre>
+<p>Then the switch is short:</p>
+<ol>
+<li>Look at <code>git diff</code>, and commit what is good.</li>
+<li>Open OpenCode in the same folder, in Plan mode.</li>
+<li>Type: <code>Read HANDOFF.md and tell me the next step. Don't edit anything yet.</code></li>
+<li>If the answer makes sense, switch to Build.</li>
+</ol>
+<p>The commit is important. OpenCode has an <code>/undo</code> that puts files back, but <a href="https://opencode.ai/docs/snapshots">only inside a Git repository</a>. It skips ignored files and new files over 2 MB, and it can't reverse what a shell command did.</p>
+<h1>What to Give the Backup</h1>
+<p>I wouldn't hand it everything. A free model is good at work that is dull and easy to check:</p>
+<ul>
+<li><strong>Properties and tags.</strong> Make the dates, names and tags match across a folder.</li>
+<li><strong>Links and attachments.</strong> List broken links and images that no note uses.</li>
+<li><strong>Tables and bases.</strong> Fix an Obsidian <code>.base</code> file that doesn't show the right notes.</li>
+<li><strong>Small code fixes.</strong> One file, with a test that says whether it worked.</li>
+</ul>
+<p>Try it on two files first, read the diff, then let it do the rest. Design decisions, long refactors and anything I can't check quickly can wait for Claude.</p>
+<h1>When You're Offline, or It's Private</h1>
+<p>A local model has no limit and sends nothing out. <a href="https://docs.ollama.com/integrations/opencode">Ollama</a> can start OpenCode with one:</p>
+<pre><code class="language-bash">ollama launch opencode
+</code></pre>
+<p>It can also run <a href="https://docs.ollama.com/integrations/claude-code">Claude Code itself</a> on a local model, with <code>ollama launch claude</code>. You keep the tool you know, and only the model changes.</p>
+<p>There are two catches. Choose a local model, because Ollama also offers cloud ones, and those do leave your machine. And coding tools need a <a href="https://docs.ollama.com/context-length">context of at least 64,000 tokens</a>, while Ollama starts at 4,000 on machines with less than 24 GB of graphics memory. A larger context needs more memory, so an ordinary laptop will be slow, or won't manage it.</p>
+<h1>Before the Next Limit</h1>
+<p>This takes about ten minutes, and it is much easier to do while Claude still works:</p>
+<ol>
+<li>Install OpenCode v2, and open it once.</li>
+<li>Move your rules to <code>AGENTS.md</code>, and leave the one-line <code>CLAUDE.md</code>.</li>
+<li>Block your private folders in <code>opencode.json</code>, and test it with a harmless file.</li>
+<li>Choose a free model that doesn't keep your data.</li>
+<li>Ask for a <code>HANDOFF.md</code> on the next long job.</li>
+</ol>
+<p>Claude is still where I'd do the hard thinking. The backup is there so that a limit costs me a few minutes, and not the evening.</p>
+<h1>References</h1>
+<p><strong>My other posts</strong></p>
+<ul>
+<li><a href="https://gopalverma.com/diary/blogs/how-i-ended-up-with-my-obsidian">How I Ended Up With My Obsidian</a></li>
+</ul>
+<p><strong>Limits and plans</strong></p>
+<ul>
+<li><a href="https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans">Claude usage credits</a></li>
+<li><a href="https://opencode.ai/docs/zen">OpenCode models and data policy</a></li>
+<li><a href="https://antigravity.google/docs/plans">Antigravity plans</a></li>
+<li><a href="https://learn.chatgpt.com/docs/pricing">Codex pricing</a></li>
+</ul>
+<p><strong>Setup</strong></p>
+<ul>
+<li><a href="https://code.claude.com/docs/en/memory">Claude Code: CLAUDE.md and AGENTS.md</a></li>
+<li><a href="https://opencode.ai/docs/instructions">OpenCode instructions</a>, <a href="https://opencode.ai/v2/docs/skills/">skills</a> and <a href="https://opencode.ai/v2/docs/permissions/">permissions</a></li>
+<li><a href="https://antigravity.google/docs/customization-discovery">Antigravity: where it looks for rules and skills</a></li>
+</ul>
+]]></content:encoded>
+            <author>hi@gopalverma.com (Gopal Verma)</author>
+        </item>
+        <item>
+            <title><![CDATA[Using Claude in My Obsidian Vault Without Wasting Tokens]]></title>
+            <link>https://gopalverma.com/diary/notes/using-claude-in-my-obsidian-vault</link>
+            <guid>https://gopalverma.com/diary/notes/using-claude-in-my-obsidian-vault</guid>
+            <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Where the tokens go when Claude Code works on a notes vault, and the setup I planned to spend fewer: shorter lessons, instructions that load only when needed, blocked folders, and jobs that need no Claude.]]></description>
+            <content:encoded><![CDATA[<p>An Obsidian vault can hold hundreds of notes. To write one study lesson, Claude needs one of them.</p>
+<p>That gap is what this note is about. I use Claude Code on the vault for lessons, reviews and cleanups, and I wanted to spend fewer tokens without getting less done. So I asked Claude where the tokens would go. File names, folders and sizes were enough to answer that. It didn't have to open a single note.</p>
+<p>One warning first. This is the setup I planned, and I haven't run all of it yet. The numbers below come from a made-up course, not from my vault, and they assume 4 bytes per token.</p>
+<h1>Where the Tokens Go</h1>
+<p>The usual advice is to trim <code>CLAUDE.md</code>. Mine is already short, so the saving had to come from somewhere else.</p>
+<table>
+<thead>
+<tr>
+<th>Where to look</th>
+<th>What it usually means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CLAUDE.md</code></td>
+<td>If it is already a page or less, cutting it further saves almost nothing</td>
+</tr>
+<tr>
+<td>Drawings</td>
+<td>An Excalidraw file is mostly drawing data. It takes many tokens to read and helps Claude very little</td>
+</tr>
+<tr>
+<td>Finished lessons</td>
+<td>Compare their sizes. If some are twice as long as others, ask whether they teach twice as much</td>
+</tr>
+<tr>
+<td>Lessons not written yet</td>
+<td>The biggest cost, because Claude has to write every one</td>
+</tr>
+</tbody>
+</table>
+<p>The last row is the one that matters. On <a href="https://platform.claude.com/docs/en/about-claude/pricing">Anthropic's price list</a> a token Claude writes costs five times as much as one it reads.</p>
+<h1>Write Less, Not Worse</h1>
+<p>There are two ways to shrink that bill. Make each lesson shorter, and don't generate the ones I should be doing myself.</p>
+<p>Take an example course with 100 lessons left to write. Say half of them are practice: exercises, labs and projects. Reading a generated answer on those days would teach me less than trying. That leaves 50 theory lessons.</p>
+<p><img src="/diary/notes/using-claude-in-my-obsidian-vault/lesson-cost.svg" alt="Output tokens for an example course: about 700,000 at full length, 300,000 if shorter, and 150,000 for the theory lessons only"></p>
+<p>In this example, that is about 79% less writing. It counts only the finished text. Thinking, source pages and re-reading come on top.</p>
+<p>A shorter lesson is only a saving if I still learn from it, so I set a test before starting:</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>The short version passes if</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Explain the idea a day later, without the note</td>
+<td>I can do it in 3 lines</td>
+</tr>
+<tr>
+<td>Practice questions</td>
+<td>At least 2 of 3 are right</td>
+</tr>
+<tr>
+<td>Extra questions I had to ask in chat</td>
+<td>No more than 2</td>
+</tr>
+</tbody>
+</table>
+<p>If it fails, I'll raise the limit from 12 KB to 18 KB before I blame the model.</p>
+<h1>Load Only What the Job Needs</h1>
+<p>Everything in <code>CLAUDE.md</code> is loaded in every session, even when I only want a typo fixed. Claude Code has better places for the rest.</p>
+<p><img src="/diary/notes/using-claude-in-my-obsidian-vault/what-loads-when.svg" alt="What Claude Code loads: CLAUDE.md when a session starts, the study rule when it opens a study note, the lesson skill when I type its command, and nothing from a blocked folder"></p>
+<pre><code class="language-text">obsidian-vault/
+  CLAUDE.md                          every session
+  .claude/
+    settings.json                    blocked folders
+    rules/study-notes.md             when a study note is opened
+    skills/study-module/SKILL.md     when I type /study-module
+</code></pre>
+<p>Obsidian may not show the <code>.claude</code> folder, because its name starts with a dot. I'd create these files in an editor.</p>
+<h2>The rules for every session</h2>
+<p>These are the lines that matter most in <code>CLAUDE.md</code>:</p>
+<pre><code class="language-text">- Open only the files I name. If a name is unclear, list the file names
+  in that folder. Never search the whole vault.
+- Plain Markdown only. No HTML, drawings or images unless I ask.
+- Never rename or move files. Tell me, and I will do it in Obsidian.
+- After an edit, reply with the file name and at most 3 lines.
+</code></pre>
+<p>The second line earns its place. The same lesson as an animated HTML page can be several times larger than as a note.</p>
+<p>The third is about safety. Obsidian can update the links when a note is renamed. A rename from outside can break them.</p>
+<h2>The rule for study notes</h2>
+<p><code>.claude/rules/study-notes.md</code> loads only when Claude works on a matching file:</p>
+<pre><code class="language-text">---
+paths:
+  - &quot;Study Notes/**/*.md&quot;
+---
+- Keep the properties at the top of the note unchanged.
+- Edit the named section only. Don't rewrite the full lesson.
+- Maths: show each step and say why it is allowed.
+</code></pre>
+<h2>The lesson skill</h2>
+<p>A <a href="https://code.claude.com/docs/en/skills">skill</a> is a set of instructions with a command. This one is shortened:</p>
+<pre><code class="language-text">---
+name: study-module
+description: Write one study lesson in an existing note.
+argument-hint: &quot;[course] [lesson number] [pages or source]&quot;
+disable-model-invocation: true
+model: sonnet
+effort: medium
+---
+Write the lesson for: $ARGUMENTS
+
+1. Find the note by its lesson number. Read that note only.
+2. Read only the source pages given.
+3. Write: where this fits, the intuition, a small example with numbers,
+   the formula step by step, code of 25 lines at most, and 3 practice
+   questions with hidden answers.
+4. Limit: 12 KB. For a proof-heavy topic, 18 KB.
+5. Run the code and check every number with it.
+</code></pre>
+<p><code>disable-model-invocation: true</code> keeps the skill out of the context until I type its command. <code>model</code> and <code>effort</code> pick a cheaper setting for this job without changing my default.</p>
+<p>Then a lesson is one line:</p>
+<pre><code class="language-text">/study-module Statistics 12, chapter 3, pages attached
+</code></pre>
+<h1>Block What Claude Shouldn't Read</h1>
+<p>Claude Code can read any file in the vault unless I say otherwise. Some folders are private, and some are only noise. <code>.claude/settings.json</code> handles both:</p>
+<pre><code class="language-json">{
+  &quot;permissions&quot;: {
+    &quot;deny&quot;: [
+      &quot;Read(/Private/**)&quot;,
+      &quot;Read(/.obsidian/plugins/**)&quot;,
+      &quot;Read(/**/*.excalidraw.md)&quot;,
+      &quot;Read(/Study Notes/**/*.html)&quot;
+    ],
+    &quot;ask&quot;: [&quot;Read(/Archive/**)&quot;]
+  }
+}
+</code></pre>
+<p>The folder names are examples. <code>Private</code> stands in for whatever you'd rather keep to yourself. The <code>/</code> at the start means the vault folder, not the root of the disk. <code>ask</code> makes Claude check with me each time, which suits folders it rarely needs.</p>
+<p>To test it, put a harmless file in a blocked folder, start a new session and ask Claude to read it. It should be refused.</p>
+<p>This is a strong habit, not a lock. The <a href="https://code.claude.com/docs/en/permissions">documentation</a> says so: a search over a whole folder, or a script that opens files itself, can still reach a blocked file. <strong>Passwords and confidential work don't belong in the vault at all.</strong> Deleting them later isn't enough either, because Git keeps the old versions.</p>
+<h1>Jobs That Need No Claude</h1>
+<p>The cheapest token is the one I don't use. Obsidian already does these:</p>
+<table>
+<thead>
+<tr>
+<th>Job</th>
+<th>What does it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Find a note or a phrase</td>
+<td>Search, or the quick switcher</td>
+</tr>
+<tr>
+<td>List notes by date, status or folder</td>
+<td>A base</td>
+</tr>
+<tr>
+<td>Start a daily, meeting or book note</td>
+<td>A template</td>
+</tr>
+<tr>
+<td>Rename or move a note</td>
+<td>Obsidian, so the links can follow</td>
+</tr>
+<tr>
+<td>Undo a bad edit</td>
+<td>Git history</td>
+</tr>
+</tbody>
+</table>
+<h1>Small Prompts That Set a Limit</h1>
+<p>For everything else, I name the files and say how long the answer should be.</p>
+<p><strong>On a practice day</strong>, hints instead of answers:</p>
+<pre><code class="language-text">Open &quot;Lesson 12&quot; only. Don't solve anything.
+Give me one hint for each question, 20 words each.
+</code></pre>
+<p><strong>At the end of the week</strong>, seven short notes instead of the whole vault:</p>
+<pre><code class="language-text">Read this week's seven daily notes only.
+Return: 3 things finished, 2 things stuck, 1 thing to do next week.
+Maximum 10 lines, in chat. Don't edit any file.
+</code></pre>
+<p><strong>For the same fix in many notes</strong>, a script instead of many edits:</p>
+<pre><code class="language-text">Write a script that adds property X to every note in this folder.
+Try it on 2 notes and show me the difference.
+After I approve, run it on the rest and print only the number changed.
+</code></pre>
+<p>Claude reads two notes, and the script changes all of them.</p>
+<p>One more habit: a new session for each job. Claude Code sends the conversation again with every request, so an old session makes even a small question cost more.</p>
+<h1>How I'll Know It Works</h1>
+<ul>
+<li><code>/context</code> shows what is filling the session.</li>
+<li><code>/usage</code> shows the tokens used in it. Pressing <code>w</code> there shows the last 7 days.</li>
+<li>A base sorted by file size shows any lesson that has grown far past 12 KB.</li>
+</ul>
+<p>I'll change one thing at a time, starting with the blocked folders, then one short lesson next to a long one on the same topic.</p>
+<h1>If You Want to Try It</h1>
+<ol>
+<li>Block the folders Claude should never open, and test it with a harmless file.</li>
+<li>Look at your file sizes. Find what Claude writes most, and shorten that first.</li>
+<li>Keep <code>CLAUDE.md</code> short, and move each long job into a skill.</li>
+<li>Let Obsidian find, list and rename.</li>
+</ol>
+<p>The settings help. But most of the saving comes from asking for less, and from doing the practice myself.</p>
+<h1>References</h1>
+<p><strong>My other posts</strong></p>
+<ul>
+<li><a href="/diary/blogs/how-i-ended-up-with-my-obsidian">How I Ended Up With My Obsidian</a>: the vault behind this note</li>
+<li><a href="/diary/notes/publish-obsidian-with-quartz">Publishing My Obsidian Notes with Quartz 5</a></li>
+</ul>
+<p><strong>Claude Code documentation</strong></p>
+<ul>
+<li><a href="https://code.claude.com/docs/en/permissions">Permissions</a></li>
+<li><a href="https://code.claude.com/docs/en/skills">Skills</a></li>
+<li><a href="https://code.claude.com/docs/en/memory">CLAUDE.md, rules and memory</a></li>
+<li><a href="https://code.claude.com/docs/en/costs">Managing costs</a></li>
+</ul>
+]]></content:encoded>
+            <author>hi@gopalverma.com (Gopal Verma)</author>
+        </item>
+        <item>
+            <title><![CDATA[How Password Protection Works on My Obsidian Site]]></title>
+            <link>https://gopalverma.com/diary/notes/password-protection-on-my-obsidian-site</link>
+            <guid>https://gopalverma.com/diary/notes/password-protection-on-my-obsidian-site</guid>
+            <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[A static website has no server to check a password, so how can a note be locked? The user flow, the privacy switches in Quartz 5, the cryptography behind the lock, what it doesn't hide, and how it compares with a server-side check.]]></description>
+            <content:encoded><![CDATA[<p>Two notes on my Obsidian site are locked. You can open both right now, because I'm about to give you the passwords.</p>
+<table>
+<thead>
+<tr>
+<th>Note</th>
+<th>Password</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://obsidian.gopalverma.com/password-notes/sample-password-note">Sample Password Note</a></td>
+<td><strong>y7DRJ!</strong></td>
+<td>Locked, but listed on the site</td>
+</tr>
+<tr>
+<td><a href="https://obsidian.gopalverma.com/password-notes/sample-unlisted-password-note">Sample Unlisted Password Note</a></td>
+<td><strong>Ze@9Ru</strong></td>
+<td>Locked, and hidden from the listings</td>
+</tr>
+</tbody>
+</table>
+<p>The odd part is that <a href="https://obsidian.gopalverma.com">obsidian.gopalverma.com</a> is a static site. It is a folder of files, with no login, no database and no code running on a server. So nobody is there to check the password you type.</p>
+<p>This note explains how the lock works anyway, what it fails to hide, and when a different kind of lock is the better choice.</p>
+<h1>Why Lock a Note at All?</h1>
+<p>Publishing usually has two settings: private in my vault, or public to everyone. Some notes fit neither. They are worth sharing with a few people, but not with every visitor and search engine.</p>
+<p>The usual answer is a login, which means accounts, a server and something to maintain. For a handful of notes, a password sent along with the link is a much smaller step.</p>
+<h1>What a Visitor Sees</h1>
+<p>Opening a locked note shows its title, its properties and a password box where the text should be.</p>
+<p><img src="/diary/notes/password-protection-on-my-obsidian-site/locked.webp" alt="The sample note while locked: a password box in place of the text, with its headings still listed in the outline on the right"></p>
+<p>With the right password, the text appears in the same place. With a wrong one, the page says so and asks again.</p>
+<p><img src="/diary/notes/password-protection-on-my-obsidian-site/unlocked.webp" alt="The same note after unlocking, with the text in place of the password box"></p>
+<p><img src="/diary/notes/password-protection-on-my-obsidian-site/visitor-flow.svg" alt="The visitor's flow: open the link, get the locked page, type the password, then read the note or try again"></p>
+<p>The browser remembers the password for that tab, and tries it on other locked notes too. Notes that share a password open together.</p>
+<h1>The Privacy Switches Quartz Gives You</h1>
+<p>The password is one of several switches. Each is a line in the note's properties:</p>
+<pre><code class="language-yaml">---
+publish: true
+password: &quot;a-long-unique-password&quot;
+unlisted: true
+---
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>What it does</th>
+<th>What to know</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>publish: true</code></td>
+<td>Marks the note for publishing</td>
+<td>On my site, the <a href="https://github.com/saberzero1/quartz-syncer">Quartz Syncer</a> plugin checks this, not the build</td>
+</tr>
+<tr>
+<td><code>draft: true</code></td>
+<td>Leaves the note out of the site</td>
+<td>No page is made, so there is nothing to find</td>
+</tr>
+<tr>
+<td><code>unlisted: true</code></td>
+<td>Hides the page from the explorer, search, graph, RSS and sitemap</td>
+<td>Anyone with the link can still read it</td>
+</tr>
+<tr>
+<td><code>password</code></td>
+<td>Encrypts the note's text</td>
+<td>The title, headings, description and tags stay visible</td>
+</tr>
+<tr>
+<td><code>password</code> + <code>unlisted: true</code></td>
+<td>Locks and hides the note</td>
+<td>It joins the visitor's explorer, search and graph once unlocked</td>
+</tr>
+<tr>
+<td><code>password</code> + <code>stealth: true</code></td>
+<td>Locks and hides the note for good</td>
+<td>It stays out of the listings even after unlocking</td>
+</tr>
+</tbody>
+</table>
+<p>In my vault, a table keeps track of the locked notes, with their switches and links side by side:</p>
+<p><img src="/diary/notes/password-protection-on-my-obsidian-site/notes-table.webp" alt="A table in Obsidian listing the two sample notes with their password, unlisted and publish properties and their links"></p>
+<p>Four settings in <code>quartz.config.yaml</code> work on the whole site instead of one note:</p>
+<ul>
+<li><strong><code>explicit-publish</code></strong> makes the build itself insist on <code>publish: true</code>. It is off by default.</li>
+<li><strong><code>ignorePatterns</code></strong> skips whole folders, such as <code>private</code> and <code>templates</code>.</li>
+<li><strong><code>publishAssets: referenced</code></strong> copies only the images and files that published pages use. By default, everything is copied.</li>
+<li><strong><code>unlistWhenEncrypted</code></strong> hides every locked note without a line in each one.</li>
+</ul>
+<h1>Which Switch Should You Use?</h1>
+<p>Four questions settle it. Start at the top and stop at the first &quot;yes&quot;.</p>
+<p><img src="/diary/notes/password-protection-on-my-obsidian-site/which-switch.svg" alt="A decision chart for choosing between not publishing, publish, password, unlisted and stealth"></p>
+<ol>
+<li><strong>Would a leak really hurt?</strong> Then keep the note off the site. Every switch below lowers the risk, and none removes it.</li>
+<li><strong>Can anyone read it?</strong> Use <code>publish: true</code>. Add <code>unlisted: true</code> if it's fine to read but not worth listing.</li>
+<li><strong>Can it show in the explorer?</strong> Use <code>password</code>. People can see that the note exists, and need the password to read it.</li>
+<li><strong>Should it be listed after unlocking?</strong> Use <code>password</code> with <code>unlisted: true</code>. The visitor finds it in search for the rest of the visit. If not, use <code>password</code> with <code>stealth: true</code>, and they will need the link every time.</li>
+</ol>
+<p>If you're unsure between the last few, <code>password</code> with <code>unlisted: true</code> is a good default for something you share with a few people.</p>
+<h1>How the Lock Works</h1>
+<p>A login asks, &quot;Is this person allowed to have the page?&quot; An encrypted page doesn't ask anything. <strong>Everyone gets the page, and only the password makes it readable.</strong></p>
+<p><img src="/diary/notes/password-protection-on-my-obsidian-site/how-the-lock-works.svg" alt="How the password and salt become a key, the key encrypts the note, and the browser repeats the steps to unlock it"></p>
+<h2>1. From password to key</h2>
+<p>AES-256 needs a key of 256 random-looking bits. A password is short and far from random, so it goes through a <strong>key derivation function</strong> first. Quartz uses PBKDF2, which chains HMAC-SHA256 600,000 times:</p>
+<p>$$<br>
+\begin{aligned}<br>
+U_1 &amp;= \text{HMAC}<em>P(S ,|, 1) \<br>
+U_i &amp;= \text{HMAC}<em>P(U</em>{i-1}) \<br>
+K &amp;= U_1 \oplus U_2 \oplus \cdots \oplus U</em>{600000}<br>
+\end{aligned}<br>
+$$</p>
+<p>Here $P$ is the password and $S$ is the <strong>salt</strong>, 16 random bytes made fresh for each note. Two ideas do the work:</p>
+<ul>
+<li><strong>The rounds make guessing slow.</strong> Each round needs the result of the one before, so a guess can't be shortened. A visitor pays this cost once. An attacker pays it for every guess.</li>
+<li><strong>The salt makes every note a separate problem.</strong> Two notes with the same password get unrelated keys, so nobody can prepare a table of answers in advance.</li>
+</ul>
+<p>The rounds add cost, not randomness. A weak password is still weak, only slower to try.</p>
+<h2>2. From key to locked page</h2>
+<p>The note's HTML is encrypted with <strong>AES-256-GCM</strong>, which does two jobs at once.</p>
+<p>It hides the text. AES encrypts a counter to produce a stream of random-looking bits, and the text is XORed with that stream. This is also why the starting value, the <strong>IV</strong>, must never repeat for the same key. If it did, XORing two locked pages would cancel the stream and leave the two texts mixed together.</p>
+<p>It also detects changes. GCM computes a 128-bit <strong>authentication tag</strong> over the encrypted text. Change one bit, and the tag no longer matches.</p>
+<p>What ends up in the page is a single block of data:</p>
+<table>
+<thead>
+<tr>
+<th>Bytes</th>
+<th>Content</th>
+<th>Secret?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 to 15</td>
+<td>Salt</td>
+<td>No</td>
+</tr>
+<tr>
+<td>16 to 27</td>
+<td>IV</td>
+<td>No</td>
+</tr>
+<tr>
+<td>28 to 43</td>
+<td>Authentication tag</td>
+<td>No</td>
+</tr>
+<tr>
+<td>44 onwards</td>
+<td>Encrypted text</td>
+<td>Unreadable without the key</td>
+</tr>
+</tbody>
+</table>
+<p>The salt, the IV and the algorithm are all public. The password is the only secret.</p>
+<h2>3. Back to text, in the browser</h2>
+<p>The browser takes the typed password and the salt from the page, repeats the 600,000 rounds, and gets a key. Then it checks the tag.</p>
+<p><strong>The tag is the password check.</strong> A wrong password gives a wrong key, the tag doesn't match, and decryption stops. There is no stored password, or even a hash of it, on the site.</p>
+<p>All of this happens through the browser's built-in <a href="https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto">Web Crypto API</a>. The password is never sent anywhere.</p>
+<h2>The hidden index</h2>
+<p>Search, the graph and the explorer read one public file that lists every page. Unlisted notes can't be in it, or they wouldn't be hidden.</p>
+<p>So Quartz writes a second file for them. Each entry holds a note's title, address, tags and links, encrypted with that note's own password and carrying no label. After you unlock something, the browser tries your password on every entry, and the ones that open join your explorer. Stealth notes get no entry at all.</p>
+<h1>How Strong Is It?</h1>
+<p>The locked page is public, so an attacker can download it once and guess on their own computer. No server is there to slow them down or notice.</p>
+<p>One RTX 4090 graphics card manages <a href="https://gist.github.com/Chick3nman/32e662a5bb63bc4f51b847bb422222fd">about 8.87 million PBKDF2-SHA256 guesses a second at 999 rounds</a>. At 600,000 rounds, that comes down to roughly 14,800 a second.</p>
+<table>
+<thead>
+<tr>
+<th>Password, chosen at random</th>
+<th>Average time to guess, one RTX 4090</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6 digits</td>
+<td>34 seconds</td>
+</tr>
+<tr>
+<td>8 lowercase letters</td>
+<td>82 days</td>
+</tr>
+<tr>
+<td>6 characters of any kind, like my samples</td>
+<td>290 days</td>
+</tr>
+<tr>
+<td>8 letters and digits, mixed case</td>
+<td>230 years</td>
+</tr>
+<tr>
+<td>5 random dictionary words, from a list of 7,776</td>
+<td>30 million years</td>
+</tr>
+</tbody>
+</table>
+<p>My two samples are fine for a demo and too short for anything else. More graphics cards divide these times, and a password a person made up falls much sooner than a random one. <strong>Five or more random words</strong> is a good rule, with a different password for each group of people.</p>
+<h1>What the Lock Doesn't Hide</h1>
+<p>Building the site and searching its files for text that should be secret turns up a few surprises:</p>
+<ul>
+<li><strong>Headings.</strong> They stay readable in the outline. Look at the right side of the first screenshot: the note is locked, and its headings are all there. This is true for unlisted and stealth notes too.</li>
+<li><strong>The title, description and tags.</strong> They sit outside the encrypted part, on the page itself.</li>
+<li><strong>Outgoing links.</strong> The public index keeps the links of a listed note even when its text is locked. My first sample links to the hidden one, so the address of the &quot;hidden&quot; note is sitting in a public file.</li>
+<li><strong>Images and PDFs.</strong> They are separate files with their own addresses, and they are not encrypted.</li>
+<li><strong>A single block embedded in a public note.</strong> Writing <code>![[note#^block]]</code> copies that block out in plain text.</li>
+</ul>
+<p>Most of these have one cause. Encryption is one of the last steps of the build, and other plugins have already copied what they need by then.</p>
+<p>The images have a catch of their own. <code>publishAssets: referenced</code> keeps them private, but Quartz can't see the images inside a locked note, so they aren't published at all and show up broken after unlocking.</p>
+<h1>What Else I Could Use</h1>
+<p>Prices and features are as of December 2026.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Where the check happens</th>
+<th>What you get</th>
+<th>The catch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://obsidian.md/help/publish/security">Obsidian Publish</a></td>
+<td>Their server</td>
+<td>Several passwords, each with a nickname</td>
+<td>It locks the whole site, not single notes, and the service is paid</td>
+</tr>
+<tr>
+<td><a href="https://vercel.com/docs/deployment-protection/usage-and-pricing">Vercel Password Protection</a></td>
+<td>Vercel's server</td>
+<td>A switch in the dashboard</td>
+<td>$20 a month per project, on the Pro plan</td>
+</tr>
+<tr>
+<td><a href="https://vercel.com/changelog/protect-production-deployments-for-free-on-every-plan">Vercel Authentication</a></td>
+<td>Vercel's server</td>
+<td>Free on every plan</td>
+<td>Visitors need a Vercel account with access to the project</td>
+</tr>
+<tr>
+<td><a href="https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/self-hosted-public-app/">Cloudflare Access</a></td>
+<td>Cloudflare's server</td>
+<td>A sign-in per person, by emailed code, <a href="https://www.cloudflare.com/plans/">free for under 50 users</a></td>
+<td>The domain has to be on Cloudflare</td>
+</tr>
+<tr>
+<td><a href="https://github.com/robinmoisson/staticrypt">StatiCrypt</a></td>
+<td>The browser</td>
+<td>The same idea as Quartz, for any HTML file</td>
+<td>It locks whole files in a separate step, and uses AES-CBC</td>
+</tr>
+<tr>
+<td><a href="https://vercel.com/docs/routing-middleware">Routing Middleware</a></td>
+<td>My own code, on Vercel</td>
+<td>Full control, on every plan</td>
+<td>I write it and look after it</td>
+</tr>
+<tr>
+<td><a href="https://github.com/quartz-community/encrypted-pages">Quartz encrypted pages</a></td>
+<td>The browser</td>
+<td>One line in the note</td>
+<td>Everything in the section above</td>
+</tr>
+</tbody>
+</table>
+<h1>The Closest Rival</h1>
+<p>The strongest alternative for this site is the server check with <strong>Routing Middleware</strong>. The site already runs on Vercel, and a small script there can look at every request before a file is sent.</p>
+<p><img src="/diary/notes/password-protection-on-my-obsidian-site/two-kinds-of-lock.svg" alt="A server check sends the page only to the right password, while an encrypted page goes to everyone and is unlocked in the browser"></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Server check</th>
+<th>Encrypted page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Who receives the page</strong></td>
+<td>Only people with the password</td>
+<td>Everyone, in locked form</td>
+</tr>
+<tr>
+<td><strong>Guessing</strong></td>
+<td>Can be limited and logged</td>
+<td>Unlimited, on the attacker's computer</td>
+</tr>
+<tr>
+<td><strong>Images, headings, links</strong></td>
+<td>Can be protected too</td>
+<td>Stay visible</td>
+</tr>
+<tr>
+<td><strong>Changing the password</strong></td>
+<td>Takes effect for every new visit</td>
+<td>Old copies still open with the old password</td>
+</tr>
+<tr>
+<td><strong>Setup</strong></td>
+<td>Code, a password page, a cookie, a list of paths</td>
+<td>One property</td>
+</tr>
+<tr>
+<td><strong>Where the rule lives</strong></td>
+<td>In the site's code</td>
+<td>In the note, so I set it from Obsidian</td>
+</tr>
+<tr>
+<td><strong>Moving to another host</strong></td>
+<td>Written again</td>
+<td>Nothing to change</td>
+</tr>
+</tbody>
+</table>
+<p>As a lock, the server check is better. It wins the first four rows, and those are the ones about security.</p>
+<p>The last three rows are what it would cost. It turns a folder of files into a site with code to maintain, and if I forgot to add a path, that note would be open. With Quartz, the lock travels with the note. I add a line, publish, and it is locked on any host that can serve files.</p>
+<p>So this is a trade: a weaker lock, for one that takes no upkeep.</p>
+<h1>When to Use It</h1>
+<ul>
+<li>Notes for a few people, shared as a link and a password</li>
+<li>Drafts you want read before they are public</li>
+<li>Study or project notes that aren't secret, but aren't for everyone</li>
+<li>Any static site where adding a server would be the biggest part of the job</li>
+</ul>
+<h1>When Not to Use It</h1>
+<ul>
+<li><strong>Passwords, API keys, financial or medical records, or work data.</strong> Don't publish them in any form.</li>
+<li><strong>When you need to take access back.</strong> Someone who saved the old page can always open it with the old password.</li>
+<li><strong>When you need to know who read it.</strong> Everyone types the same password.</li>
+<li><strong>When the images are the private part.</strong></li>
+<li><strong>When the repository is public.</strong> The note and its password are plain text there, and stay in its history.</li>
+</ul>
+<h1>How It Has Gone So Far</h1>
+<p>It's early. The first locked note went online on 26 December, and both of them are samples, so this is a report on the setup and not on months of use.</p>
+<p>The setup was the easy part. The encryption plugin was already on in my Quartz configuration, so locking a note took one line.</p>
+<p>The surprises were all around the lock, not in it. The cryptography does its job. The headings, the description and that one link gave away more than the password protected. So here is a short checklist for any locked note:</p>
+<ol>
+<li>Use a long, random password that isn't used anywhere else.</li>
+<li>Write the title, headings, description and tags as if they were public, because they are.</li>
+<li>Keep private images out.</li>
+<li>Don't link to a hidden note from a listed one, even if that one is locked.</li>
+<li>Open the page in a private window and read what a stranger would see.</li>
+</ol>
+<h1>References</h1>
+<p><strong>My other posts</strong></p>
+<ul>
+<li><a href="/diary/notes/publish-obsidian-with-quartz">Publishing My Obsidian Notes with Quartz 5</a>: how the site is built, and why I chose Quartz</li>
+<li><a href="/diary/blogs/how-i-ended-up-with-my-obsidian">How I Ended Up With My Obsidian</a>: the vault behind it</li>
+</ul>
+<p><strong>Quartz</strong></p>
+<ul>
+<li><a href="https://quartz.jzhao.xyz/features/private-pages">Private pages</a>, in the Quartz documentation</li>
+<li><a href="https://github.com/quartz-community/encrypted-pages">Encrypted pages</a>, the plugin and its source code</li>
+</ul>
+<p><strong>Cryptography</strong></p>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc8018">RFC 8018</a>, which defines PBKDF2 and explains the salt and the rounds</li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/38/d/final">NIST SP 800-38D</a>, the standard for GCM</li>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">OWASP Password Storage Cheat Sheet</a>, where the 600,000 rounds come from</li>
+</ul>
+]]></content:encoded>
+            <author>hi@gopalverma.com (Gopal Verma)</author>
+        </item>
+        <item>
+            <title><![CDATA[How I Ended Up With My Obsidian]]></title>
+            <link>https://gopalverma.com/diary/blogs/how-i-ended-up-with-my-obsidian</link>
+            <guid>https://gopalverma.com/diary/blogs/how-i-ended-up-with-my-obsidian</guid>
+            <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[The setup I kept after turning off nine plugins. What I use Obsidian for, what I keep out of it, how it compares with Logseq, how GitHub, Vercel and Claude Code fit around it, and who I would and wouldn't suggest it to.]]></description>
+            <content:encoded><![CDATA[<p>I turned off nine plugins before Obsidian became useful to me.</p>
+<p>I had installed eleven, along with eighteen themes, because each one looked like something a proper second brain should have. What I had built was a hobby. What I needed was a place to look when I forgot something.</p>
+<p>This is the setup I ended up with. I'll cover what it does for me, what I keep out of it, what else I could have picked, and how it works when I'm at my desk and when I'm not.</p>
+<p><img src="/diary/blogs/how-i-ended-up-with-my-obsidian/vault.webp" alt="My vault in Obsidian, with the folders on the left, a note in the middle and the graph on the right"></p>
+<p>One warning first. I have used it seriously for seven days. That is long enough to know why I chose it, and too short to call it a habit.</p>
+<h1>What I use it for</h1>
+<p>Obsidian holds the things I want to think about again.</p>
+<ul>
+<li><strong>Daily notes.</strong> Tasks carried over from yesterday, today's tasks, and the scribbles worth keeping from my paper diary.</li>
+<li><strong>Study notes.</strong> One folder per subject, one topic per note, with a table that shows which lessons are done.</li>
+<li><strong>Book notes.</strong> A few ideas in my own words, and where I might use them.</li>
+<li><strong>Meetings and people.</strong> Each person is a note. Open it, and the backlinks show every meeting that mentions them.</li>
+<li><strong>Side projects.</strong> A status, a next step, and links to everything around them.</li>
+</ul>
+<p>The tables come from Bases, which is built in. A base is a live view of my notes. I write the note once, and the table updates itself.</p>
+<h1>What I don't use it for</h1>
+<p>This list did more for me than any plugin.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Job</th>
+<th style="text-align:left">Where it lives</th>
+<th style="text-align:left">Why not Obsidian</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Rough notes during the day</td>
+<td style="text-align:left">Paper</td>
+<td style="text-align:left">A pen is faster, and it has no settings</td>
+</tr>
+<tr>
+<td style="text-align:left">Time and reminders</td>
+<td style="text-align:left">Google Calendar</td>
+<td style="text-align:left">A note doesn't ring</td>
+</tr>
+<tr>
+<td style="text-align:left">Money and anything with numbers</td>
+<td style="text-align:left">Google Sheets</td>
+<td style="text-align:left">Sums belong in a spreadsheet</td>
+</tr>
+<tr>
+<td style="text-align:left">Status of work projects</td>
+<td style="text-align:left">Excel</td>
+<td style="text-align:left">One row per project is enough there</td>
+</tr>
+<tr>
+<td style="text-align:left">Confidential work data and passwords</td>
+<td style="text-align:left">Nowhere near the vault</td>
+<td style="text-align:left">The vault syncs to GitHub, and I found no built-in lock</td>
+</tr>
+</tbody>
+</table>
+<p>When each tool has one job, I don't have to decide where something goes.</p>
+<h1>What else I could have picked</h1>
+<p>I had three conditions. The files had to be mine, in a format that outlives the app. They had to work with Git. And I had to be able to change the tool when it annoyed me.</p>
+<p><strong>Notion</strong> is the one most people would suggest. It is better than Obsidian at working with other people, and its databases are excellent. But the notes live in Notion's cloud. Offline, you <a href="https://www.notion.com/help/use-pages-offline">download pages one by one</a>, and a database brings only the first 50 rows of its first view. For a shared team space I would pick it. For my own thinking, I want a folder.</p>
+<p><strong>A plain Markdown editor</strong>, such as Typora or VS Code, passes all three conditions. I asked myself whether I was using Obsidian as nothing more than that. What a plain editor doesn't give me out of the box is the layer on top: backlinks, a graph, and tables built from my notes.</p>
+<p><strong>Logseq</strong> came closest.</p>
+<h1>Obsidian and Logseq, side by side</h1>
+<p>Both are built around linked notes, both have a graph and plugins, and both keep your data on your own machine. This is how they compare as of December 2026.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left"></th>
+<th style="text-align:left">Obsidian</th>
+<th style="text-align:left">Logseq</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Basic unit</strong></td>
+<td style="text-align:left">A page</td>
+<td style="text-align:left">A bullet, inside an outline</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Storage</strong></td>
+<td style="text-align:left"><a href="https://obsidian.md/help/data-storage">Plain Markdown files</a></td>
+<td style="text-align:left">Markdown in the original version, a <a href="https://github.com/logseq/docs/blob/master/db-version.md">SQLite database</a> in the new one</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Source code</strong></td>
+<td style="text-align:left">Closed</td>
+<td style="text-align:left"><a href="https://github.com/logseq/logseq">Open source</a></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Price</strong></td>
+<td style="text-align:left"><a href="https://obsidian.md/pricing">Free</a>, also for work</td>
+<td style="text-align:left">Free</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Paid sync</strong></td>
+<td style="text-align:left">$4 a month, billed yearly</td>
+<td style="text-align:left"><a href="https://github.com/logseq/docs/blob/master/db-version.md#sync">For sponsors</a>, from $5 a month, or host it yourself</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Phone</strong></td>
+<td style="text-align:left">Official Android and iOS apps</td>
+<td style="text-align:left"><a href="https://itsfoss.com/comparison/obsidian-vs-logseq/">Less polished</a>, with the new version focused on iOS first</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Plugins</strong></td>
+<td style="text-align:left">One of the largest collections</td>
+<td style="text-align:left">A smaller one, with flashcards and PDF notes built in</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>State right now</strong></td>
+<td style="text-align:left">Stable</td>
+<td style="text-align:left"><a href="https://github.com/logseq/logseq">New version in beta</a>, with a warning that data loss is possible</td>
+</tr>
+</tbody>
+</table>
+<p>Logseq wins on openness, and that matters to me as a developer. If you think in bullet points, it may suit you better too.</p>
+<p>Two things decided it for me. I write in pages, not bullets. And Logseq is moving its new version from files to a database, while Obsidian's files are the reason I came. A Markdown file shows me exactly what changed in a Git diff. A database file doesn't.</p>
+<h1>The plugins that stayed</h1>
+<p>I went from 11 plugins to 2, and then slowly to 13. The second climb was different. Each one had to fix something that kept bothering me.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">What bothered me</th>
+<th style="text-align:left">What fixed it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Losing work, or not knowing what changed</td>
+<td style="text-align:left">Git</td>
+</tr>
+<tr>
+<td style="text-align:left">Getting to a day quickly</td>
+<td style="text-align:left">Calendar</td>
+</tr>
+<tr>
+<td style="text-align:left">Reaching for the mouse</td>
+<td style="text-align:left">Sidebar Keyboard Navigation, and Sidebar Focus Toggle, a small custom plugin made for this vault</td>
+</tr>
+<tr>
+<td style="text-align:left">Notes opening in the wrong place</td>
+<td style="text-align:left">Open Tab Settings</td>
+</tr>
+<tr>
+<td style="text-align:left">Numbering headings by hand</td>
+<td style="text-align:left">Number Headings</td>
+</tr>
+<tr>
+<td style="text-align:left">Typing symbols and arrows</td>
+<td style="text-align:left">Substitutions</td>
+</tr>
+<tr>
+<td style="text-align:left">Opening CSV files</td>
+<td style="text-align:left">Tablite</td>
+</tr>
+<tr>
+<td style="text-align:left">Linking people</td>
+<td style="text-align:left">At People</td>
+</tr>
+<tr>
+<td style="text-align:left">Asking questions about my own notes</td>
+<td style="text-align:left">Copilot, running Claude Code</td>
+</tr>
+<tr>
+<td style="text-align:left">Sketching an idea</td>
+<td style="text-align:left">Excalidraw</td>
+</tr>
+<tr>
+<td style="text-align:left">Putting notes online</td>
+<td style="text-align:left">Quartz Syncer</td>
+</tr>
+<tr>
+<td style="text-align:left">Opening interactive HTML pages</td>
+<td style="text-align:left">An HTML plugin</td>
+</tr>
+</tbody>
+</table>
+<p>Obsidian's own Vim mode is on, so I write the way I do in Neovim. Templates, Bases and Canvas are built in. I would learn those three before installing anything.</p>
+<h1>A vault that behaves like a codebase</h1>
+<p>This is where Obsidian stopped feeling like a notes app to me. A vault is a folder of text files, and I already know what to do with one of those.</p>
+<p><img src="/diary/blogs/how-i-ended-up-with-my-obsidian/how-it-connects.svg" alt="How the vault, GitHub, Claude Code and Vercel connect"></p>
+<p><strong>GitHub</strong> holds the whole vault in one private repository, settings included. I get history, a backup, and a way to undo a bad evening. Bigger changes arrive as pull requests, so I read them before they touch my notes.</p>
+<p><strong>Claude Code</strong> works on the same files. It keeps the bases and CSS in order, cleans up rough notes, and drafts lessons that I then work through. A <code>CLAUDE.md</code> file in the vault tells it how I write and where things go, the same way it would in a code project. Its notes stay in their own folder. My daily note is mine.</p>
+<p><strong>Vercel</strong> serves the part I want to share. I mark a note with <code>publish: true</code>, and it ends up on <a href="https://obsidian.gopalverma.com">obsidian.gopalverma.com</a>.</p>
+<p>One lesson came the hard way. I tracked every file, including two shortcuts that pointed to a folder on my Mac. My phone couldn't create them, and every pull failed until I took them out. Sync your settings, but never sync something that exists on only one machine.</p>
+<h1>When I'm at my computer</h1>
+<p>I open today's note with <code>Cmd+Shift+D</code> and move around with the keyboard. If I need help with a note, <code>Ctrl+K</code> opens Claude Code in the right sidebar, next to what I'm writing. It can read the vault, so I don't paste anything into a chat window.</p>
+<p>For a bigger job, such as reorganising a folder, I describe it in the Claude app. It works in the vault folder on my Mac, and I watch the files change in Obsidian.</p>
+<p><img src="/diary/blogs/how-i-ended-up-with-my-obsidian/claude-beside-obsidian.webp" alt="A study note in Obsidian on the left, with the Claude app working on the same vault on the right"></p>
+<h1>When I'm away from it</h1>
+<p>My phone does two different jobs.</p>
+<p><strong>Reading and small edits</strong> happen in Obsidian on Android. The vault is a Git clone, and I pull before I read. I should be honest about this part: the Git plugin's own page calls mobile support <a href="https://github.com/Vinzent03/obsidian-git#mobile-support-experimental">very unstable</a>, and I have fought a screen full of merge conflicts to confirm it.</p>
+<p><strong>Everything else</strong> happens by message. I open the Claude app and type what I need, or say it out loud. I can send a photo of a notebook page and get it back as a structured note.</p>
+<p>What happens next depends on my Mac. If it is awake, the change goes straight into the vault. If it isn't, the change goes to GitHub as a pull request. I read it on my phone, merge it, and pull.</p>
+<p><img src="/diary/blogs/how-i-ended-up-with-my-obsidian/phone-to-vault.svg" alt="How a message from my phone reaches the vault"></p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left"></th>
+<th style="text-align:left">At my computer</th>
+<th style="text-align:left">On my phone</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Write</strong></td>
+<td style="text-align:left">Obsidian, with Vim keys</td>
+<td style="text-align:left">Obsidian for small edits</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Ask</strong></td>
+<td style="text-align:left">Claude Code in the sidebar</td>
+<td style="text-align:left">The Claude app, by text or voice</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Capture</strong></td>
+<td style="text-align:left">A template</td>
+<td style="text-align:left">A photo of the page</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Save</strong></td>
+<td style="text-align:left">Commit and sync</td>
+<td style="text-align:left">Merge the pull request, then pull</td>
+</tr>
+</tbody>
+</table>
+<p>The laptop can stay closed, and the notes still move.</p>
+<h1>The aftertaste</h1>
+<p><strong>Setting it up</strong> was exciting first and exhausting soon after. On the first day I wrote that it felt &quot;calm and personal, not like another app that holds my data&quot;. Two days later I was overwhelmed by it. Both were true. Obsidian lets you change everything, and changing things feels a lot like working.</p>
+<p><strong>Using it</strong> is quieter. The useful moments are small. A person's note lists every meeting that mentions them. One word in search brings back a page from my notebook.</p>
+<p>What bothers me is the gap between the two. I have many more lessons in the vault than I have finished. The tool can hold my notes. It can't do the thinking, and no plugin will fix that.</p>
+<h1>Who I'd suggest it to</h1>
+<ul>
+<li><strong>Developers.</strong> You already know Markdown, Git and folders. Most of the learning curve is gone before you start.</li>
+<li><strong>People who learn across subjects.</strong> Links pay off when one topic keeps leading to another.</li>
+<li><strong>People who want to keep notes for years.</strong> If Obsidian disappeared tomorrow, I would still have a folder I can open anywhere.</li>
+<li><strong>Keyboard people.</strong> Nearly everything can have a hotkey.</li>
+</ul>
+<h1>Who I wouldn't</h1>
+<ul>
+<li><strong>Teams that write together.</strong> Use Notion or Google Docs. Obsidian is at its best with one person.</li>
+<li><strong>People who want it ready on day one.</strong> An empty vault is really empty. Apple Notes or Google Keep will serve you sooner.</li>
+<li><strong>People who live on their phone.</strong> The app is good, but free sync through Git is not. Pay for Obsidian Sync, or choose something else.</li>
+<li><strong>People who love tweaking more than writing.</strong> I say this with affection, because I'm one of them. If you go ahead, set a limit first. Mine is that a plugin must solve a problem I've had more than once.</li>
+</ul>
+<h1>Where I ended up</h1>
+<p>I came looking for a second brain. What I have is a folder that I own, with a good app on top, a history behind it, and an assistant that knows the rules of the house. That is less magical than what I had imagined, and more useful.</p>
+<p>If you want to try it, start with one folder and three templates. Add the first plugin when something has annoyed you twice.</p>
+<p>I also built my own version of Obsidian Publish, so some of these notes are now a website. I wrote down how it works, what I compared, and what to watch out for: <a href="https://gopalverma.com/diary/notes/publish-obsidian-with-quartz">Publishing My Obsidian Notes with Quartz 5</a>.</p>
+]]></content:encoded>
+            <author>hi@gopalverma.com (Gopal Verma)</author>
+        </item>
+        <item>
+            <title><![CDATA[Publishing My Obsidian Notes with Quartz 5]]></title>
+            <link>https://gopalverma.com/diary/notes/publish-obsidian-with-quartz</link>
+            <guid>https://gopalverma.com/diary/notes/publish-obsidian-with-quartz</guid>
+            <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Why I built obsidian.gopalverma.com instead of paying for Obsidian Publish, the other options out there, and how Quartz 5, Quartz Syncer and Vercel turn my notes into a website.]]></description>
+            <content:encoded><![CDATA[<p>I take notes in <a href="https://obsidian.md/">Obsidian</a>, and some of them are worth sharing. They now live at <a href="https://obsidian.gopalverma.com">obsidian.gopalverma.com</a>, a free, self-hosted stand-in for Obsidian Publish, built with <a href="https://quartz.jzhao.xyz">Quartz 5</a>.</p>
+<p><img src="/diary/notes/publish-obsidian-with-quartz/site.webp" alt="A book note on obsidian.gopalverma.com, with the file explorer on the left and the graph on the right"></p>
+<h1>Why Not Just Copy Notes into This Website?</h1>
+<p>This website is built with Next.js and MDX, and each post is written for it. Obsidian notes are different. They use <code>[[wikilinks]]</code>, callouts, embeds, tags and properties, and much of their value is in how they link to each other. Plain MDX understands none of that, so every note would need converting by hand, and again after every edit.</p>
+<p>I needed something that:</p>
+<ul>
+<li>Reads Obsidian's own Markdown, with no conversion</li>
+<li>Publishes only the notes I pick, from inside Obsidian</li>
+<li>Keeps the graph, backlinks, search and link previews</li>
+<li>Runs on my own domain, for free</li>
+<li>Can be made to look like my vault</li>
+</ul>
+<h1>The Options</h1>
+<p>Prices and features are as of December 2026.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Cost</th>
+<th>What you get</th>
+<th>The catch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://obsidian.md/publish">Obsidian Publish</a></td>
+<td>$8 per site a month billed yearly, $10 billed monthly</td>
+<td>The official service: no setup, graph, search, passwords, custom domain</td>
+<td>A recurring cost, and plugins that render code blocks, like Dataview, don't work by default</td>
+</tr>
+<tr>
+<td><a href="https://github.com/oleeskild/obsidian-digital-garden">Digital Garden</a></td>
+<td>Free</td>
+<td>A plugin that publishes to your GitHub repo, hosted on Vercel or Netlify, with graph, search and Obsidian themes</td>
+<td>Updating the template replaces its layout files, along with any changes you made to them</td>
+</tr>
+<tr>
+<td><a href="https://flowershow.app/pricing">Flowershow</a></td>
+<td>Free plan, or Premium from $3 a month billed yearly</td>
+<td>Hosted, with sync from Obsidian or GitHub</td>
+<td>Custom domain and full-text search need Premium</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KosmosisDire/obsidian-webpage-export">Webpage HTML Export</a></td>
+<td>Free</td>
+<td>Exports a vault as HTML that looks like Obsidian, with search and graph</td>
+<td>It only makes the files; hosting them is up to you</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Enveloppe/obsidian-enveloppe">Enveloppe</a> with Hugo, Jekyll or MkDocs</td>
+<td>Free</td>
+<td>Converts notes and pushes them to GitHub for any site generator</td>
+<td>You put together the graph, backlinks and previews yourself</td>
+</tr>
+<tr>
+<td><a href="https://quartz.jzhao.xyz">Quartz 5</a></td>
+<td>Free</td>
+<td>A site generator made for linked notes, with plugins and full access to the code</td>
+<td>You run and update it yourself</td>
+</tr>
+</tbody>
+</table>
+<h1>Why Quartz 5</h1>
+<p><strong>Obsidian Publish</strong> is the easiest choice, and the right one if you never want to touch a terminal. It costs $96 a year for one site, though, and I already have a domain and a Vercel account.</p>
+<p><strong>Digital Garden</strong> is the closest competitor, so it deserves a proper comparison.</p>
+<h2>Quartz 5 vs Digital Garden</h2>
+<p>They have a lot in common. Both are free and open source, publish only the notes you mark, and can deploy to Vercel. Both handle wikilinks, callouts, embeds, Mermaid, maths, Canvas, Bases and Excalidraw, and both have search, a graph, backlinks, link previews, plugins and Obsidian themes.</p>
+<p><strong>What Digital Garden does better</strong> is convenience. One plugin covers everything: publishing, Dataview queries, themes and site settings all live inside Obsidian, and a button opens a pull request when the site template has an update. Quartz on its own is a command-line tool configured in YAML.</p>
+<p><a href="https://github.com/saberzero1/quartz-syncer">Quartz Syncer</a> closes much of that gap. It publishes from inside Obsidian, on desktop or mobile, with no terminal, and turns Dataview queries into plain content on the way. It was even built on top of Digital Garden at first. You still set up and customise the site in code, though.</p>
+<p><strong>What Quartz 5 does better</strong> is the website itself:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Quartz 5</th>
+<th>Digital Garden</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Page layout</strong></td>
+<td>Page frames: a different layout for each type of page, chosen in the config</td>
+<td>One note template, with slots for plugins and your own components</td>
+</tr>
+<tr>
+<td><strong>Updates</strong></td>
+<td>A Git merge that keeps your changes and shows conflicts</td>
+<td>A pull request that replaces the template's files, including any you edited</td>
+</tr>
+<tr>
+<td><strong>Moving between notes</strong></td>
+<td>Fetches linked notes ahead of time and opens them without a full reload</td>
+<td>A normal page load</td>
+</tr>
+<tr>
+<td><strong>Social previews</strong></td>
+<td>An image made for every page</td>
+<td>Tags you add yourself</td>
+</tr>
+<tr>
+<td><strong>Password-protected notes</strong></td>
+<td>A built-in plugin encrypts the page</td>
+<td>Not built in</td>
+</tr>
+<tr>
+<td><strong>Tags</strong></td>
+<td>A page for every tag</td>
+<td>Clicking a tag opens a search</td>
+</tr>
+<tr>
+<td><strong>Extras</strong></td>
+<td>Reader mode, short links and citations, as plugins</td>
+<td>PlantUML diagrams and note icons</td>
+</tr>
+</tbody>
+</table>
+<p><strong>For me, the first two rows matter most.</strong> My notes site looks like the Obsidian app, which meant replacing the whole page and not just restyling it. In Quartz, that is a new frame in its own file, plus a few small edits to existing ones, and an upgrade merges around it. In Digital Garden, I would be editing the note template, and every template update would propose putting the original back.</p>
+<p>So the trade is convenience for control, and with Quartz Syncer I give up very little convenience.</p>
+<h1>How It Works</h1>
+<pre><code class="language-txt">Obsidian vault
+   |   add &quot;publish: true&quot; to a note, then publish with Quartz Syncer
+   v
+GitHub repo (content/)
+   |   every push to main starts a deploy
+   v
+Vercel runs &quot;npx quartz build&quot;
+   |
+   v
+obsidian.gopalverma.com (static files)
+</code></pre>
+<h2>1. Pick a note</h2>
+<p>A note is offered for publishing only when its properties say so:</p>
+<pre><code class="language-yaml">---
+publish: true
+tags:
+  - book
+---
+</code></pre>
+<h2>2. Publish from Obsidian</h2>
+<p>The <a href="https://github.com/saberzero1/quartz-syncer">Quartz Syncer</a> plugin compares the vault with the site, shows what changed, and commits the notes to the repo. It needs the repo, the branch, the content folder and a GitHub token that can write to that repo.</p>
+<h2>3. Configure Quartz</h2>
+<p>The configuration is a list of plugins with their options and positions. This is a shortened version of mine:</p>
+<pre><code class="language-yaml">configuration:
+  pageTitle: Gopal's Obsidian Publications
+  baseUrl: obsidian.gopalverma.com
+plugins:
+  - source: &quot;@quartz-community/obsidian-flavored-markdown&quot;
+    enabled: true
+    order: 40
+  - source: &quot;@quartz-themes/core&quot;
+    enabled: true
+    options:
+      theme: Things
+      snippets:
+        - ./snippets/clean-tables.css
+        - ./snippets/h2-line.css
+  - source: &quot;@quartz-community/backlinks&quot;
+    enabled: true
+    layout:
+      position: right
+      priority: 50
+</code></pre>
+<h2>4. Deploy on Vercel</h2>
+<p>The build settings live in <code>vercel.json</code>, so there is nothing to fill in on the dashboard:</p>
+<pre><code class="language-json">{
+  &quot;framework&quot;: null,
+  &quot;installCommand&quot;: &quot;npm ci&quot;,
+  &quot;buildCommand&quot;: &quot;(git fetch --unshallow || true) &amp;&amp; npx quartz plugin install &amp;&amp; npx quartz build&quot;,
+  &quot;outputDirectory&quot;: &quot;public&quot;,
+  &quot;cleanUrls&quot;: true
+}
+</code></pre>
+<p>The <code>git fetch --unshallow</code> part is there because Vercel clones only recent history, and Quartz uses the Git history to date notes that have no date of their own.</p>
+<h1>Making It Look Like Obsidian</h1>
+<p>The default Quartz layout is a clean blog-like page. I wanted the site to feel like opening my vault, so I wrote a custom page frame that follows the desktop app:</p>
+<ul>
+<li><strong>Left:</strong> the file explorer and search</li>
+<li><strong>Middle:</strong> tabs, back and forward arrows, a reading view and a status bar</li>
+<li><strong>Right:</strong> the outline, graph and backlinks, one pane at a time</li>
+</ul>
+<p>It comes to roughly 2,300 lines across the frame, its styles, the tab and sidebar behaviour, and a graph I wrote to match Obsidian's own.</p>
+<h1>What to Watch Out For</h1>
+<ul>
+<li><strong><code>publish: true</code> is checked by Quartz Syncer, not by the build.</strong> A note copied into <code>content/</code> by hand goes live without it, unless you turn on the <code>explicit-publish</code> plugin.</li>
+<li><strong>Every file in <code>content/</code> is published,</strong> including images and PDFs that no note links to.</li>
+<li><strong>Drafts and passwords protect the website, not the repo.</strong> The note and its password are still plain text in Git, so think twice before making the repo public.</li>
+<li><strong><code>npx quartz sync</code> can be risky next to Quartz Syncer.</strong> With <code>--no-pull</code> it force-pushes, which can erase notes published from Obsidian. I use plain <code>git pull</code> and <code>git push</code>.</li>
+<li><strong>Updates are my job.</strong> Quartz upgrades are merged by hand, and the more I customise, the more conflicts I can expect.</li>
+</ul>
+<h1>Which One Should You Pick?</h1>
+<ul>
+<li><strong>No setup, and paying is fine:</strong> Obsidian Publish</li>
+<li><strong>Free, quick to set up, and managed from inside Obsidian:</strong> Digital Garden</li>
+<li><strong>You already have a Hugo, Jekyll or MkDocs site:</strong> Enveloppe</li>
+<li><strong>Free, fast to browse, and yours to shape:</strong> Quartz 5</li>
+</ul>
+<p>You can see the result at <a href="https://obsidian.gopalverma.com">obsidian.gopalverma.com</a>. The <a href="https://obsidian.gopalverma.com/book-notes/meditations">Meditations</a> note is a good place to start.</p>
+]]></content:encoded>
+            <author>hi@gopalverma.com (Gopal Verma)</author>
+        </item>
+        <item>
+            <title><![CDATA[Seven Books That Stayed With Me This Year]]></title>
+            <link>https://gopalverma.com/diary/blogs/books-i-read-in-2026</link>
+            <guid>https://gopalverma.com/diary/blogs/books-i-read-in-2026</guid>
+            <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Two books on Zomato, one on graphs, one on soldiers, one by a Roman emperor, one on the stock market and one on mathematics. What drew me to each, how it felt to read, what stayed afterwards, and what I plan to do about it.]]></description>
+            <content:encoded><![CDATA[<p>I read seven books this year. That isn't a number anyone puts on a poster, and I'm fine with that.</p>
+<p>I used to treat reading the way I treated side projects: start many, finish few, and feel good about the starting. This year I wanted to finish what I picked up, and then ask one question before moving on. <em>What will I do differently because of this?</em></p>
+<p>Some of these books answered that clearly. One or two didn't, and I've said so. For each, I've written down what drew me to it, how it felt to read, the aftertaste it left, and what I'm taking with me.</p>
+<h1>Unseen</h1>
+<p><img src="/diary/blogs/books-i-read-in-2026/unseen.jpg" alt="Unseen by Megha Vishwanath"></p>
+<p>I knew Zomato as most people do, as an app on my phone. I build products myself, so I wanted to know what it had cost to build that one.</p>
+<p>I expected a victory lap. What I got was much more uncomfortable. There is the boy from a small town in Punjab who stuttered. There is the overseas expansion, and the Urbanspoon acquisition that was later written off. There is the long stretch where Deepinder Goyal refused to see that food delivery would become bigger than listings. And there is my favourite episode, where the company is months away from running out of money, so he and his team fly to Uber's headquarters without an appointment and come back with the Uber Eats India deal.</p>
+<p>I read it with some caution. Megha Vishwanath is a former journalist who now works at Zomato, and at times the admiration shows. But a book written only to flatter would have left out half of what is in here.</p>
+<p><strong>The aftertaste</strong> was restlessness, with a little unease mixed in. The book doesn't pretend that success brought him peace, and I kept thinking about that after the business lessons had faded.</p>
+<p><strong>What I learned</strong> is that being wrong for a long time is survivable, as long as you are willing to turn when the evidence finally reaches you. The stubbornness that made him miss delivery is the same stubbornness that put him on that flight. I don't think you get to keep only the useful half.</p>
+<p><strong>How I'm applying it:</strong> for anything I build, I want to write down early what would convince me that I'm wrong. It is much easier to be honest about that before I'm attached to the answer.</p>
+<h1>CULTure at Zomato</h1>
+<p><img src="/diary/blogs/books-i-read-in-2026/culture-at-zomato.jpg" alt="CULTure at Zomato by Deepinder Goyal, with Ashish Goel and Naina Sahni"></p>
+<p>This one belongs next to <em>Unseen</em>. One is an account of the man, and the other is the man explaining how he wants people to work.</p>
+<p>It began as an internal handbook for new employees, and it reads like one. Short pages, big type, illustrations, one idea at a time. You can finish it in an evening. The designer in me enjoyed it as an object before I had formed any opinion on the content.</p>
+<p>My feelings about the content are mixed. Some pages hit hard. Others are the kind of line that looks good on an office wall and means whatever the reader wants it to mean. And the first four letters of the title are in capitals for a reason. The distance between a strong culture and a cult is something every ambitious company should think about more than it does.</p>
+<p><strong>The aftertaste</strong> was a question I couldn't shake: if someone followed me around for a week, what would they say my principles are? I suspect the list would differ from the one I'd write myself.</p>
+<p><strong>What I learned</strong> came mostly from one idea, that there is an easy way and a right way to do anything, and that the right way compounds. I've seen this in code for years. The shortcut that saves an hour today comes back in three months and takes a weekend.</p>
+<p><strong>How I'm applying it:</strong> culture isn't only a company's job. Each of us brings a small one to our desk, made of whatever we do repeatedly. So I'm keeping a one-page list of how I work, and I'm only allowed to add a line if I already live by it.</p>
+<h1>The Art of Thinking in Graphs</h1>
+<p><img src="/diary/blogs/books-i-read-in-2026/the-art-of-thinking-in-graphs.jpg" alt="The Art of Thinking in Graphs by Dolev Erez"></p>
+<p>If you read my post on <a href="/diary/blogs/how-i-dealt-with-burnout">burnout</a>, you know why this title caught me. I only really understood statistics once I started drawing it. A book that promised to explain human behaviour through 52 graphs felt like it had been written for the way my brain works.</p>
+<p>It was the easiest read of the year. Each idea gets a graph and a short explanation, and you can open it anywhere. The Dunning-Kruger effect, the Pareto principle, loss aversion, diminishing returns. I knew many of them by name already. Seeing their shape was different.</p>
+<p>The weakness comes from the same place as the charm. With 52 ideas in about 250 pages, none of them goes deep, and human behaviour is rarely as smooth as the curve drawn for it. I'd call it a good map and a poor substitute for the territory.</p>
+<p><strong>The aftertaste</strong> was playful. For days I kept sketching axes in my head for ordinary things, like effort against result, or hours awake against quality of decisions.</p>
+<p><strong>What I learned</strong> sits mostly in one curve, the Yerkes-Dodson law. Performance rises with pressure up to a point, and then it falls. I had lived on the wrong side of that curve last year without having a picture for it. I thought I needed to push harder, when pushing was the problem.</p>
+<p><strong>How I'm applying it:</strong> when I'm stuck, I try to draw the relationship before I argue about it. At work that means one honest chart before a paragraph of explanation. For myself, it means asking which side of the curve I'm on before I add more effort.</p>
+<h1>Balidan</h1>
+<p><img src="/diary/blogs/books-i-read-in-2026/balidan.jpg" alt="Balidan by Swapnil Pandey"></p>
+<p>I come from Uttarakhand. In the hills, the army isn't an abstract idea. It is part of ordinary life, and so is the respect that comes with it. I went to this book with that respect, and with very little knowledge of what the Para Special Forces actually do.</p>
+<p><em>Balidan</em> means sacrifice, and it is also the name of the badge these men wear. Swapnil Pandey built the book from more than two hundred interviews with their friends and families, and that choice makes it what it is. Colonel Santosh Mahadik and Captain Tushar Mahajan are soldiers here, but they are also somebody's son, somebody's friend, somebody who was expected back home.</p>
+<p>I couldn't read it quickly. The operations are gripping, but the parts that stopped me were the quiet ones, about the people who have to keep living after the headline is gone.</p>
+<p><strong>The aftertaste</strong> was heavy, and then humbling. I spend my days with problems that feel urgent: a late report, a broken build, a number that doesn't tie out. After this book I had to be honest about how small most of them are.</p>
+<p><strong>What I learned</strong> is that courage, in these pages, looks a lot like preparation. These men trained for years so that on the worst day of their lives they could do their job. There is very little drama in how they talk about it.</p>
+<p>I don't want to turn their lives into a productivity lesson. That would be cheap. <strong>What I'm taking from it</strong> is smaller and more personal: to complain less, to prepare properly for what I've said I will do, and to remember the names. Remembering is the least a reader owes them.</p>
+<h1>Meditations</h1>
+<p><img src="/diary/blogs/books-i-read-in-2026/meditations.jpg" alt="Meditations by Marcus Aurelius"></p>
+<p>It is hard not to have heard of this one. It gets quoted so often online that I had started to avoid it, assuming I already knew what it said. I didn't.</p>
+<p>What the quotes don't tell you is that he never meant it for us. These are private notes from a Roman emperor to himself, many of them written while he was away at war. That changes how you read it. When he repeats a point for the fifth time, he isn't lecturing anyone. He is reminding himself, because he forgot again.</p>
+<p>I found that deeply comforting. One of the most powerful men of his time still had to talk himself out of bed in the morning, and still had to prepare himself to deal with difficult people without becoming one.</p>
+<p>It isn't a book to read straight through. It repeats itself and some passages are dense. A few pages at a time suited it better.</p>
+<p><strong>The aftertaste</strong> was calm, the kind you notice a few hours later, when something irritating happens and you respond a little slower than usual.</p>
+<p><strong>What I learned</strong> is the oldest idea in it: separate what happened from what I'm telling myself about what happened. I wrote recently about <a href="/diary/blogs/every-ending-has-a-doorway">endings</a>, and I think I was circling the same thought from another direction. The event is fixed. The story I attach to it is mine to examine.</p>
+<p><strong>How I'm applying it:</strong> the book opens with him listing the people he learned from and exactly what each of them taught him. I want to write my own version of that list, and to tell the people on it while I still can.</p>
+<h1>The Indian Stock Market Simplified</h1>
+<p><img src="/diary/blogs/books-i-read-in-2026/the-indian-stock-market-simplified.jpg" alt="The Indian Stock Market Simplified by Pankaj Ladha and Anant Ladha"></p>
+<p>This was the practical choice, and a slightly embarrassing one. I work in a bank. I have written long notes on <a href="/diary/notes/how-indian-loans-get-priced">how loans get priced</a>. People assume I must understand the stock market too. Credit and equity are different worlds, and I wanted to stop nodding along in one of them.</p>
+<p>It is a beginner's guide and it behaves like one. The language is plain, the context is Indian, and it doesn't make you feel slow for not knowing a term. If you already invest seriously, you will find a lot of it familiar. I was happy to start from the beginning.</p>
+<p><strong>The aftertaste</strong> was relief, followed by caution. Relief because the vocabulary stopped being a wall. Caution because understanding the words is a long way from being good at the game, and a beginner with new vocabulary is exactly the person who should go slowly.</p>
+<p><strong>What I learned</strong> is how much of this is about temperament. Most of the basics can be learned in a few weeks. Sitting still while the number on the screen is red is a different skill, and no book can teach it to you in advance.</p>
+<p><strong>How I'm applying it:</strong> I'm keeping investing and trading apart in my head, because they are different activities with different odds. Before I put money into anything, I want to be able to write in two or three plain sentences why I'm buying it and what would make me sell. If I can't write that, I don't understand it yet.</p>
+<p>This is what I'm doing with my own money. It isn't advice for yours.</p>
+<h1>How Not to Be Wrong</h1>
+<p><img src="/diary/blogs/books-i-read-in-2026/how-not-to-be-wrong.jpg" alt="How Not to Be Wrong by Jordan Ellenberg"></p>
+<p>I work with data all day, so a title like this is hard to walk past. I also had an old discomfort to settle. For a long time I saw mathematics as something other people were good at.</p>
+<p>Jordan Ellenberg is a mathematician who writes like a friend explaining something over tea. His argument is that mathematics is an extension of common sense, and he makes it with stories about lotteries, elections, medical studies and bad predictions. It demands more than the other books here. I had to slow down and reread parts of it, and I enjoyed that.</p>
+<p>The story that stayed is a famous one from the Second World War. Planes came back from combat with bullet holes, mostly in the fuselage and few around the engines. The instinct was to add armour where the holes were. The statistician Abraham Wald said to put it where the holes weren't. The planes hit in the engine were missing from the data because they had never come back.</p>
+<p><strong>The aftertaste</strong> was a healthy suspicion. I started looking at every clean dataset and wondering who didn't make it into the table.</p>
+<p><strong>What I learned</strong> connects directly to my job. A bank sees repayment history only for the loans it approved. The people it turned away are missing, just like those planes. Any conclusion drawn from the approved book alone is quietly answering a narrower question than the one being asked.</p>
+<p><strong>How I'm applying it:</strong> I'm adding one question to every analysis before I share it. <em>What is not in this data, and would it change the answer?</em> It takes five minutes, and it is the most useful habit I've taken from any book this year.</p>
+<h1>What they say together</h1>
+<p>I didn't plan a theme. Looking back, there is one anyway.</p>
+<p>A founder who missed what was in front of him. An emperor correcting himself in a private notebook. A statistician pointing at the planes that weren't there. Almost all of these books are about the difference between what is true and what we would like to be true, and about the discipline it takes to keep checking.</p>
+<p><em>Balidan</em> stands a little apart from that. It is about people who had already decided what mattered and lived accordingly. I think that is where the checking is supposed to lead.</p>
+<p>Here is the short version of what I'm carrying into next year:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Book</th>
+<th style="text-align:left">What I'm keeping</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Unseen</td>
+<td style="text-align:left">Decide early what would prove me wrong</td>
+</tr>
+<tr>
+<td style="text-align:left">CULTure at Zomato</td>
+<td style="text-align:left">Only write down principles I already live by</td>
+</tr>
+<tr>
+<td style="text-align:left">The Art of Thinking in Graphs</td>
+<td style="text-align:left">Draw it before arguing about it</td>
+</tr>
+<tr>
+<td style="text-align:left">Balidan</td>
+<td style="text-align:left">Complain less, prepare properly, remember the names</td>
+</tr>
+<tr>
+<td style="text-align:left">Meditations</td>
+<td style="text-align:left">Separate the event from the story I tell about it</td>
+</tr>
+<tr>
+<td style="text-align:left">The Indian Stock Market Simplified</td>
+<td style="text-align:left">If I can't explain why I'm buying, I don't buy</td>
+</tr>
+<tr>
+<td style="text-align:left">How Not to Be Wrong</td>
+<td style="text-align:left">Ask what is missing from the data</td>
+</tr>
+</tbody>
+</table>
+<p>If you only have time for one, read <em>How Not to Be Wrong</em> if you work with numbers, and <em>Meditations</em> if this year was hard on you.</p>
+<p>I don't know yet how many of these habits will survive until next December. Some won't. But I finished seven books and each of them left me with something to do, and that is more than I could say about most years before this one.</p>
+<p>If you've read any of these and disagree with me, <a href="/chat">tell me</a>. I'd like to hear it.</p>
+]]></content:encoded>
+            <author>hi@gopalverma.com (Gopal Verma)</author>
+        </item>
+        <item>
+            <title><![CDATA[How Indian Loans Get Priced]]></title>
+            <link>https://gopalverma.com/diary/notes/how-indian-loans-get-priced</link>
+            <guid>https://gopalverma.com/diary/notes/how-indian-loans-get-priced</guid>
+            <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Every loan rate in India is built from two parts, a benchmark that reflects the cost of money and a spread that reflects the borrower's risk. This post explains how that rate is put together, the RBI policy rates behind it, and how lending benchmarks evolved from BPLR to Base Rate, MCLR and today's repo-linked EBLR, each step passing RBI's moves to borrowers faster. It walks through the thinking behind every formula with an economist's story and a two-borrower case study, shows how banks reprice spreads within caps and floors at review, and covers the credit risk side, from DPD and SMA to NPA, credit bureaus and end use monitoring.]]></description>
+            <content:encoded><![CDATA[<p>How a bank decides your interest rate, why that method changed four times in 25 years, and how it keeps watch once the money is out.</p>
+<p>Every loan's interest rate quietly answers two questions:</p>
+<ol>
+<li><strong>What does money cost the bank right now?</strong> The answer is the <strong>benchmark</strong>.</li>
+<li><strong>How risky is this particular borrower?</strong> The answer is the <strong>spread</strong>.</li>
+</ol>
+<p>Almost everything in loan pricing, and most of 25 years of Indian banking reform, is about how those two pieces are defined, who controls them, and when they are allowed to change.</p>
+<blockquote>
+<p><strong>Note:</strong> Numbers in this post are <em>illustrative</em> unless a source is named. Rates and rules change, so check RBI circulars for current values.</p>
+</blockquote>
+<h1>1. Life of a Loan</h1>
+<p><img src="/diary/notes/how-indian-loans-get-priced/images/08-loan-lifecycle.svg" alt="Life of a loan: sanction in year 0, reviews in years 1 to 4, renewal or closure in year 5"></p>
+<p>Loans come in two broad shapes:</p>
+<ul>
+<li><strong>Term loans</strong> <em>(home, car, personal, business)</em>: a fixed amount paid out, then repaid in instalments.</li>
+<li><strong>Revolving lines</strong> <em>(overdrafts, cash credit, working capital)</em>: a limit the borrower can draw and repay within, again and again.</li>
+</ul>
+<p>A few words describe the journey:</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sanction</strong></td>
+<td>Formal approval of the loan and its amount or limit</td>
+</tr>
+<tr>
+<td><strong>Sanctioned limit</strong></td>
+<td>What is approved</td>
+</tr>
+<tr>
+<td><strong>Drawing power</strong></td>
+<td>What is usable right now</td>
+</tr>
+<tr>
+<td><strong>Tenure</strong></td>
+<td>How long the loan or limit runs</td>
+</tr>
+<tr>
+<td><strong>Review</strong></td>
+<td>A periodic health check, often yearly for business and revolving loans</td>
+</tr>
+<tr>
+<td><strong>Renewal</strong></td>
+<td>Extending or resetting a limit when it expires</td>
+</tr>
+</tbody>
+</table>
+<p>Sanction, review and renewal are <u>the natural moments a bank can revisit the borrower-specific part of the price</u>. Between them, a floating rate moves with its benchmark, but the spread usually stays put.</p>
+<h1>2. Anatomy of a Rate</h1>
+<p>$$<br>
+\text{ROI} = \text{Benchmark} + \text{Spread}<br>
+$$</p>
+<ul>
+<li><strong>ROI</strong> <em>(rate of interest)</em>: the annual rate the borrower actually pays.</li>
+<li><strong>Benchmark</strong>: a reference rate the loan is linked to. It reflects the cost of money in the economy or at the bank.</li>
+<li><strong>Spread</strong> <em>(margin or markup)</em>: what the bank adds on top. It covers credit risk, operating cost and profit.</li>
+</ul>
+<p><img src="/diary/notes/how-indian-loans-get-priced/images/01-roi-anatomy.svg" alt="Three loans broken into their parts: repo linked, MCLR linked, and fixed rate"></p>
+<blockquote>
+<p><strong>The benchmark follows the market. The spread follows the borrower.</strong></p>
+</blockquote>
+<p>When RBI moves rates, the benchmark moves. When the borrower becomes riskier or safer, the spread is what should move.</p>
+<h2>i. Floating vs Fixed</h2>
+<ul>
+<li><strong>Floating</strong>: the ROI moves when its benchmark moves, so the bank's margin is protected.</li>
+<li><strong>Fixed</strong>: the ROI never changes, so the bank carries the interest rate risk and charges extra for it.</li>
+</ul>
+<h2>ii. Pricing Terms</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Credit risk premium</strong></td>
+<td>The part of the spread that pays for the chance the borrower won't repay</td>
+</tr>
+<tr>
+<td><strong>Risk based pricing</strong></td>
+<td>Riskier borrowers pay a higher spread, safer ones a lower one</td>
+</tr>
+<tr>
+<td><strong>Reset period</strong></td>
+<td>How often a floating rate is recalculated</td>
+</tr>
+<tr>
+<td><strong>Pricing matrix</strong></td>
+<td>A product team's table of allowed spreads by segment, such as region, loan size or credit score. Also called a <em>rate card</em></td>
+</tr>
+<tr>
+<td><strong>Slab</strong></td>
+<td>A band of loan sizes or scores with its own pricing</td>
+</tr>
+<tr>
+<td><strong>Basis points</strong> (bps)</td>
+<td>One hundredth of a percent, so $25 \text{ bps} = 0.25%$ and $100 \text{ bps} = 1%$</td>
+</tr>
+<tr>
+<td><strong>Processing fee</strong></td>
+<td>A one-time charge, usually a percentage of the loan, at sanction, review or renewal</td>
+</tr>
+</tbody>
+</table>
+<h1>3. RBI's Policy Rates</h1>
+<p>To understand benchmarks, start with the rates RBI controls.</p>
+<p><img src="/diary/notes/how-indian-loans-get-priced/images/02-policy-corridor.svg" alt="RBI's policy corridor: MSF above, repo in the middle, SDF below"></p>
+<ul>
+<li><strong>MSF</strong> <em>(Marginal Standing Facility)</em>: an emergency window where banks can borrow from RBI at a rate slightly above repo.</li>
+<li><strong>Repo rate</strong>: the rate at which RBI lends to banks overnight against government bonds. It is RBI's main lever: raise it and money gets costlier, cut it and money gets cheaper.</li>
+<li><strong>SDF</strong> <em>(Standing Deposit Facility)</em>: what RBI pays banks for parking surplus money. It replaced reverse repo as the floor of the corridor.</li>
+</ul>
+<p>The <strong>Monetary Policy Committee (MPC)</strong> reviews the repo rate roughly every two months. <em>For context, in December 2026 the MPC raised it by 50 bps to 6%. Always check the latest policy statement.</em></p>
+<p>How quickly and how fully a change in repo reaches actual borrowers is called <strong>transmission</strong>, or <em>pass-through</em>.</p>
+<blockquote>
+<p><strong>Every benchmark reform in India was, at heart, an attempt to fix transmission.</strong></p>
+</blockquote>
+<h1>4. Four Benchmarks</h1>
+<p><img src="/diary/notes/how-indian-loans-get-priced/images/03-benchmark-timeline.svg" alt="Timeline: PLR 1994, BPLR 2003, Base Rate 2010, MCLR 2016, EBLR 2019"></p>
+<p><img src="/diary/notes/how-indian-loans-get-priced/images/04-roi-blocks-evolution.svg" alt="ROI building blocks for BPLR, Base Rate, MCLR and RLLR, colour coded by component"></p>
+<h2>i. BPLR</h2>
+<p><strong>Benchmark Prime Lending Rate</strong>, <em>2003 to 2010</em></p>
+<p>$$<br>
+\begin{aligned}<br>
+\text{BPLR} &amp;= \text{cost of funds} + \text{operating cost} \<br>
+&amp;\quad + \text{provisions} + \text{profit margin} \[6pt]<br>
+\text{Loan rate} &amp;= \text{BPLR} \pm \text{spread}<br>
+\end{aligned}<br>
+$$</p>
+<p><strong>Main flaw:</strong> big firms borrowed below it, while small borrowers paid more.</p>
+<h2>ii. Base Rate</h2>
+<p><em>July 2010 to March 2016</em></p>
+<p>$$<br>
+\begin{aligned}<br>
+\text{Base Rate} &amp;= \text{average cost of funds} \<br>
+&amp;\quad + \text{negative carry on CRR/SLR} \<br>
+&amp;\quad + \text{unallocatable overheads} \<br>
+&amp;\quad + \text{return on net worth} \[6pt]<br>
+\text{Loan rate} &amp;= \text{Base Rate} + \text{spread}, \quad \text{spread} \ge 0<br>
+\end{aligned}<br>
+$$</p>
+<p><strong>What improved:</strong> a hard <em>floor</em>. Banks could no longer quietly favour large borrowers by lending below the benchmark.</p>
+<p><strong>Main flaw:</strong> old deposit costs barely move, so rate cuts barely passed through.</p>
+<h2>iii. MCLR</h2>
+<p><strong>Marginal Cost of Funds based Lending Rate</strong>, <em>April 2016 to September 2019</em></p>
+<p>$$<br>
+\begin{aligned}<br>
+\text{MCF} &amp;= 0.92 \times \text{marginal cost of borrowings} \<br>
+&amp;\quad + 0.08 \times \text{return on net worth} \[6pt]<br>
+\text{MCLR} &amp;= \text{MCF} + \text{negative carry on CRR} \<br>
+&amp;\quad + \text{operating cost} + \text{tenor premium} \[6pt]<br>
+\text{Loan rate} &amp;= \text{MCLR}_{\text{tenor}} + \text{spread}<br>
+\end{aligned}<br>
+$$</p>
+<p><strong>What improved:</strong> <em>marginal</em> cost replaced <em>average</em> cost. A rate cut showed up in the benchmark quickly, tenor pricing arrived, and all banks used one prescribed method.</p>
+<p><strong>Main flaw:</strong> still internal, and long resets delayed relief.</p>
+<h2>iv. EBLR and RLLR</h2>
+<p><strong>External Benchmark Lending Rate</strong> and <strong>Repo Linked Lending Rate</strong>, <em>October 2019 onwards</em></p>
+<p>$$<br>
+\begin{aligned}<br>
+\text{RLLR} &amp;= \text{repo rate} + \text{bank markup} \[6pt]<br>
+\text{Loan rate} &amp;= \text{RLLR} + \text{credit risk premium}<br>
+\end{aligned}<br>
+$$</p>
+<p><strong>What improved:</strong> the bank <u>no longer computes the benchmark at all</u>. With a reset at least every 3 months, RBI's moves reach the borrower within a quarter, and anyone can verify the rate.</p>
+<p><strong>Main flaw:</strong> bank margins swing with every RBI move.</p>
+<h2>v. Side by Side</h2>
+<h3>a. How each one is built</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>BPLR</th>
+<th>Base Rate</th>
+<th>MCLR</th>
+<th>EBLR / RLLR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Set by</strong></td>
+<td>Bank</td>
+<td>Bank</td>
+<td>Bank, using an RBI formula</td>
+<td>Outside the bank <em>(repo, T-bill yield)</em></td>
+</tr>
+<tr>
+<td><strong>Cost basis</strong></td>
+<td>Bank's own view</td>
+<td>Average cost of all funds</td>
+<td>Marginal <em>(latest)</em> cost of funds</td>
+<td>Policy or market rate</td>
+</tr>
+<tr>
+<td><strong>Tenor based</strong></td>
+<td>No</td>
+<td>No</td>
+<td>Yes <em>(overnight to 1 year and more)</em></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Lending below it</strong></td>
+<td>Allowed, very common</td>
+<td>Not allowed</td>
+<td>Not allowed</td>
+<td>Not applicable</td>
+</tr>
+</tbody>
+</table>
+<h3>b. How each one behaves</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>BPLR</th>
+<th>Base Rate</th>
+<th>MCLR</th>
+<th>EBLR / RLLR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Reset</strong></td>
+<td>Bank's choice</td>
+<td>Bank's choice</td>
+<td>Usually 6 or 12 months</td>
+<td>At least every 3 months</td>
+</tr>
+<tr>
+<td><strong>Spread can change</strong></td>
+<td>Anytime</td>
+<td>Anytime</td>
+<td>At reset</td>
+<td>Only on a real change in credit risk</td>
+</tr>
+<tr>
+<td><strong>Bank discretion</strong></td>
+<td>Very high</td>
+<td>Medium</td>
+<td>Low</td>
+<td>Very low</td>
+</tr>
+<tr>
+<td><strong>Transparency</strong></td>
+<td>Low</td>
+<td>Medium</td>
+<td>Medium to high</td>
+<td>High</td>
+</tr>
+<tr>
+<td><strong>Pass-through</strong></td>
+<td>Very slow</td>
+<td>Slow</td>
+<td>Medium</td>
+<td><strong>Fast</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Two things never left:</p>
+<ul>
+<li><strong>A cost of money block.</strong> Its source went from loose, to average, to marginal, to repo.</li>
+<li><strong>A borrower spread on top.</strong> Its rules got stricter: ± anytime, then + only, then only at reset, then only on a real risk change.</li>
+</ul>
+<h2>vi. Transmission</h2>
+<p><img src="/diary/notes/how-indian-loans-get-priced/images/05-transmission.svg" alt="A 0.50% repo cut: RLLR loan falls fully within a quarter, MCLR loan falls partly at its resets, Base Rate loan barely moves"></p>
+<p>One practical consequence: <strong>old loans keep their old benchmark</strong> until the borrower switches or the loan is repriced. So a single bank's loan book usually holds a mix of Base Rate, MCLR and repo-linked loans at the same time.</p>
+<p>That affects how a bank finds the spread:</p>
+<ul>
+<li><strong>Repo-linked loans</strong>: the core banking system typically stores the benchmark and the customer spread as separate fields, so the spread can be <em>read directly</em>.</li>
+<li><strong>Older benchmark loans</strong>: there is often only a single all-in rate, so the spread has to be <em>estimated</em>:</li>
+</ul>
+<p>$$<br>
+\widehat{\text{spread}} = \text{current rate} - \text{reference benchmark}<br>
+$$</p>
+<h1>5. The Rate Diaries</h1>
+<p><em>An economist's story: twenty-five years of chasing a fair price for money.</em></p>
+<p>Every Indian benchmark is just a different answer to the first question: what does money cost the bank today? The second answer, the spread, never went away. Only the rules around it got stricter.</p>
+<h2>i. Trust the Banker</h2>
+<p><em>PLR and BPLR, 1994 to 2010</em></p>
+<p>In 1994 RBI freed lending rates. The logic was simple: banks know their own costs, so let each announce a <strong>Prime Lending Rate</strong> for its best customers and charge everyone else more.</p>
+<p>It went wrong quickly. Banks set PLR high and then lent to large corporates <em>below</em> it to win their business. In 2003 RBI asked for a <strong>Benchmark PLR</strong> built from actual costs, but the habit stayed. By the late 2000s most lending happened below BPLR. Small borrowers paid the published rate; big firms got discounts. The benchmark had become a poster on the wall.</p>
+<ul>
+<li><strong>Thinking:</strong> cost-plus pricing. A fair price is cost plus margin.</li>
+<li><strong>Why it had to change:</strong> a benchmark most loans ignore is not a benchmark. <em>Discretion breeds discrimination.</em> The next design needed a floor nobody could slip under.</li>
+</ul>
+<h2>ii. Nobody Below the Floor</h2>
+<p><em>Base Rate, 2010 to 2016</em></p>
+<p>A working group led by <strong>Deepak Mohanty</strong> (2009) proposed a <em>minimum</em> rate. Now the corporate and the small borrower started from the same base; only the spread on top could differ. Banks were told what to include: cost of funds, the cost of holding CRR with RBI at zero interest, overheads, and a return for shareholders.</p>
+<p>Then came 2015. RBI cut repo by 1.25 percentage points in a year, and <u>borrowers saw roughly half of it</u>. Base Rate used the <em>average</em> cost of all deposits, including old fixed deposits locked in at high rates. The new cheap money was a drop in that ocean.</p>
+<ul>
+<li><strong>Thinking:</strong> fairness through a floor, using full-cost accounting.</li>
+<li><strong>Why it had to change:</strong> fair, but <strong>slow</strong>. Monetary policy is a steering wheel; if the car turns a year later, the steering is useless. The question shifted from <em>&quot;is pricing fair?&quot;</em> to <em>&quot;does pricing respond?&quot;</em></li>
+</ul>
+<h2>iii. Price at Today's Cost</h2>
+<p><em>MCLR, 2016 to 2019</em></p>
+<p>The economist's answer was marginal thinking: price a new loan at what the <em>next</em> rupee costs, not the average of all past rupees. If deposit rates fall this month, MCLR falls this month. It also added <strong>tenor</strong>: money lent for a year costs more than money lent overnight.</p>
+<p>Two leaks stayed open:</p>
+<ol>
+<li>MCLR was still calculated by the bank, which could be slow to cut its own deposit rates.</li>
+<li>Loans reset only every 6 or 12 months, so existing borrowers waited for relief.</li>
+</ol>
+<p>An RBI study group led by <strong>Janak Raj</strong> (2017) concluded that internal benchmarks would always lag.</p>
+<ul>
+<li><strong>Thinking:</strong> marginal cost pricing. Decisions are made at the margin.</li>
+<li><strong>Why it had to change:</strong> as long as the bank computes its own benchmark, it controls the speed of pass-through. The only fix was to <strong>take the benchmark out of the bank's hands</strong>.</li>
+</ul>
+<h2>iv. An Outside Anchor</h2>
+<p><em>EBLR and RLLR, 2019 onwards</em></p>
+<p>From October 2019, new floating rate personal, retail and MSE loans had to be linked to an <strong>external benchmark</strong>: the repo rate, a T-bill yield, or another FBIL published rate. Almost every bank chose repo, giving the <strong>Repo Linked Lending Rate</strong>.</p>
+<p>Now when the MPC cuts repo by 0.25%, the borrower's rate falls by 0.25% within three months. No committee, no delay. The bank adds a fixed markup for its costs and a credit risk premium for the borrower, and that premium can change only if the borrower's risk genuinely changes.</p>
+<p>The trade-off: banks still raise money through deposits, which don't reprice instantly. So bank margins get squeezed when repo falls. <strong>The rate risk moved from the borrower to the bank.</strong></p>
+<ul>
+<li><strong>Thinking:</strong> rule-based transparency. Anyone can verify their rate.</li>
+</ul>
+<h2>v. The Common Thread</h2>
+<table>
+<thead>
+<tr>
+<th>Era</th>
+<th>Question asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>BPLR</strong></td>
+<td>What does it cost the bank?</td>
+<td>Cost plus, at the bank's discretion</td>
+</tr>
+<tr>
+<td><strong>Base Rate</strong></td>
+<td>Is it fair to everyone?</td>
+<td>A floor nobody goes below</td>
+</tr>
+<tr>
+<td><strong>MCLR</strong></td>
+<td>Does it respond to today's market?</td>
+<td>Marginal cost and tenor</td>
+</tr>
+<tr>
+<td><strong>EBLR</strong></td>
+<td>Can the borrower trust and verify it?</td>
+<td>An outside benchmark set by rule</td>
+</tr>
+</tbody>
+</table>
+<p>Each step took a little power from the bank and gave it to the rule.</p>
+<blockquote>
+<p><strong>Discretion became a floor, the floor became a marginal floor, and that became an external anchor.</strong></p>
+</blockquote>
+<h1>6. Two Borrowers</h1>
+<p><em>An illustrative case study. All numbers are made up for teaching.</em></p>
+<h2>i. Ramesh, 2015</h2>
+<p>Ramesh, a shop owner, takes a ₹5 lakh business loan priced on the bank's <strong>Base Rate</strong>:</p>
+<p>$$<br>
+\underbrace{9.75%}<em>{\text{Base Rate}} + \underbrace{1.00%}</em>{\text{spread}} = \mathbf{10.75%}<br>
+$$</p>
+<p>Over the next year RBI cuts repo several times. Ramesh expects relief, but the Base Rate barely moves, because it averages in years of old, expensive deposits. <em>That is weak transmission.</em></p>
+<p>In 2016 he moves to the 1-year <strong>MCLR</strong>:</p>
+<p>$$<br>
+\underbrace{9.00%}<em>{\text{MCLR}} + \underbrace{1.25%}</em>{\text{spread}} = \mathbf{10.25%}<br>
+$$</p>
+<p>Better, but his loan resets once a year. When MCLR falls in March, his rate only changes at his October reset.</p>
+<h2>ii. Sunita, 2020</h2>
+<p>Sunita, from the same town, takes a new ₹7 lakh loan <strong>linked to repo</strong>:</p>
+<p>$$<br>
+\underbrace{5.50%}<em>{\text{repo}} + \underbrace{2.75%}</em>{\text{markup}} + \underbrace{1.25%}_{\text{spread}} = \mathbf{9.50%}<br>
+$$</p>
+<p>The first two parts make up her RLLR of 8.25%. RBI then cuts repo by 50 bps, and within three months her rate falls automatically:</p>
+<p>$$<br>
+9.50% - 0.50% = \mathbf{9.00%}<br>
+$$</p>
+<p>Ramesh, still on MCLR, waits for his reset and gets a smaller cut. <u>Same bank, same town, different benchmarks, different outcomes.</u></p>
+<h2>iii. Review Day</h2>
+<p>Years later the bank reviews both against the same pricing matrix:</p>
+<ul>
+<li><strong>Sunita</strong> <em>(repo-linked)</em>: her spread is read directly from the system.</li>
+<li><strong>Ramesh</strong> <em>(older benchmark)</em>: there's no separate spread field, so the bank estimates it from his all-in rate.</li>
+</ul>
+<h2>iv. Takeaways</h2>
+<ol>
+<li>The <strong>benchmark</strong> follows the market; the <strong>spread</strong> follows the borrower.</li>
+<li>Benchmarks moved from BPLR to Base Rate to MCLR to EBLR, each passing RBI's moves through faster.</li>
+<li>Old loans keep old benchmarks, so a bank's book is mixed.</li>
+<li>Reviews and renewals are when the spread can be reset.</li>
+</ol>
+<h1>7. Caps and Floors</h1>
+<p>When a floating loan comes up for review or renewal, a bank typically has a <strong>pricing matrix</strong>: a table of allowed spreads by segment, such as region, loan size or credit score. Larger, more established borrowers usually get lower spreads.</p>
+<p>The matrix usually works as a <strong>band</strong>:</p>
+<p><img src="/diary/notes/how-indian-loans-get-priced/images/06-cap-floor.svg" alt="A spread band with a floor and a cap: a low spread is raised to the floor, a mid spread is kept, a high spread is cut to the cap"></p>
+<p>$$<br>
+s_{\text{final}} = \max\bigl(\min(s_{\text{current}},\ \text{cap}),\ \text{floor}\bigr)<br>
+$$</p>
+<ul>
+<li><strong>Cap</strong> <em>(ceiling)</em>: the most the bank will charge in this segment. It protects the borrower from overpricing and the bank from losing good customers.</li>
+<li><strong>Floor</strong> <em>(hurdle rate)</em>: the least the bank will charge. Below it, the loan isn't worth the cost and risk.</li>
+</ul>
+<blockquote>
+<p><strong>In plain words:</strong> keep the borrower's current spread, but don't let it rise above the cap or fall below the floor.</p>
+</blockquote>
+<h1>8. Credit Risk</h1>
+<p>Pricing is half the story. The other half is watching whether the borrower pays.</p>
+<p><img src="/diary/notes/how-indian-loans-get-priced/images/07-dpd-ladder.svg" alt="DPD ladder: Standard, SMA-0, SMA-1, SMA-2, NPA, then Substandard, Doubtful, Loss"></p>
+<h2>i. Days Past Due</h2>
+<p><strong>DPD</strong> counts how many days a payment is overdue. Banks bucket it: 0, 1 to 30, 31 to 60, 61 to 90, 90+, 180+. Delinquency can show up in different ways:</p>
+<ul>
+<li><strong>Overdue</strong>: an instalment or interest payment wasn't paid on time.</li>
+<li><strong>Overdrawn</strong>: on a revolving line, the balance went above the limit.</li>
+<li><strong>Limit expiry</strong>: a revolving limit expired and wasn't renewed, but money is still outstanding.</li>
+</ul>
+<h2>ii. Early Warnings</h2>
+<p>RBI defines <strong>Special Mention Account (SMA)</strong> stages to flag stress before a loan turns bad:</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Days past due</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SMA-0</strong></td>
+<td>1 to 30</td>
+</tr>
+<tr>
+<td><strong>SMA-1</strong></td>
+<td>31 to 60</td>
+</tr>
+<tr>
+<td><strong>SMA-2</strong></td>
+<td>61 to 90</td>
+</tr>
+</tbody>
+</table>
+<h2>iii. Bad Loans</h2>
+<p>A loan generally becomes a <strong>Non-Performing Asset (NPA)</strong> when interest or principal stays unpaid for <u>more than 90 days</u>. Once an NPA, it ages through <em>asset classes</em>:</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Rule of thumb</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Substandard</strong></td>
+<td>NPA for up to 12 months</td>
+</tr>
+<tr>
+<td><strong>Doubtful</strong></td>
+<td>Substandard for more than 12 months</td>
+</tr>
+<tr>
+<td><strong>Loss</strong></td>
+<td>Identified as uncollectible</td>
+</tr>
+</tbody>
+</table>
+<p>Two related outcomes:</p>
+<ul>
+<li><strong>Write-off</strong>: the bank removes the loan from its books <em>(it may still try to recover)</em>.</li>
+<li><strong>Settled</strong>: the loan was closed for less than the full amount owed. This shows up on the borrower's credit report.</li>
+</ul>
+<h2>iv. Credit Bureaus</h2>
+<p>Banks look beyond their own books through bureaus such as <strong>CIBIL</strong>, <strong>CRIF High Mark</strong>, <strong>Experian</strong> and <strong>Equifax</strong>. A report is read through a few key ideas:</p>
+<ul>
+<li><strong>Tradeline</strong>: one loan or card on a credit report.</li>
+<li><strong>DPD history string</strong>: month by month DPD for each tradeline, often over 36 months or more.</li>
+<li><strong>Asset class history</strong>: whether a tradeline was ever SMA, Substandard, Doubtful or Loss.</li>
+<li><strong>Hit / no hit</strong>: whether the bureau found the borrower at all. <em>&quot;No hit&quot; usually means new to credit, not necessarily risky.</em></li>
+</ul>
+<p>A bank typically sets rules such as <em>&quot;no 60+ DPD in the last 12 months&quot;</em> or <em>&quot;no write-off above a threshold&quot;</em> to flag a customer's bureau record as clean or adverse. Riskier records can mean a higher spread, a smaller limit, or a decline.</p>
+<h1>9. Monitoring</h1>
+<p>Once the money is out, the bank checks whether it is being used well.</p>
+<p><img src="/diary/notes/how-indian-loans-get-priced/images/09-churn-end-use.svg" alt="Churn: credits compared with peak outstanding; debits split into stated purpose, a small personal allowance, and restricted spends"></p>
+<h2>i. End Use</h2>
+<p>The bank checks that loan money goes to the purpose it was lent for. Spends on <em>gold, shares, crypto, betting or real estate</em> are typical red flags on a business or purpose-specific loan.</p>
+<h2>ii. Churn</h2>
+<p>For revolving lines, churn compares the money coming in with the most that was owed:</p>
+<p>$$<br>
+\text{Churn} = \frac{\text{total credits into the account}}{\text{peak amount outstanding}}<br>
+$$</p>
+<ul>
+<li><strong>High churn</strong>: money cycles in and out, as a working capital line should.</li>
+<li><strong>Low churn</strong>: the limit was drawn and is just sitting there, <em>an early stress signal</em>.</li>
+</ul>
+<h2>iii. Compliance</h2>
+<ul>
+<li><strong>Priority Sector Lending (PSL)</strong>: RBI requires banks to lend a share of credit to sectors such as agriculture, MSMEs and affordable housing. Correct tagging matters for meeting these targets.</li>
+<li><strong>Post Disbursement Documents (PDD)</strong>: documents due after the loan is paid out. Pending PDD is a compliance gap.</li>
+</ul>
+<h1>10. Glossary</h1>
+<h2>i. Rates</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ROI</strong></td>
+<td>Rate of interest the borrower pays</td>
+</tr>
+<tr>
+<td><strong>Benchmark rate</strong></td>
+<td>The reference rate a loan is built on</td>
+</tr>
+<tr>
+<td><strong>Repo rate</strong></td>
+<td>The rate at which RBI lends overnight to banks</td>
+</tr>
+<tr>
+<td><strong>SDF</strong></td>
+<td>Standing Deposit Facility, the floor of RBI's corridor</td>
+</tr>
+<tr>
+<td><strong>MSF</strong></td>
+<td>Marginal Standing Facility, the ceiling of the corridor</td>
+</tr>
+<tr>
+<td><strong>MPC</strong></td>
+<td>Monetary Policy Committee, which sets repo</td>
+</tr>
+<tr>
+<td><strong>PLR / BPLR</strong></td>
+<td>(Benchmark) Prime Lending Rate, the pre-2010 internal benchmark</td>
+</tr>
+<tr>
+<td><strong>Base Rate</strong></td>
+<td>The 2010 to 2016 minimum lending rate</td>
+</tr>
+<tr>
+<td><strong>MCLR</strong></td>
+<td>Marginal Cost of Funds based Lending Rate</td>
+</tr>
+<tr>
+<td><strong>EBLR</strong></td>
+<td>External Benchmark Lending Rate</td>
+</tr>
+<tr>
+<td><strong>RLLR</strong></td>
+<td>Repo Linked Lending Rate, the most common EBLR</td>
+</tr>
+<tr>
+<td><strong>FBIL</strong></td>
+<td>Financial Benchmarks India Ltd, which publishes market benchmarks such as T-bill yields</td>
+</tr>
+<tr>
+<td><strong>CRR / SLR</strong></td>
+<td>Cash Reserve Ratio and Statutory Liquidity Ratio. Money banks must hold aside, which earns little or nothing <em>(&quot;negative carry&quot;)</em></td>
+</tr>
+<tr>
+<td><strong>Tenor premium</strong></td>
+<td>Extra charged for lending money for longer</td>
+</tr>
+<tr>
+<td><strong>Reset date</strong></td>
+<td>When a floating rate is recalculated</td>
+</tr>
+<tr>
+<td><strong>Transmission</strong></td>
+<td>How a policy rate change reaches borrowers. Also called <em>pass-through</em></td>
+</tr>
+<tr>
+<td><strong>NIM</strong></td>
+<td>Net interest margin, what a bank earns on loans minus what it pays on deposits</td>
+</tr>
+<tr>
+<td><strong>Cost of funds</strong></td>
+<td>The bank's average cost of deposits and borrowings</td>
+</tr>
+</tbody>
+</table>
+<h2>ii. Pricing</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Spread</strong></td>
+<td>What the bank adds over the benchmark. Also called <em>margin</em> or <em>markup</em></td>
+</tr>
+<tr>
+<td><strong>Credit risk premium</strong></td>
+<td>The part of the spread for default risk</td>
+</tr>
+<tr>
+<td><strong>Risk based pricing</strong></td>
+<td>Riskier borrowers pay more</td>
+</tr>
+<tr>
+<td><strong>Cap / floor</strong></td>
+<td>The most and least a bank will charge in a segment</td>
+</tr>
+<tr>
+<td><strong>Pricing matrix</strong></td>
+<td>A table of allowed spreads by segment</td>
+</tr>
+<tr>
+<td><strong>bps</strong></td>
+<td>Basis points; 100 bps = 1%</td>
+</tr>
+<tr>
+<td><strong>Processing fee</strong></td>
+<td>A one-time charge at sanction, review or renewal</td>
+</tr>
+</tbody>
+</table>
+<h2>iii. Lifecycle</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Term loan</strong></td>
+<td>A fixed amount repaid in instalments</td>
+</tr>
+<tr>
+<td><strong>Revolving line</strong></td>
+<td>A limit drawn and repaid repeatedly</td>
+</tr>
+<tr>
+<td><strong>Sanction</strong></td>
+<td>Approval of the loan or limit</td>
+</tr>
+<tr>
+<td><strong>Drawing power</strong></td>
+<td>The usable part of a limit</td>
+</tr>
+<tr>
+<td><strong>Review / renewal</strong></td>
+<td>Periodic check / reset at expiry</td>
+</tr>
+</tbody>
+</table>
+<h2>iv. Risk</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DPD</strong></td>
+<td>Days past due</td>
+</tr>
+<tr>
+<td><strong>SMA-0 / 1 / 2</strong></td>
+<td>Early stress stages</td>
+</tr>
+<tr>
+<td><strong>NPA</strong></td>
+<td>Non-performing asset</td>
+</tr>
+<tr>
+<td><strong>Substandard / Doubtful / Loss</strong></td>
+<td>NPA asset classes</td>
+</tr>
+<tr>
+<td><strong>Write-off / Settled</strong></td>
+<td>Removed from books / closed for less than owed</td>
+</tr>
+<tr>
+<td><strong>CIBIL, CRIF High Mark, Experian, Equifax</strong></td>
+<td>Credit bureaus</td>
+</tr>
+<tr>
+<td><strong>Tradeline</strong></td>
+<td>One credit account on a bureau report</td>
+</tr>
+<tr>
+<td><strong>Hit / no hit</strong></td>
+<td>Found or not found at the bureau</td>
+</tr>
+</tbody>
+</table>
+<h2>v. Data</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>End use monitoring</strong></td>
+<td>Checking loan money is used as intended</td>
+</tr>
+<tr>
+<td><strong>Churn</strong></td>
+<td>Credits versus peak outstanding</td>
+</tr>
+<tr>
+<td><strong>PSL</strong></td>
+<td>Priority sector lending</td>
+</tr>
+<tr>
+<td><strong>PDD</strong></td>
+<td>Post disbursement documents</td>
+</tr>
+<tr>
+<td><strong>CASA</strong></td>
+<td>Current and savings accounts</td>
+</tr>
+<tr>
+<td><strong>EOD balance</strong></td>
+<td>End-of-day balance</td>
+</tr>
+<tr>
+<td><strong>TPOS</strong></td>
+<td>Total principal outstanding</td>
+</tr>
+</tbody>
+</table>
+<h1>11. Further Reading</h1>
+<ul>
+<li>RBI, <em>Master Direction: Interest Rate on Advances</em> (MCLR and external benchmark rules)</li>
+<li>RBI, <em>Master Circular: Prudential norms on Income Recognition, Asset Classification and Provisioning (IRACP)</em></li>
+<li>RBI, <em>Report of the Internal Study Group to Review the Working of the MCLR System</em> (2017)</li>
+<li>RBI, <em>Monetary Policy Statement, December 2026</em>: <a href="https://www.rbi.org.in/scripts/FS_PressRelease.aspx?prid=64116">rbi.org.in</a></li>
+</ul>
+<blockquote>
+<p><strong>If you remember one line from this post:</strong> the benchmark is the price of money, the spread is the price of the borrower, and India spent 25 years making the first one harder for banks to bend.</p>
+</blockquote>
+]]></content:encoded>
+            <author>hi@gopalverma.com (Gopal Verma)</author>
+        </item>
+        <item>
+            <title><![CDATA[Who Builds a Credit Scorecard?]]></title>
+            <link>https://gopalverma.com/diary/notes/who-build-a-credit-scorecard</link>
+            <guid>https://gopalverma.com/diary/notes/who-build-a-credit-scorecard</guid>
+            <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[The eight roles behind a credit scorecard, what each one does, how to tell them apart in both directions, and the most common mix-ups, like model risk management vs validation.]]></description>
+            <content:encoded><![CDATA[<p>A credit scorecard is built by an eight-role team, not a lone statistician. Each role owns a distinct piece of the puzzle: the business purpose, the data, the model, the independent review, the production systems, or the customer relationship. Understanding who owns what is the fastest way to see how a bank actually builds and governs risk models.</p>
+<p>At a high level, the eight roles split into three pillars:</p>
+<ul>
+<li><strong>Business side:</strong> Risk Manager, Product Manager, Operational Manager</li>
+<li><strong>Data &amp; technology side:</strong> Scorecard Developer, Data Scientist, IT / IS Manager</li>
+<li><strong>Governance &amp; delivery:</strong> Model Validation (independent oversight) and Project Manager (timeline and coordination)</li>
+</ul>
+<h1>Summary Flowchart</h1>
+<p>Before diving into each role, here is how the eight roles connect from initial business intent to a live scorecard in production:</p>
+<p><img src="/diary/notes/who-build-a-credit-scorecard-flowchart.png" alt="Flowchart"></p>
+<ol>
+<li><strong>Set the business intent:</strong> The <strong>Product Manager</strong> and <strong>Operational Manager</strong> feed market context and frontline realities to the <strong>Risk Manager</strong>, who defines <em>&quot;why&quot;</em> the model exists, what counts as <em>&quot;bad&quot;</em>, and signs off on each stage.</li>
+<li><strong>Prepare data and build the model:</strong> The <strong>Data Scientist</strong> pulls, joins, and cleans records from internal systems and bureaus, handing an analysis-ready dataset to the <strong>Scorecard Developer</strong> to bin, model, and build the scorecard.</li>
+<li><strong>Challenge independently:</strong> <strong>Model Validation</strong> runs checkpoints from day one as an independent second opinion on methods, data, and documentation before granting approval.</li>
+<li><strong>Deploy and monitor:</strong> Once approved, the <strong>IT / IS Manager</strong> ships the scorecard to production. Operations uses it with customers, Risk monitors performance monthly, and insights loop back into the next cycle - all kept on schedule by the <strong>Project Manager</strong>.</li>
+</ol>
+<h1>The 8 Roles, Explained</h1>
+<h2>1. Scorecard Developer</h2>
+<p>The <strong>Scorecard Developer</strong> runs the statistical analysis and builds the predictive model. They ensure the dataset matches the specification, account for data quirks, and keep the methodology statistically valid.</p>
+<ul>
+<li><strong>Knows:</strong> the product being modelled, bank database quirks, predictive modelling (logistic regression, fit statistics, multicollinearity, decision trees), regulatory boundaries (such as banned variables like gender or race), and how scores translate into lending decisions.</li>
+</ul>
+<blockquote>
+<p><strong>Not their job:</strong> Approving their own model or setting business strategy.</p>
+</blockquote>
+<h2>2. Data Scientist</h2>
+<p>The <strong>Data Scientist</strong> sources, extracts, cleans, and merges the raw records that form the development database.</p>
+<ul>
+<li><strong>Knows:</strong> bank databases and data lineage, mapping legacy system codes to common values, merging disparate data sources, treating missing, undefined, or extreme values, and parsing credit bureau and third-party file formats.</li>
+<li><strong>In practice:</strong> Joining up to four mortgage co-applicants into a single modelling record with combined income, loan-to-value (LTV), and debt-to-income (DTI) figures.</li>
+</ul>
+<blockquote>
+<p><strong>Not their job:</strong> Building the predictive model.</p>
+</blockquote>
+<h2>3. Risk Manager</h2>
+<p>Often titled <em>Product Risk Manager</em>, <em>Portfolio Risk Manager</em>, or <em>Credit Scoring Manager</em>, the <strong>Risk Manager</strong> is the business owner of the scorecard. They set policies and strategies for approvals, credit limits, collections, and pricing.</p>
+<ul>
+<li><strong>Knows:</strong> risk strategy, corporate risk policy, customer risk profiles, implementation platforms, legal limits on data usage, application processing, roll rates, and delinquency trends.</li>
+<li><strong>Key moves:</strong>
+<ul>
+<li>Answers <em>&quot;why are we building this?&quot;</em> and helps define <em>&quot;bad&quot;</em></li>
+<li>Adjusts Weight of Evidence (WOE) curves or forces weak but logical variables into the model</li>
+<li>Signs off on every project phase</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><strong>Not their job:</strong> Running the statistical modelling.</p>
+</blockquote>
+<h2>4. Product Manager</h2>
+<p>The <strong>Product Manager</strong> steers the product from a marketing, growth, and retention perspective, with revenue as their primary focus.</p>
+<ul>
+<li><strong>Knows:</strong> target markets, high-value customer segments, and the future product roadmap.</li>
+<li><strong>Key moves:</strong>
+<ul>
+<li>Guides segmentation so it aligns with target markets</li>
+<li>Helps nominate candidate characteristics and designs new application forms</li>
+<li>Checks how cutoff changes impact premium customer segments</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><strong>Not their job:</strong> Choosing the final model or its variables.</p>
+</blockquote>
+<h2>5. Operational Manager</h2>
+<p>The <strong>Operational Manager</strong> runs collections, application processing, adjudication, and claims. They deal with customers directly and live with the day-to-day consequences of every strategy shift.</p>
+<ul>
+<li><strong>Knows:</strong> how strategies play out on the ground, recurring customer issues, and hands-on lending workflows.</li>
+<li><strong>Key moves:</strong>
+<ul>
+<li>Flags data-collection problems caused by frontline staff</li>
+<li>Explains why applications are approved or declined in practice</li>
+<li>Suggests practical variables that predict bad behaviour and reveals biases from manual decisions and overrides</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><strong>Not their job:</strong> Setting risk strategy.</p>
+</blockquote>
+<h2>6. Model Validation (Vetting Staff)</h2>
+<p><strong>Model Validation</strong> provides independent oversight under model risk management guidelines such as the Federal Reserve's <strong>SR 11-7</strong>.</p>
+<ul>
+<li><strong>Knows:</strong> the underlying mathematics and statistics, validation policy and regulation, real-world model-building experience, banking economics, and the bank's data.</li>
+<li><strong>Key moves:</strong>
+<ul>
+<li>Holds regular checkpoints with developers instead of reviewing only at the finish line</li>
+<li>Sets documentation standards and catches red flags early</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><strong>Not their job:</strong> Building or owning the model.</p>
+</blockquote>
+<h2>7. Project Manager</h2>
+<p>The <strong>Project Manager</strong> owns end-to-end delivery - the project plan, timelines, milestones, and resources - and bridges development to production implementation.</p>
+<ul>
+<li><strong>Knows:</strong> project management discipline and how the participating departments coordinate.</li>
+</ul>
+<blockquote>
+<p><strong>Not their job:</strong> Making technical, statistical, or risk decisions.</p>
+</blockquote>
+<h2>8. IT / IS Manager</h2>
+<p>The <strong>IT / IS Manager</strong> owns the software, hardware, scoring engines, and often the enterprise data warehouse.</p>
+<ul>
+<li><strong>Knows:</strong> scoring platforms, data governance, change-control procedures, and external data provider feeds.</li>
+<li><strong>Key moves:</strong>
+<ul>
+<li>Determines whether complex derived variables can be calculated in real time</li>
+<li>Sets how many scorecards can be implemented within the available window (which directly shapes segmentation choices)</li>
+<li>Must be looped in early on changes so launch timelines hold</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><strong>Not their job:</strong> Deciding what the model should predict.</p>
+</blockquote>
+<h1>Quick Lookup Tables</h1>
+<h2>From role to work</h2>
+<p>If you know someone's title, use this table to see what they own and what sets them apart:</p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Main work</th>
+<th>What sets them apart</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Scorecard Developer</strong></td>
+<td>Builds the model: binning, regression, fit statistics</td>
+<td>The only role that builds the model</td>
+</tr>
+<tr>
+<td><strong>Data Scientist</strong></td>
+<td>Sources, joins, cleans, and documents data</td>
+<td>Prepares data; doesn't model it</td>
+</tr>
+<tr>
+<td><strong>Risk Manager</strong></td>
+<td>Sets purpose, defines &quot;bad&quot;, sets cutoffs, signs off</td>
+<td>Business owner focused on losses</td>
+</tr>
+<tr>
+<td><strong>Product Manager</strong></td>
+<td>Advises on target markets, segments, and forms</td>
+<td>Focused on revenue; no say in the final model</td>
+</tr>
+<tr>
+<td><strong>Operational Manager</strong></td>
+<td>Runs approvals, collections, and claims; shares insight</td>
+<td>Deals with customers; executes strategy</td>
+</tr>
+<tr>
+<td><strong>Model Validation</strong></td>
+<td>Independently reviews methods, data, and compliance</td>
+<td>Reviews and challenges; doesn't build or own</td>
+</tr>
+<tr>
+<td><strong>Project Manager</strong></td>
+<td>Plans, schedules, and coordinates</td>
+<td>Manages time and people, not content</td>
+</tr>
+<tr>
+<td><strong>IT / IS Manager</strong></td>
+<td>Runs systems and warehouse; deploys the scorecard</td>
+<td>Decides what is technically possible</td>
+</tr>
+</tbody>
+</table>
+<h2>From work to role</h2>
+<p>If you see what someone is doing in a meeting or ticket, match the activity to the role:</p>
+<table>
+<thead>
+<tr>
+<th>If the person is…</th>
+<th>They are most likely the…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fitting regressions, binning variables, checking multicollinearity</td>
+<td><strong>Scorecard Developer</strong></td>
+</tr>
+<tr>
+<td>Writing joins across systems, mapping legacy codes, pulling bureau files</td>
+<td><strong>Data Scientist</strong></td>
+</tr>
+<tr>
+<td>Asking <em>&quot;why do we need this model?&quot;</em> or defining what counts as <em>&quot;bad&quot;</em></td>
+<td><strong>Risk Manager</strong></td>
+</tr>
+<tr>
+<td>Setting cutoffs, credit limits, or collections strategy</td>
+<td><strong>Risk Manager</strong></td>
+</tr>
+<tr>
+<td>Adjusting a WOE curve or forcing a logical variable into the model</td>
+<td><strong>Risk Manager</strong></td>
+</tr>
+<tr>
+<td>Asking how a cutoff affects approvals for premium customers</td>
+<td><strong>Product Manager</strong></td>
+</tr>
+<tr>
+<td>Designing a new application form</td>
+<td><strong>Product Manager</strong></td>
+</tr>
+<tr>
+<td>Explaining why an application was approved or declined</td>
+<td><strong>Operational Manager</strong></td>
+</tr>
+<tr>
+<td>Reporting that frontline staff leave a field blank</td>
+<td><strong>Operational Manager</strong></td>
+</tr>
+<tr>
+<td>Challenging assumptions and asking for documentation</td>
+<td><strong>Model Validation</strong></td>
+</tr>
+<tr>
+<td>Citing SR 11-7 or the bank's model policy</td>
+<td><strong>Model Validation</strong></td>
+</tr>
+<tr>
+<td>Tracking milestones, deadlines, and resources</td>
+<td><strong>Project Manager</strong></td>
+</tr>
+<tr>
+<td>Saying <em>&quot;our system can't calculate that variable in real time&quot;</em></td>
+<td><strong>IT / IS Manager</strong></td>
+</tr>
+<tr>
+<td>Saying <em>&quot;we can only implement two scorecards this quarter&quot;</em></td>
+<td><strong>IT / IS Manager</strong></td>
+</tr>
+</tbody>
+</table>
+<h1>11 Common Mix-Ups (and How to Tell Them Apart)</h1>
+<p>Most confusion happens when two roles touch the same thing - the data, the model, or the strategy - from opposite sides. Each pair below highlights the core difference and a quick litmus test.</p>
+<h2>1. Scorecard Developer vs. Data Scientist</h2>
+<p>Both know the bank's databases well. The Data Scientist <strong>sources and prepares</strong> the data, while the Scorecard Developer <strong>analyses it and builds the model</strong>. In large banks, developers often lack the data scientist's deep knowledge of legacy source systems.</p>
+<blockquote>
+<p><strong>Quick test:</strong> Writing SQL joins and code mappings is the <strong>Data Scientist</strong>. Binning and regression is the <strong>Scorecard Developer</strong>.</p>
+</blockquote>
+<h2>2. Risk Manager vs. Product Manager</h2>
+<p>Both sit on the business side and care about customer segments. The Risk Manager focuses on <strong>losses</strong> and owns model decisions; the Product Manager focuses on <strong>revenue</strong> and only advises.</p>
+<blockquote>
+<p><strong>Quick test:</strong> <em>&quot;Where should the cutoff be?&quot;</em> is <strong>Risk</strong>. <em>&quot;What does that cutoff do to our premium customers?&quot;</em> is <strong>Product</strong>.</p>
+</blockquote>
+<h2>3. Risk Manager vs. Operational Manager</h2>
+<p>The Risk Manager <strong>sets</strong> strategy. The Operational Manager <strong>carries it out</strong> and handles its real-world impact on customers, team workloads, and collections.</p>
+<blockquote>
+<p><strong>Quick test:</strong> Changing a cutoff is <strong>Risk</strong>. Telling you what happened at the counter after the change is <strong>Operations</strong>.</p>
+</blockquote>
+<h2>4. Risk Manager vs. Model Validation</h2>
+<p>Because the Risk Manager owns and uses the model, they are not neutral. Model Validation provides the independent second opinion that verifies whether the model can actually be trusted.</p>
+<blockquote>
+<p><strong>Quick test:</strong> <em>&quot;Force this variable in, it makes business sense&quot;</em> is <strong>Risk</strong>. <em>&quot;Justify forcing that variable in&quot;</em> is <strong>Validation</strong>.</p>
+</blockquote>
+<h2>5. Model Risk Management vs. Model Validation</h2>
+<p><strong>Model Risk Management (MRM)</strong> is the entire governance framework:</p>
+<ul>
+<li>Maintaining the inventory of every model</li>
+<li>Risk tiering and setting policies</li>
+<li>Enforcing approval rules</li>
+<li>Tracking issues and limitations</li>
+<li>Reporting to the board</li>
+</ul>
+<p><strong>Model Validation</strong> is one function inside MRM: independently testing each model. Because validators often sit inside the MRM team, the two terms get used interchangeably.</p>
+<blockquote>
+<p><strong>Quick test:</strong> <em>&quot;This model's tier must go up and its review cycle shorten&quot;</em> is <strong>MRM governance</strong>. <em>&quot;Your bins hide a reversal - please justify it&quot;</em> is <strong>Validation</strong>.</p>
+</blockquote>
+<h2>6. Scorecard Developer vs. Model Validation</h2>
+<p>Both require strong statistical depth, and the best validators have built models themselves. The developer <strong>builds</strong> the model; the validator <strong>challenges</strong> it. Validation that treats the review as a purely academic exercise ends up producing models that are statistically spotless but practically useless.</p>
+<blockquote>
+<p><strong>Quick test:</strong> Whoever creates the model is the <strong>Developer</strong>; whoever writes the validation report is the <strong>Validator</strong>.</p>
+</blockquote>
+<h2>7. Data Scientist vs. IT / IS Manager</h2>
+<p>Both work closely with data systems. The Data Scientist <strong>pulls data out</strong> for modelling; IT <strong>owns the systems</strong> where the data lives and the production platform where the scorecard runs.</p>
+<blockquote>
+<p><strong>Quick test:</strong> <em>&quot;I extracted and cleaned the bureau file&quot;</em> is the <strong>Data Scientist</strong>. <em>&quot;The bureau interface can't derive that variable live&quot;</em> is <strong>IT</strong>.</p>
+</blockquote>
+<h2>8. Scorecard Developer vs. IT / IS Manager</h2>
+<p>The developer decides what the model <em>should</em> calculate. IT decides what production systems <em>can</em> calculate. A model that cannot be deployed creates zero value.</p>
+<blockquote>
+<p><strong>Quick test:</strong> Designing a derived variable is the <strong>Developer</strong>. Confirming whether production can run it in real time is <strong>IT</strong>.</p>
+</blockquote>
+<h2>9. Project Manager vs. Risk Manager</h2>
+<p>Both appear to &quot;run&quot; the initiative from the outside. The Project Manager runs the <strong>plan and schedule</strong>; the Risk Manager owns the <strong>business decisions and sign-offs</strong>.</p>
+<blockquote>
+<p><strong>Quick test:</strong> <em>&quot;We are two weeks behind&quot;</em> is the <strong>Project Manager</strong>. <em>&quot;I approve this bad definition&quot;</em> is the <strong>Risk Manager</strong>.</p>
+</blockquote>
+<h2>10. Advising vs. Signing Off</h2>
+<p>Product and Operational Managers shape the scorecard with critical domain insight, but they do not sign off on it. Formal sign-offs belong to the <strong>Risk Manager</strong>, <strong>Scorecard Developer</strong>, <strong>Model Validation</strong>, and - where systems are affected - <strong>IT</strong>.</p>
+<blockquote>
+<p><strong>Quick test:</strong> If their name is on the stage approval, they <strong>sign off</strong>. If they contributed insight in a working session, they <strong>advise</strong>.</p>
+</blockquote>
+<h2>11. The Three Meanings of &quot;Validation&quot;</h2>
+<p>In credit risk teams, the word <em>validation</em> is used for three completely different steps:</p>
+<ol>
+<li><strong>Developer validation:</strong> the developer's own testing on a holdout sample.</li>
+<li><strong>Independent validation:</strong> the model validation team's formal, independent review.</li>
+<li><strong>Pre-implementation validation:</strong> a stability check on recent applicants, signed off by both the Risk Manager and Model Validation before go-live.</li>
+</ol>
+<blockquote>
+<p><strong>Quick test:</strong> Whenever someone says <em>&quot;we're in validation&quot;</em>, always ask which of the three they mean.</p>
+</blockquote>
+<h1>Warning Signs: When Roles Break Down</h1>
+<p>When these boundaries blur or a role drops out of the process, banks end up with slow delivery and models nobody trusts. Watch for these red flags:</p>
+<ul>
+<li><strong>Isolated developers:</strong> Model developers working in a black box without sharing how the model works.</li>
+<li><strong>Absent risk owners:</strong> Risk managers who refuse - or aren't invited - to participate and never share how scorecards are used in practice.</li>
+<li><strong>Uninformed business teams:</strong> Risk staff with no basic grasp of how scorecards are built.</li>
+<li><strong>Vague accountability:</strong> Teams afraid to make decisions because ownership is unclear.</li>
+<li><strong>Academic-only validators:</strong> Validators who have never built a scorecard or lack banking experience.</li>
+<li><strong>Undefined governance:</strong> Vague validation processes and inconsistent policies.</li>
+</ul>
+<p>Banks that do this well keep <strong>development</strong>, <strong>risk management</strong>, and <strong>validation</strong> collaborating closely under clear role boundaries - cutting delays, launch surprises, and decision deadlocks.</p>
+]]></content:encoded>
+            <author>hi@gopalverma.com (Gopal Verma)</author>
+        </item>
+        <item>
+            <title><![CDATA[Why Did the Global Selloff Skip India?]]></title>
+            <link>https://gopalverma.com/diary/research/market_research_22112026</link>
+            <guid>https://gopalverma.com/diary/research/market_research_22112026</guid>
+            <pubDate>Sun, 22 Nov 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[In the week of Mon 16 - Fri 20 Nov 2026, global risk assets (AI/tech-led equities, crypto, metals) fell, while India's Nifty 50 rose about 2.6%.]]></description>
+            <content:encoded><![CDATA[<p><strong>Question.</strong> In the week of Mon 16 - Fri 20 Nov 2026, global risk assets fell sharply while India's Nifty 50 rose about 2.6%. What explains India's resilience?</p>
+<p><strong>Scope.</strong> This notebook is deliberately narrow. It only tests explanations for <strong>India's behaviour</strong> and only uses evidence that can be checked: official-style index prices (Yahoo Finance via <code>yfinance</code>) and a few CSV inputs, which you can find <a href="https://github.com/GopalVerma1303/github-drive/tree/main/gopalverma.com/researche/market_research_22112026/data/manual">here</a>.</p>
+<p><strong>Method in one paragraph.</strong> (1) Show what happened, including in USD. (2) Ask what Nifty would normally have done given the global moves, and whether the gap is bigger than past noise. (3) Test candidate explanations - foreign flows, domestic flows, oil/dollar/US yields, sector mix, valuation - against rules that are written down <em>before</em> the results appear. Each gets a verdict: <em>Supported / Mixed / Not supported / Inconclusive</em>.</p>
+<blockquote>
+<p>Exploratory analysis, not investment advice. Tests show what is <em>consistent with</em> a story; they do not prove causation (see <a href="#6-putting-it-together">Section 6</a>).</p>
+</blockquote>
+<h2>0. Setup and time windows</h2>
+<h3>Decision rules (fixed before looking at results)</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Explanation for India's resilience</th>
+<th>Test</th>
+<th>Rule for &quot;Supported&quot;</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td><strong>The divergence is real, not noise</strong></td>
+<td>Counterfactual model: what would Nifty normally do given global moves?</td>
+<td>Event-week <em>abnormal</em> return outside the 95% range of past 5-day abnormal returns</td>
+</tr>
+<tr>
+<td>B</td>
+<td><strong>Foreign (FII) buying into India</strong></td>
+<td>Weekly FII flow ranking in 2026; regression of Nifty on flows after global factors</td>
+<td>Top-decile 2026 week <strong>and</strong> flow coefficient p &lt; 0.10 <strong>and</strong> flows explain ≥ 25% of the abnormal return (<em>Mixed</em> if exactly one of the first two holds)</td>
+</tr>
+<tr>
+<td>C</td>
+<td><strong>Domestic institutions (DII) absorbed the selling</strong></td>
+<td>Event-week DII flow ranking</td>
+<td>≥ 75th percentile of 2026 weeks</td>
+</tr>
+<tr>
+<td>D</td>
+<td><strong>Cheaper oil / softer dollar / lower US yields</strong></td>
+<td>Share of Nifty's move that the model attributes to Brent, DXY and US10Y</td>
+<td>Positive and ≥ 25% of the actual move, in the event week <strong>or</strong> the preceding week</td>
+</tr>
+<tr>
+<td>E</td>
+<td><strong>The rally was financials-led, not tech-led</strong></td>
+<td>Bank Nifty vs Nifty 50 vs Nifty IT in the event week</td>
+<td>Bank Nifty &gt; Nifty 50 &gt; Nifty IT</td>
+</tr>
+<tr>
+<td>F</td>
+<td><strong>India was not expensive</strong></td>
+<td>Nifty trailing P/E percentile in its own history (13 Nov)</td>
+<td>≤ 50th percentile</td>
+</tr>
+</tbody>
+</table>
+<h2>1. Data</h2>
+<h3>Time-zone alignment</h3>
+<p>The US closes <em>after</em> India, so a US move on Friday 20 Nov can only affect India on Monday 23 Nov. In the model (section 3) US, oil, dollar, yield and VIX moves are shifted to the <strong>next Indian trading day</strong>; Japan and Korea, which close before India, are used same-day. The headline table uses plain close-to-close weeks and also shows the S&amp;P 500 and Nasdaq &quot;aligned to India's week&quot;.</p>
+<h2>2. What happened</h2>
+<p><strong>Reading the table.</strong> The <code>(USD)</code> rows convert Indian indices into dollars, so rupee moves cannot explain the result. Note also that India's rally did not start on 16 Nov: the <strong>preceding week (2-6 Nov)</strong> was already strongly positive. The event week is the second leg of a multi-week rally while global markets were falling.</p>
+<h2>3. Is the divergence real? What would Nifty normally have done?</h2>
+<p>We estimate how Nifty normally responds to global factors (US stocks, semis, Japan, Korea, oil, dollar, US yields, VIX) over 2021-11 → 2026-10, a window that <strong>excludes both recent weeks</strong>. We then ask what the model predicts for 16-20 Nov and compare it with what happened. The gap is the <strong>abnormal return</strong>. A placebo test compares it with every 5-day abnormal return of the past five years.</p>
+<h2>4. Candidate explanations</h2>
+<h3>4.1 Foreign (FII) and domestic (DII) institutional flows (explanations B and C)</h3>
+<blockquote>
+<p><em>Note on the two abnormal-return figures.</em> Section 3 reports +5.17%, estimated on 2021–2026 data. The &quot;before adding flows&quot; figure above (+5.57%) uses only the 2026 days for which flow data exist, so the baseline model differs slightly. Both show the same thing: Nifty rose roughly five points more than the model expected.</p>
+</blockquote>
+<h3>4.2 Oil, dollar and US yields (explanation D)</h3>
+<h3>4.3 What led the rally inside India, and what India is made of (explanation E)</h3>
+<h3>4.4 Valuation (explanation F)</h3>
+<h2>5. Verdict</h2>
+<h1>6. Putting it together</h1>
+<p><strong>What most likely happened.</strong> An AI/semiconductor selloff hit tech-heavy markets (Taiwan, Korea, US chips). Foreign investors moved money out of those markets, and a record amount went into India (about ₹1.12 lakh crore in November, after net selling in October). India has little AI exposure, so it was not hit directly, and the buying went mainly into banks.</p>
+<p><strong>How this compares with market commentary.</strong> Analysts and press reports describe the same pattern: a foreign-led rotation out of AI-heavy markets, led by financials. They also cite cheaper oil, a stronger rupee and strong earnings. This notebook's daily-return model could not detect an oil effect, and earnings were not tested, so those two are <em>not ruled out</em>.</p>
+<p><strong>What this analysis does not show</strong></p>
+<ul>
+<li><em>Cause and effect.</em> Flows and prices move together, so &quot;foreign buying drove the rally&quot; cannot be separated from &quot;the rally attracted foreign buying&quot;.</li>
+<li><em>The exact size of the gap.</em> The model's &quot;normal&quot; return is an extrapolation, because global moves that week were far outside its usual range. Read +5% as &quot;roughly five points above expectation&quot;.</li>
+<li><em>Why the money moved.</em> That the flow came from AI-heavy markets is taken from press reports, not tested here.</li>
+</ul>
+<p><strong>What would change the conclusion.</strong> Sustained foreign selling, a rebound in oil, or a recovery in AI stocks would weaken the rotation story. A longer window or other episodes would show whether this pattern repeats.</p>
+<p><em>Data: Yahoo Finance prices; NSE provisional FII/DII flows (via a secondary site); NSE/MSCI-type index weights and P/E from public sources. Exploratory analysis, not investment advice.</em></p>
+]]></content:encoded>
+            <author>hi@gopalverma.com (Gopal Verma)</author>
+        </item>
+        <item>
+            <title><![CDATA[Clean my Mac as a Web & App Developer]]></title>
+            <link>https://gopalverma.com/diary/notes/clean-my-mac-as-dev</link>
+            <guid>https://gopalverma.com/diary/notes/clean-my-mac-as-dev</guid>
+            <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Notes for how to clean system junks on Mac as a Web & App Developer]]></description>
+            <content:encoded><![CDATA[<p>If you are a full-stack web and mobile developer using a 256 GB (228 GiB usable) MacBook, you already know the pain: one day you're running a build, and suddenly macOS hits you with <strong>&quot;Your disk is almost full.&quot;</strong></p>
+<p>When you look at macOS Settings → General → Storage, the massive gray bar labeled <strong>&quot;System Data&quot;</strong> or <strong>&quot;Developer&quot;</strong> doesn't tell you much. GUI cleaning apps often miss the real culprits because developer bloat hides inside dot-folders (<code>~/.npm</code>, <code>~/.bun</code>, <code>~/.gradle</code>, <code>~/.expo</code>) and deep inside <code>~/Library</code>.</p>
+<p>Recently, my Mac hit <strong>95% capacity</strong> with <strong>196 GB used</strong> and only <strong>11 GB of free space</strong> left. In less than 15 minutes using the terminal, I reclaimed <strong>87 GB</strong>, dropping my disk usage to <strong>53% (98 GB free)</strong> without deleting a single project or breaking my development setup.</p>
+<p>Here is the end-to-end breakdown of how I diagnosed the bloat, what was secretly eating my SSD, and the exact copy-pasteable commands and script you can run whenever your Mac fills up.</p>
+<h1>1. The Diagnosis: Finding Where the Gigabytes Hide</h1>
+<p>Before deleting anything, always establish a baseline and find the heaviest directories.</p>
+<h2>Step 1.1: Check your overall disk usage</h2>
+<pre><code class="language-bash">df -h / /System/Volumes/Data
+</code></pre>
+<p>My initial output looked like this:</p>
+<pre><code class="language-text">Filesystem        Size    Used   Avail Capacity  Mounted on
+/dev/disk3s5     228Gi   196Gi    11Gi    95%    /System/Volumes/Data
+</code></pre>
+<h2>Step 1.2: Scan top-level folders &amp; hidden dot-folders in $HOME</h2>
+<p>Most developer tools store caches in hidden dot-directories in your home folder (<code>~</code>). Run this command to rank every visible and hidden folder in your home directory by size:</p>
+<pre><code class="language-bash">du -sh ~/* ~/.[!.]* 2&gt;/dev/null | sort -hr | head -n 30
+</code></pre>
+<p>Here is what came back on my machine:</p>
+<pre><code class="language-text"> 54G    /Users/gopalverma/Library
+ 23G    /Users/gopalverma/.npm
+ 14G    /Users/gopalverma/.bun
+7.5G    /Users/gopalverma/.gradle
+3.6G    /Users/gopalverma/.expo
+3.4G    /Users/gopalverma/.local
+2.5G    /Users/gopalverma/.meteor
+2.3G    /Users/gopalverma/.yarn
+2.2G    /Users/gopalverma/.rustup
+1.8G    /Users/gopalverma/.nvm
+1.5G    /Users/gopalverma/.pub-cache
+1.2G    /Users/gopalverma/.cache
+1.1G    /Users/gopalverma/.cursor
+</code></pre>
+<p>Right away, <strong>over 60 GB</strong> was sitting in hidden dot-folders alone (<code>~/.npm</code>, <code>~/.bun</code>, <code>~/.gradle</code>, <code>~/.expo</code>, <code>~/.yarn</code>, <code>~/.pub-cache</code>), plus another <strong>54 GB</strong> inside <code>~/Library</code>.</p>
+<h2>Step 1.3: Drill down into ~/Library and system directories</h2>
+<p>Next, I scanned <code>~/Library</code> (where Xcode, Android SDK, and desktop apps store their data) and <code>/opt/homebrew</code>:</p>
+<pre><code class="language-bash">du -sh ~/Library/* ~/Library/Application\ Support/* ~/Library/Developer/* /opt/homebrew/* 2&gt;/dev/null | sort -hr | head -n 25
+</code></pre>
+<p>Output highlights:</p>
+<pre><code class="language-text"> 22G    /Users/gopalverma/Library/Application Support
+ 19G    /Users/gopalverma/Library/Developer/CoreSimulator
+ 11G    /Users/gopalverma/Library/Android/sdk
+9.8G    /Users/gopalverma/Library/Application Support/Claude
+8.9G    /Users/gopalverma/Library/Application Support/Cursor
+</code></pre>
+<h1>2. The Cleanup: Step-by-Step Commands by Category</h1>
+<blockquote>
+<p><strong>Safety Note:</strong> Everything below targets <strong>download caches, build caches, simulator caches, and redundant backups</strong>. None of these commands touch your source code or active <code>node_modules</code>. At worst, a tool will re-download a package the next time you build an active project.</p>
+</blockquote>
+<h2>Category 1: JavaScript, Dart, Rust &amp; Go Package Caches (~42 GB Freed)</h2>
+<p>Every time you run <code>npm install</code>, <code>bun install</code>, <code>yarn</code>, or <code>flutter pub get</code>, the package manager keeps a compressed copy of that version in a global cache directory forever. Over a year or two of building web and mobile apps, this quietly balloons to tens of gigabytes.</p>
+<ul>
+<li><strong><code>.npm/_cacache</code></strong>: <strong>23 GB</strong></li>
+<li><strong><code>.bun/install/cache</code></strong>: <strong>14 GB</strong></li>
+<li><strong><code>.yarn/berry/cache</code></strong>: <strong>2.3 GB</strong></li>
+<li><strong><code>.pub-cache</code> (Flutter/Dart), Cargo, Go module cache</strong>: <strong>~2.7 GB</strong></li>
+</ul>
+<p><strong>Commands to clean package manager caches:</strong></p>
+<pre><code class="language-bash"># 1. Clean npm download &amp; npx caches
+npm cache clean --force 2&gt;/dev/null
+chmod -R u+w ~/.npm 2&gt;/dev/null
+rm -rf ~/.npm/_cacache ~/.npm/_npx ~/.npm/_logs
+
+# 2. Clean Bun global install cache
+rm -rf ~/.bun/install/cache
+
+# 3. Clean Yarn (v1 and Berry) caches
+rm -rf ~/.yarn/berry/cache ~/Library/Caches/Yarn
+
+# 4. Clean Flutter / Dart pub cache &amp; analysis server cache
+rm -rf ~/.pub-cache ~/.dartServer ~/.pkg-cache
+
+# 5. Clean Rust Cargo &amp; Go module download caches
+# (Note: Go marks cached modules read-only, so chmod u+w is needed first)
+chmod -R u+w ~/go/pkg/mod/cache 2&gt;/dev/null
+rm -rf ~/go/pkg/mod/cache ~/.cargo/registry/cache ~/.cargo/git/db
+</code></pre>
+<h2>Category 2: Mobile Build &amp; Simulator Caches (~23 GB Freed)</h2>
+<p>If you build with React Native, Expo, Flutter, iOS (Xcode), or Android, your build caches and simulator data grow rapidly:</p>
+<ul>
+<li><strong>Xcode <code>CoreSimulator</code></strong>: <strong>19 GB</strong> (<code>Devices</code> took 8.8 GB and <code>Caches</code> 3.5 GB — <strong>12.3 GB</strong> freed while keeping the 6.7 GB active <code>Images</code> runtime)</li>
+<li><strong>Gradle (<code>~/.gradle</code>)</strong>: <strong>7.5 GB</strong></li>
+<li><strong>Expo (<code>~/.expo</code>)</strong>: <strong>3.6 GB</strong> (cached iOS simulator builds, Expo Go tarballs, and Android APKs)</li>
+</ul>
+<p><strong>Commands to clean mobile &amp; build caches:</strong></p>
+<pre><code class="language-bash"># 1. Clean Gradle build caches, daemon logs, and old wrapper distributions
+rm -rf ~/.gradle/caches ~/.gradle/daemon ~/.gradle/wrapper/dists
+
+# 2. Clean Expo cached APKs and iOS Simulator app caches
+rm -rf ~/.expo/ios-simulator-app-cache ~/.expo/expo-go ~/.expo/android-apk-cache
+
+# 3. Delete unavailable Xcode Simulators, erase simulator app data, and clear simulator caches
+xcrun simctl delete unavailable 2&gt;/dev/null
+xcrun simctl erase all 2&gt;/dev/null
+rm -rf ~/Library/Developer/CoreSimulator/Caches
+
+# 4. Optional: Clean Xcode DerivedData and Archives (if you use Xcode directly)
+rm -rf ~/Library/Developer/Xcode/DerivedData/*
+</code></pre>
+<h2>Category 3: AI Desktop Apps, IDE Caches &amp; Local ML Models (~13.5 GB Freed)</h2>
+<p>Modern AI tools and IDEs store surprisingly huge files inside <code>~/Library/Application Support</code> and <code>~/.cache</code>:</p>
+<ol>
+<li><strong>Claude Desktop (<code>vm_bundles</code>) - 9.3 GB:</strong> Claude's desktop app downloads local VM bundles inside <code>~/Library/Application Support/Claude/vm_bundles</code>.</li>
+<li><strong>Cursor IDE (<code>state.vscdb.backup</code> &amp; <code>CachedExtensionVSIXs</code>) - 3.1 GB:</strong> Cursor keeps a massive backup of its global SQLite state (<code>state.vscdb.backup</code> was <strong>2.3 GB</strong> alone!) alongside cached extension <code>.vsix</code> installers and V8 <code>CachedData</code>.</li>
+<li><strong>Local ML &amp; CLI Caches (<code>~/.cache</code>) - 1.2 GB:</strong> HuggingFace (<code>~/.cache/huggingface</code>), PyTorch (<code>~/.cache/torch</code>), Prisma engines (<code>~/.cache/prisma</code>), and Neovim cache (<code>~/.cache/nvim</code>).</li>
+</ol>
+<p><strong>Commands to clean AI, IDE &amp; <code>~/.cache</code> bloat:</strong></p>
+<pre><code class="language-bash"># 1. Clean Claude Desktop VM bundles and cache
+rm -rf ~/Library/Application\ Support/Claude/vm_bundles
+rm -rf ~/Library/Application\ Support/Claude/Cache
+
+# 2. Clean Cursor IDE redundant database backup and extension/V8 caches
+# (Leaves your active settings, chats, and workspace storage intact!)
+rm -rf ~/Library/Application\ Support/Cursor/CachedData
+rm -rf ~/Library/Application\ Support/Cursor/CachedExtensionVSIXs
+rm -rf ~/Library/Application\ Support/Cursor/Cache
+rm -f  ~/Library/Application\ Support/Cursor/User/globalStorage/state.vscdb.backup
+
+# 3. Clean HuggingFace, PyTorch, Prisma, and Neovim caches
+rm -rf ~/.cache/huggingface ~/.cache/torch ~/.cache/prisma ~/.cache/nvim
+</code></pre>
+<h2>Category 4: Homebrew &amp; Unused Toolchains (~8.5 GB Freed)</h2>
+<p>Over time, Homebrew keeps outdated versions of formulas and incomplete cellar downloads. Furthermore, if you experimented with frameworks or languages in the past (like Meteor, RVM Ruby, Rustup, or old Android Emulator system images), they stay on disk forever.</p>
+<p><strong>Commands to clean Homebrew &amp; unused toolchains:</strong></p>
+<pre><code class="language-bash"># 1. Clean old Homebrew package versions and scrub download cache
+brew cleanup -s
+brew autoremove
+
+# 2. Optional: Remove Android Emulator system images (only run if you test on physical devices or want to re-download a single emulator image later)
+rm -rf ~/Library/Android/sdk/system-images
+
+# 3. Optional: Remove unused language managers/toolchains (ONLY run for tools you no longer use!)
+# Note: .rustup and .rvm contain read-only files, so chmod -R u+w is required first
+chmod -R u+w ~/.rustup ~/.rvm 2&gt;/dev/null
+rm -rf ~/.meteor ~/.rustup ~/.rvm
+</code></pre>
+<h1>3. The All-in-One Reusable Cleanup Script (<a href="http://clean-dev-mac.sh">clean-dev-mac.sh</a>)</h1>
+<p>So you never have to remember these commands again, save the script below as <code>clean-dev-mac.sh</code> and run it whenever your storage starts getting tight. It prints your disk space before and after and safely cleans all developer caches without removing active toolchains unless you ask it to.</p>
+<pre><code class="language-bash">#!/usr/bin/env bash
+set -u
+
+echo &quot;==================================================&quot;
+echo &quot;🧹 Starting Mac Developer Storage Cleanup...&quot;
+echo &quot;==================================================&quot;
+echo &quot;&quot;
+echo &quot;📊 Disk Space BEFORE:&quot;
+df -h /System/Volumes/Data 2&gt;/dev/null || df -h /
+echo &quot;&quot;
+
+echo &quot;1/6 📦 Cleaning JS/TS package manager caches (npm, Bun, Yarn, pnpm)...&quot;
+npm cache clean --force 2&gt;/dev/null || true
+chmod -R u+w ~/.npm 2&gt;/dev/null || true
+rm -rf ~/.npm/_cacache ~/.npm/_npx ~/.npm/_logs
+rm -rf ~/.bun/install/cache
+rm -rf ~/.yarn/berry/cache ~/Library/Caches/Yarn
+rm -rf ~/Library/pnpm/store 2&gt;/dev/null || true
+
+echo &quot;2/6 🎯 Cleaning Dart/Flutter, Go, and Rust Cargo caches...&quot;
+rm -rf ~/.pub-cache ~/.dartServer ~/.pkg-cache
+chmod -R u+w ~/go/pkg/mod/cache 2&gt;/dev/null || true
+rm -rf ~/go/pkg/mod/cache
+rm -rf ~/.cargo/registry/cache ~/.cargo/git/db
+
+echo &quot;3/6 📱 Cleaning Mobile &amp; Build caches (Gradle, Expo, Xcode Simulators)...&quot;
+rm -rf ~/.gradle/caches ~/.gradle/daemon ~/.gradle/wrapper/dists
+rm -rf ~/.expo/ios-simulator-app-cache ~/.expo/expo-go ~/.expo/android-apk-cache
+xcrun simctl delete unavailable 2&gt;/dev/null || true
+xcrun simctl erase all 2&gt;/dev/null || true
+rm -rf ~/Library/Developer/CoreSimulator/Caches
+rm -rf ~/Library/Developer/Xcode/DerivedData/* 2&gt;/dev/null || true
+
+echo &quot;4/6 🤖 Cleaning AI Desktop, IDE &amp; ML caches (Claude, Cursor, VS Code, ~/.cache)...&quot;
+rm -rf ~/Library/Application\ Support/Claude/vm_bundles
+rm -rf ~/Library/Application\ Support/Claude/Cache
+rm -rf ~/Library/Application\ Support/Cursor/CachedData
+rm -rf ~/Library/Application\ Support/Cursor/CachedExtensionVSIXs
+rm -rf ~/Library/Application\ Support/Cursor/Cache
+rm -f  ~/Library/Application\ Support/Cursor/User/globalStorage/state.vscdb.backup
+rm -rf ~/Library/Application\ Support/Code/CachedData
+rm -rf ~/Library/Application\ Support/Code/CachedExtensionVSIXs
+rm -rf ~/Library/Application\ Support/Code/Cache
+rm -rf ~/.cache/huggingface ~/.cache/torch ~/.cache/prisma ~/.cache/nvim
+
+echo &quot;5/6 🍺 Running Homebrew cleanup...&quot;
+if command -v brew &gt;/dev/null 2&gt;&amp;1; then
+  brew cleanup -s 2&gt;/dev/null || true
+  brew autoremove 2&gt;/dev/null || true
+fi
+
+echo &quot;6/6 ✅ Cleanup finished!&quot;
+echo &quot;&quot;
+echo &quot;📊 Disk Space AFTER:&quot;
+df -h /System/Volumes/Data 2&gt;/dev/null || df -h /
+echo &quot;==================================================&quot;
+</code></pre>
+<h1>4. Final Results: Before vs. After</h1>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Metric</th>
+<th style="text-align:left">Before Cleanup</th>
+<th style="text-align:left">After Cleanup</th>
+<th style="text-align:left">Net Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Used Space</strong> (<code>/System/Volumes/Data</code>)</td>
+<td style="text-align:left">196 GB (95% full)</td>
+<td style="text-align:left"><strong>109 GB (53% full)</strong></td>
+<td style="text-align:left"><strong>-87 GB</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Available Free Space</strong></td>
+<td style="text-align:left">11 GB</td>
+<td style="text-align:left"><strong>98 GB</strong></td>
+<td style="text-align:left"><strong>+87 GB</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>Directory Size Comparison</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Directory</th>
+<th style="text-align:left">Before</th>
+<th style="text-align:left">After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>~/.npm</code></td>
+<td style="text-align:left">23 GB</td>
+<td style="text-align:left"><strong>275 MB</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>~/.bun</code></td>
+<td style="text-align:left">14 GB</td>
+<td style="text-align:left"><strong>282 MB</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>~/Library/Developer/CoreSimulator</code> (Devices + Caches)</td>
+<td style="text-align:left">12.3 GB</td>
+<td style="text-align:left"><strong>192 MB</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>~/Library/Application Support/Claude/vm_bundles</code></td>
+<td style="text-align:left">9.3 GB</td>
+<td style="text-align:left"><strong>0 B</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>~/.gradle</code></td>
+<td style="text-align:left">7.5 GB</td>
+<td style="text-align:left"><strong>54 MB</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>~/.expo</code></td>
+<td style="text-align:left">3.6 GB</td>
+<td style="text-align:left"><strong>6.5 MB</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>Cursor</code> (<code>state.vscdb.backup</code> + Caches)</td>
+<td style="text-align:left">3.1 GB</td>
+<td style="text-align:left"><strong>0 B</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>~/.yarn</code></td>
+<td style="text-align:left">2.3 GB</td>
+<td style="text-align:left"><strong>~15 MB</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>~/.pub-cache</code> &amp; <code>~/.dartServer</code></td>
+<td style="text-align:left">2.0 GB</td>
+<td style="text-align:left"><strong>0 B</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>Bonus Tip: Dealing with Old node_modules in Old Projects</h2>
+<p>If you also want to find and wipe <code>node_modules</code> folders across old project directories you haven't touched in months, you can run:</p>
+<pre><code class="language-bash"># Preview all node_modules folders and their sizes
+find ~/Projects ~/Desktop -name &quot;node_modules&quot; -type d -prune -exec du -sh '{}' + 2&gt;/dev/null | sort -hr
+
+# Or interactively delete them using npkill
+npx npkill
+</code></pre>
+]]></content:encoded>
+            <author>hi@gopalverma.com (Gopal Verma)</author>
+        </item>
         <item>
             <title><![CDATA[Every Ending Has a Doorway]]></title>
             <link>https://gopalverma.com/diary/blogs/every-ending-has-a-doorway</link>

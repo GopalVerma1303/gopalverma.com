@@ -5,6 +5,7 @@ import { Mdx } from "@/components/mdx-components";
 import NotebookRenderer from "@/components/NotebookRenderer";
 import { formatDate } from "@/lib/utils";
 import { generateMetadata as genMeta } from "@/lib/metadata";
+import ContentLightbox from "@/components/ContentLightbox";
 import { TableOfContents } from "@/components/MagicToc";
 import { getTableOfContents } from "@/lib/toc";
 import { getAllResearchItems, getResearchBySlug } from "@/lib/ipynb";
@@ -65,15 +66,17 @@ export default async function PostPage({ params }: PostPageProps) {
         </div>
       </div>
 
-      {post.format === "ipynb" && post.cells ? (
-        <NotebookRenderer
-          cells={post.cells}
-          language={post.language}
-          kernelName={post.kernelName}
-        />
-      ) : post.mdxCode ? (
-        <Mdx code={post.mdxCode} />
-      ) : null}
+      <ContentLightbox>
+        {post.format === "ipynb" && post.cells ? (
+          <NotebookRenderer
+            cells={post.cells}
+            language={post.language}
+            kernelName={post.kernelName}
+          />
+        ) : post.mdxCode ? (
+          <Mdx code={post.mdxCode} />
+        ) : null}
+      </ContentLightbox>
     </article>
   );
 }

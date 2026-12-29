@@ -5,6 +5,7 @@ import React from "react";
 import { Mdx } from "@/components/mdx-components";
 import { formatDate } from "@/lib/utils";
 import { generateMetadata as genMeta } from "@/lib/metadata";
+import ContentLightbox from "@/components/ContentLightbox";
 import { TableOfContents } from "@/components/MagicToc";
 import { getTableOfContents } from "@/lib/toc";
 
@@ -67,7 +68,9 @@ export default async function PostPage({ params }: PostPageProps) {
           )}
         </div>
       </div>
-      <Mdx code={post.body.code} />
+      <ContentLightbox>
+        <Mdx code={post.body.code} />
+      </ContentLightbox>
     </article>
   );
 }

@@ -30,7 +30,7 @@ export const brandsData = [
   {
     arsanalabs: {
       name: "Arsana Labs",
-      link: "https://arsanalabs.com",
+      link: "https://arsanalabs.gopalverma.com",
       logo: "/me/arsanalabs.png",
     },
   },
