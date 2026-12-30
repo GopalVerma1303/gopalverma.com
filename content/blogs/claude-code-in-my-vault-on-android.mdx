@@ -1,11 +1,13 @@
 ---
 title: "Claude Code in My Obsidian Vault, on My Phone"
 publishedAt: "2026-12-31"
-summary: "My phone used to send messages to Claude and wait for a pull request. Now Claude Code runs on the phone itself, in the same folder Obsidian opens. The setup in order, the Git problems to expect, and what to be careful about."
-duration: "9min"
+summary: "One line on my phone, and my own notes quiz me. Claude Code now runs on the phone itself, in the same folder Obsidian opens. How I use it, the setup in order, the Git problems to expect, and what to be careful about."
+duration: "10min"
 ---
 
-When I wrote about [how I ended up with my Obsidian](/diary/blogs/how-i-ended-up-with-my-obsidian), my phone could reach Claude only by message. I typed what I needed in the Claude app, and the change reached my vault through my Mac or a pull request.
+I typed one line on my phone. Fourteen seconds later, my own notes were asking me questions.
+
+That is new. When I wrote about [how I ended up with my Obsidian](/diary/blogs/how-i-ended-up-with-my-obsidian), my phone could reach Claude only by message. I typed what I needed in the Claude app, and the change reached my vault through my Mac or a pull request.
 
 Now Claude Code runs on the phone itself, inside the vault.
 
@@ -15,6 +17,26 @@ The letter from the Claude Code team was a nice welcome. But the path under the 
 
 One warning first. I set this up on 30 December, so this is a report on the setup and not on months of use.
 
+# My Notes Quiz Me Now
+
+My study lessons are notes in the vault, and one of my commands checks whether I understood them. This is the one line, with the name of a lesson:
+
+```text
+/study-check Data Science Day 1
+```
+
+![I name a lesson, Claude Code reads it, and it asks me three questions about it](/diary/blogs/claude-code-in-my-vault-on-android/study-check.svg)
+
+Claude read the lesson and came back with three questions:
+
+1. **Explain it in my own words.** Why is "a name tied to a value" a better picture of a variable than a box?
+2. **Trace the code.** What does it print, and how does the total change on each pass of the loop?
+3. **Find the mistake.** What goes wrong in this function, and how would I fix it?
+
+I can't run any code, and I have to give a reason each time. A right answer without one is only partly right.
+
+This is the kind of job that suits a phone. I type one line, Claude does the reading, and the thinking is left to me. It fits into a few spare minutes, with no laptop open.
+
 # Do You Need This?
 
 Maybe not. The Claude app is easier to type in, and it can do a lot.
@@ -23,7 +45,7 @@ Maybe not. The Claude app is easier to type in, and it can do a lot.
 |---|---|---|
 | **Works on** | My Mac if it's awake, or GitHub | The files on the phone |
 | **I see the change** | After a merge and a pull | Straight away, in Obsidian |
-| **Good for** | Voice, photos, bigger jobs | Small edits to notes I have open |
+| **Good for** | Voice, photos, bigger jobs | Small edits, and a quiz on a lesson |
 | **Needs** | Nothing extra | The setup below, and some patience with a terminal |
 
 There is one more difference. The vault brings its rules along. The `CLAUDE.md` file and the commands and settings in its `.claude` folder are part of the repository. Once the vault is on the phone, they are too.
