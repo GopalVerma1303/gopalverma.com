@@ -1,0 +1,244 @@
+---
+title: "Claude Code in My Obsidian Vault, on My Phone"
+publishedAt: "2026-12-31"
+summary: "One line on my phone, and my own notes quiz me. Claude Code now runs on the phone itself, in the same folder Obsidian opens. How I use it, the setup in order, the Git problems to expect, and what to be careful about."
+duration: "10min"
+---
+
+I typed one line on my phone. Fourteen seconds later, my own notes were asking me questions.
+
+That is new. When I wrote about [how I ended up with my Obsidian](/diary/blogs/how-i-ended-up-with-my-obsidian), my phone could reach Claude only by message. I typed what I needed in the Claude app, and the change reached my vault through my Mac or a pull request.
+
+Now Claude Code runs on the phone itself, inside the vault.
+
+![Claude Code on my phone, open in the folder that Obsidian uses, and the thank-you letter that was waiting inside](/diary/blogs/claude-code-in-my-vault-on-android/claude-code-in-the-vault.svg)
+
+The letter from the Claude Code team was a nice welcome. But the path under the version number is the point of this post. It is the same folder that Obsidian opens, so when Claude edits a note, Obsidian has it too. No Mac, and no pull request in between.
+
+One warning first. I set this up on 30 December, so this is a report on the setup and not on months of use.
+
+# My Notes Quiz Me Now
+
+My study lessons are notes in the vault, and one of my commands checks whether I understood them. This is the one line, with the name of a lesson:
+
+```text
+/study-check Data Science Day 1
+```
+
+![I name a lesson, Claude Code reads it, and it asks me three questions about it](/diary/blogs/claude-code-in-my-vault-on-android/study-check.svg)
+
+Claude read the lesson and came back with three questions:
+
+1. **Explain it in my own words.** Why is "a name tied to a value" a better picture of a variable than a box?
+2. **Trace the code.** What does it print, and how does the total change on each pass of the loop?
+3. **Find the mistake.** What goes wrong in this function, and how would I fix it?
+
+I can't run any code, and I have to give a reason each time. A right answer without one is only partly right.
+
+This is the kind of job that suits a phone. I type one line, Claude does the reading, and the thinking is left to me. It fits into a few spare minutes, with no laptop open.
+
+# Do You Need This?
+
+Maybe not. The Claude app is easier to type in, and it can do a lot.
+
+| | The Claude app | Claude Code on the phone |
+|---|---|---|
+| **Works on** | My Mac if it's awake, or GitHub | The files on the phone |
+| **I see the change** | After a merge and a pull | Straight away, in Obsidian |
+| **Good for** | Voice, photos, bigger jobs | Small edits, and a quiz on a lesson |
+| **Needs** | Nothing extra | The setup below, and some patience with a terminal |
+
+There is one more difference. The vault brings its rules along. The `CLAUDE.md` file and the commands and settings in its `.claude` folder are part of the repository. Once the vault is on the phone, they are too.
+
+# What You Need
+
+- An Android phone with [4 GB of RAM or more](https://code.claude.com/docs/en/setup)
+- A paid Claude plan, because the free one doesn't include Claude Code
+- [Termux](https://github.com/termux/termux-app), from F-Droid or its GitHub page. The Play Store version is a separate, experimental build
+- A vault that is already a Git repository
+
+Claude Code can't run on Android directly, so it goes inside Debian, and Debian goes inside Termux. I wrote about [why it needs all three](/diary/blogs/why-claude-code-needs-debian-on-android) separately. You don't need that part to follow this one.
+
+# The Setup, in Order
+
+Look at the prompt before each step. Termux shows `~ $`. Debian shows `root@localhost:~#`.
+
+## 1. In Termux
+
+```bash
+pkg update && pkg upgrade
+termux-setup-storage
+pkg install proot-distro
+```
+
+The second line asks Android for permission to use your files. Without it, Termux can't see the vault.
+
+Don't skip the first line. My `git` stopped working in Termux because it had been updated to need `libcrypto.so.4`, while the package that provides it was still old. `pkg upgrade` moved everything to matching versions, and it was fine again.
+
+## 2. Install Debian
+
+```bash
+proot-distro install debian
+proot-distro login debian
+```
+
+The second line takes you inside. From here on, you're in Debian:
+
+```bash
+apt update && apt upgrade -y
+apt install -y curl ca-certificates git openssh-client
+```
+
+Yes, that is Git a second time. Debian has its own programs and its own settings, and this is the copy Claude Code should use.
+
+## 3. Install Claude Code
+
+Still in Debian:
+
+```bash
+curl -fsSL https://claude.ai/install.sh | bash
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+source ~/.bashrc
+claude --version
+```
+
+If a version number appears, it works. Run `claude` and log in. If the browser doesn't open, press `c` to copy the link.
+
+The installer needs [about 512 MB of free memory](https://code.claude.com/docs/en/troubleshoot-install). If it ends with `Killed`, close some apps and run it again.
+
+## 4. Open the vault
+
+```bash
+cd "/sdcard/Documents/Obsidian Vault"
+claude
+```
+
+Use your own folder name. The quotes matter if it has a space in it, like mine.
+
+# Why the Vault Lives in Shared Storage
+
+Termux has a private folder where everything behaves like normal Linux. It would be the comfortable place for a Git repository. Obsidian could never open it.
+
+On Android, each app has its own private storage, and other apps can't look inside. Obsidian and Termux are two apps, so they need a place that both may use. That is shared storage, which Termux and Debian call `/sdcard`.
+
+![Obsidian and Claude Code are separate apps that meet in shared storage, and Git connects the vault to GitHub](/diary/blogs/claude-code-in-my-vault-on-android/where-they-meet.svg)
+
+In Obsidian, this means choosing [device storage](https://obsidian.md/help/android) for the vault. With app storage, Termux can't reach the notes, and Android deletes them if you uninstall Obsidian.
+
+Shared storage has a price. Android [checks every request itself](https://source.android.com/docs/core/storage/scoped), so Linux file owners and permissions mean very little there. Git cares about both.
+
+# Making Git Behave
+
+## "Dubious ownership"
+
+Git may refuse to work in the vault at all:
+
+```text
+fatal: detected dubious ownership in repository
+```
+
+This is a safety check. A repository can contain hooks, which are scripts that Git runs. If someone else put it there, even `git status` could run their code. So Git stops when the folder doesn't seem to belong to you, and in shared storage it often doesn't.
+
+Git prints the command that fixes it, with the right path already filled in. Copy that one. It looks like this:
+
+```bash
+git config --global --add safe.directory "/sdcard/Documents/Obsidian Vault"
+```
+
+Many guides use `'*'` in place of the path, and so did the first answer I got. It works, but it [turns the check off for every repository](https://git-scm.com/docs/git-config). One folder is enough.
+
+## Files that look changed
+
+Shared storage can't keep file permissions, so Git can report changes nobody made. Inside the vault:
+
+```bash
+git config core.fileMode false
+```
+
+## A key for GitHub
+
+```bash
+ssh-keygen -t ed25519
+cat ~/.ssh/id_ed25519.pub
+```
+
+Add the printed line to GitHub, under Settings › SSH and GPG keys. That is the public half. The private half stays in Debian's home folder. **Never put it in `/sdcard`**, where any app with file access can read it.
+
+# One Word to Start
+
+Logging in, changing folder and starting Claude is a lot to type on a phone. This goes into `~/.bashrc` in **Termux**, not Debian:
+
+```bash
+vault() {
+  proot-distro login debian \
+    --work-dir "/sdcard/Documents/Obsidian Vault" \
+    -- /root/.local/bin/claude
+}
+```
+
+Open a new Termux session, type `vault`, and Claude Code starts among your notes.
+
+# The Daily Loop
+
+```bash
+git pull --rebase --autostash
+claude
+git status
+git diff
+git add -A && git commit -m "Update notes" && git push
+```
+
+- **Pull first.** The Mac may have moved on since yesterday.
+- **Commit your own edits before asking Claude for anything big.** Then `git diff` shows only what Claude changed, and it is easy to undo. `git status` lists the new files, which `git diff` leaves out.
+- **Push at the end.** Until then, the change exists only on the phone.
+
+Obsidian also saves which tabs are open, and that file changes on every device. These two lines in `.gitignore` save a lot of merge conflicts:
+
+```text
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+```
+
+# What to Watch Out For
+
+- **Debian is not a sandbox.** Claude Code can change anything in shared storage, not only the vault. Start it in the vault folder, and read what it asks to run.
+- **Auto mode asks less.** It is on in my screenshot. It is convenient, and one more reason to commit first.
+- **Android may stop it halfway.** Since Android 12, the system [limits background processes](https://github.com/termux/termux-app). The sign is `[Process completed (signal 9)]`. Set Termux's battery use to unrestricted, and run `termux-wake-lock` before a long job.
+- **Work with many files is slow.** Every file request takes a detour on its way to the kernel. Name the note you want instead of asking Claude to search everything.
+- **`proot-distro remove debian` deletes everything in it,** keys and settings included, [without asking](https://github.com/termux/proot-distro). Notes in shared storage are safe.
+- **A phone gets lost.** Keep a screen lock on it, and keep passwords and confidential work out of the vault. That was my rule before this, and it matters more now.
+
+# Who Should Try It
+
+**Worth it** if your notes are already in Git, you're comfortable in a terminal, and you often want a small change while you're away from the computer.
+
+**Not worth it** if the Claude app already does what you need, or if you'd rather not look after a small Linux system on your phone. Updates are your job: `pkg upgrade` in Termux and `apt upgrade` in Debian. Claude Code updates itself.
+
+# If You Want to Try It
+
+1. Check that Obsidian keeps the vault in device storage.
+2. Install Termux, then Debian, then Claude Code.
+3. Fix Git's ownership check for that one folder.
+4. Commit, then ask for one small edit to one note.
+5. Open the note in Obsidian. If the change is there, you're done.
+
+The laptop could already stay closed. Now it can stay at home.
+
+# References
+
+**My other posts**
+
+- [Why Claude Code Needs Debian on My Android Phone](/diary/blogs/why-claude-code-needs-debian-on-android): what is happening underneath
+- [How I Ended Up With My Obsidian](/diary/blogs/how-i-ended-up-with-my-obsidian): the vault itself
+- [Using Claude in My Obsidian Vault Without Wasting Tokens](/diary/notes/using-claude-in-my-obsidian-vault): short prompts, and folders Claude shouldn't read
+
+**Setup**
+
+- [Claude Code: advanced setup](https://code.claude.com/docs/en/setup) and [installation problems](https://code.claude.com/docs/en/troubleshoot-install)
+- [Termux](https://github.com/termux/termux-app) and [proot-distro](https://github.com/termux/proot-distro)
+- [Obsidian for Android](https://obsidian.md/help/android)
+
+**Storage and Git**
+
+- [Scoped storage](https://source.android.com/docs/core/storage/scoped), on how Android guards shared files
+- [git-config](https://git-scm.com/docs/git-config), for `safe.directory` and `core.fileMode`

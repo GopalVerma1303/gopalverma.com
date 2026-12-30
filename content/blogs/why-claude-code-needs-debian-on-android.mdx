@@ -1,0 +1,187 @@
+---
+title: "Why Claude Code Needs Debian on My Android Phone"
+publishedAt: "2026-12-31"
+summary: "Android already runs on Linux, and Claude Code has a Linux build. So why won't one run on the other? What a program file really is, the one missing file that stops everything, and how Termux, Debian and proot get around it."
+duration: "9min"
+---
+
+Android runs on the Linux kernel. Claude Code has a Linux build for the same type of processor my phone has. Put the two together, and nothing starts.
+
+I got it working the way most guides suggest: Termux on the phone, Debian inside Termux, and Claude Code inside Debian. But I couldn't have told you why it takes three layers to run one program. So I asked Claude to explain it from first principles.
+
+This post is what I took from the answer. The screenshots are from my phone. Where there is a test or a timing, Claude ran it on an ordinary Linux server, and I say so.
+
+# The Short Answer
+
+My phone has a Linux kernel. What it doesn't have is the rest of a normal Linux system, and Claude Code expects one file from it before it can take its first step.
+
+- **Termux** gives me a terminal, with tools rebuilt to live inside one Android app.
+- **Debian** brings the missing files.
+- **proot** makes programs believe that Debian's folder is the whole computer.
+
+![Termux programs and Claude Code use different C libraries, but both end at the same kernel. Only the Debian side passes through proot](/diary/blogs/why-claude-code-needs-debian-on-android/two-userlands.svg)
+
+There is no virtual machine in this picture. Both sides are ordinary processes on the same kernel.
+
+# "Debian or Linux?" Was the Wrong Question
+
+I asked it while setting this up, and it has no answer.
+
+Strictly, Linux is only the **kernel**: the one program that controls the hardware. Every other program has to ask it for files, memory and the network, and each of those requests is a **system call**.
+
+Everything above the kernel is the **userland**: the shell, the libraries, the tools and the folder layout. Debian is a userland. Android has a different one. They were made for different jobs:
+
+| | Debian | Android |
+|---|---|---|
+| **Kernel** | Linux | Linux |
+| **C library** | glibc | Bionic |
+| **System programs** | `/usr/bin` | `/system/bin` |
+| **What a user ID stands for** | A person | [An app](https://source.android.com/docs/security/app-sandbox) |
+
+The last row explains a lot about phones. On a laptop, my programs all run as me and share my files. On Android, each app gets its own user ID, so the kernel itself keeps one app out of another's private folder.
+
+# A Program Doesn't Start Alone
+
+This was the piece I was missing.
+
+Programs rarely make system calls by hand. They use ready-made functions from a **C library**, and that library talks to the kernel. Debian's is called glibc, and Android's is Bionic. They do the same job, but a program built for one can't simply use the other.
+
+Most programs also don't carry the library with them. They leave a note that says "I need this one", like a peer dependency in npm. It keeps them small. Claude compiled the same one-line C program both ways on a Linux server: 15,960 bytes with the note, and 785,336 bytes with the library packed inside.
+
+But someone has to read that note. That is the job of the **loader**, a small program that finds the libraries and joins everything together in memory. And the program names its loader by full path, right inside its own file.
+
+If you've written a script that starts with `#!/usr/bin/env node`, you know the idea. The first line says which program must run the file. A compiled program has the same kind of line, only you can't see it in an editor.
+
+The `file` command can show it. This is Claude Code, on my phone:
+
+![The file command on my phone, showing the loader path inside the Claude Code program](/diary/blogs/why-claude-code-needs-debian-on-android/loader-path.svg)
+
+The last lines are the ones that matter, shortened here:
+
+```text
+root@localhost:~# file -L ~/.local/bin/claude
+/root/.local/bin/claude: ELF 64-bit LSB executable, ARM aarch64,
+dynamically linked, interpreter /lib/ld-linux-aarch64.so.1
+```
+
+ELF is the file format that Linux programs use, and "interpreter" is the loader. So before Claude Code can do anything, `/lib/ld-linux-aarch64.so.1` has to exist. It is glibc's loader, and Android doesn't have it.
+
+# Why Nothing Starts
+
+Now the failure is easy to follow.
+
+![When I type claude, the kernel looks for the loader named in the file. On Android it isn't there, so nothing starts. In Debian it is](/diary/blogs/why-claude-code-needs-debian-on-android/the-missing-loader.svg)
+
+Claude Code doesn't crash on Android. **It never begins.** The kernel can't find the loader, so not one line of the program's own code runs.
+
+The error message makes this harder to guess than it should be. Claude took a working program on a Linux server, pointed it at a loader that doesn't exist, and ran it:
+
+```text
+$ ls hello_bad
+hello_bad
+$ ./hello_bad
+./hello_bad: cannot execute: required file not found
+```
+
+The file is right there. The file it needs isn't. Some systems only say "No such file or directory", which is even more confusing.
+
+I can't fix it by copying the loader into `/lib` either. On a phone without root, no app may write there.
+
+# What Termux Does
+
+[Termux](https://github.com/termux/termux-app) is a normal Android app with a terminal in it. It isn't an emulator, and it has no special rights. When I run `ls`, my phone's own kernel runs a real ARM program under Termux's user ID.
+
+Since it can't use `/usr`, Termux keeps [its own copy of that layout](https://github.com/termux/termux-packages/wiki/Termux-file-system-layout) in its private folder. Every package is built again to use Bionic and to look for its files there. This is why `pkg install git` works, while a Linux program downloaded from a website often doesn't.
+
+Here is the same phone, twice:
+
+![Termux keeps its files under /data/data/com.termux, while Debian 13 runs inside it with a file system of its own](/diary/blogs/why-claude-code-needs-debian-on-android/termux-and-debian.svg)
+
+On the left, the kernel version has "android14" in its name, and `$PREFIX` is Termux's stand-in for `/usr`. On the right, `/etc/os-release` says Debian 13. That file really sits in a folder inside Termux. Something is making it look as if it were at `/etc`.
+
+# The Trick That Holds It Together
+
+That something is [proot](https://proot-me.github.io/). It stands between a program and the kernel, and changes the file paths in the program's requests.
+
+![proot pauses a file request, swaps in the real path inside Debian's folder, and the kernel opens that](/diary/blogs/why-claude-code-needs-debian-on-android/how-proot-works.svg)
+
+It uses **ptrace**, a kernel feature made for debuggers, which lets one process pause another at each system call and edit the request. A program may do this to its own children without any special permission, so no root is needed.
+
+It solves the loader problem in the same way. The kernel is asked to start Claude Code, proot points it to the loader inside Debian's folder, and everything after that goes normally.
+
+`proot-distro` is only the manager on top. It downloads Debian and starts proot with the right options.
+
+## Two small lies
+
+**"You are root."** Inside Debian, the prompt says `root`. proot only tells programs that, so tools like `apt` will work. The kernel still sees Termux's ordinary user ID, and allows only what that ID may do.
+
+**"This is a different kernel."** Run `uname -r` in Debian, and it won't match the one in Termux. By default, `proot-distro` [reports a made-up version](https://github.com/termux/proot-distro), `6.17.0-PRoot-Distro`. The kernel underneath hasn't changed.
+
+## What it costs
+
+Every file request takes a detour, so work with many files gets slower. Plain calculation doesn't. Claude measured both on a Linux server, with an older proot:
+
+| Work | Without proot | With proot |
+|---|---|---|
+| Checking a file 50,000 times | 0.03 to 0.05 s | 3.0 to 3.8 s |
+| 5 million multiplications | 0.19 to 0.31 s | 0.24 s |
+
+Don't expect the same gap on a phone, because Termux ships a newer proot. The pattern is what matters. Installing packages and searching a big folder will feel slow. Claude's thinking won't, because that happens on Anthropic's servers.
+
+# Is Debian Really a Must?
+
+No. **The loader and glibc are.** Debian is one easy way to get both.
+
+The missing path can be solved from either side: change what the program sees, or change the program.
+
+| Option | How it works | The catch |
+|---|---|---|
+| **Debian or Ubuntu, with proot** | The official installer runs without changes | More storage, and slower file work |
+| **Patch the program** | [Community scripts](https://github.com/ferrumclaudepilgrim/claude-code-android) point it at a glibc loader that Termux can install | Not official, and an update can break it |
+| **Stay on version 2.1.112** | It was the last one written in JavaScript, so Termux's own Node can run it | Frozen in April 2026 |
+| **Android's Linux Terminal** | A real virtual machine with Debian in it | Only on phones that offer it |
+
+The third row also explains why old guides skip Debian completely. They were right when they were written. From [version 2.1.113](https://cosyra.com/guides/claude-code-termux-fix.html), Claude Code is a compiled program, and installing it through npm [gives you the same one](https://code.claude.com/docs/en/setup).
+
+Debian is on Anthropic's [list of supported systems](https://code.claude.com/docs/en/setup), and Android isn't. The official installer works in it unchanged, which is reason enough for me to keep it.
+
+# What It Doesn't Give You
+
+- **A safe box.** Debian here is not a sandbox. Programs inside it can change the real files in the phone's shared storage.
+- **Docker, or anything that needs real root.** Containers, systemd services and `sudo` need kernel features that proot [doesn't provide](https://github.com/termux/proot-distro).
+- **Complete separation from Termux.** Termux's programs stay at the end of Debian's `PATH`. If Git isn't installed in Debian, typing `git` may quietly run Termux's copy. `command -v git` tells you which one you have.
+
+# See It Yourself
+
+Three commands show most of this post:
+
+```bash
+echo $PREFIX                  # Termux: its own /usr
+cat /etc/os-release           # Debian: which system it says it is
+file -L ~/.local/bin/claude   # Debian: look for "interpreter"
+```
+
+The last one needs `apt install file` first.
+
+I started with a setup that worked and no idea why. What I have now is one sentence: a program names the helper it needs by its exact path, and Debian is how I put a file at that path without owning the phone. The three layers make sense after that.
+
+The practical half, with the commands, the vault and Git, is in the next post: [Claude Code in My Obsidian Vault, on My Phone](/diary/blogs/claude-code-in-my-vault-on-android).
+
+# References
+
+**Termux and proot**
+
+- [proot-distro](https://github.com/termux/proot-distro), including what it can't do
+- [PRoot](https://proot-me.github.io/), how it works without root
+- [Termux file system layout](https://github.com/termux/termux-packages/wiki/Termux-file-system-layout)
+- [Termux execution environment](https://github.com/termux/termux-packages/wiki/Termux-execution-environment)
+
+**Linux and Android**
+
+- [ld.so](https://man7.org/linux/man-pages/man8/ld.so.8.html), the manual page for the loader
+- [Application Sandbox](https://source.android.com/docs/security/app-sandbox), on user IDs for apps
+
+**Claude Code**
+
+- [Advanced setup](https://code.claude.com/docs/en/setup), with the supported systems
+- [Claude Code on Termux after 2.1.113](https://cosyra.com/guides/claude-code-termux-fix.html), a community guide
