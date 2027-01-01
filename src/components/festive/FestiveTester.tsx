@@ -55,6 +55,7 @@ export default function FestiveTester() {
   // An empty choice removes the attribute, which gives control back to the props.
   const override = (
     name: 
+      | "festiveDate"
       | "festiveBanner"
       | "festiveDirection"
       | "festiveShapes"
@@ -88,6 +89,7 @@ export default function FestiveTester() {
     setSignature("");
     override("festiveSignatureMode", "");
     setDate(today());
+    override("festiveDate", "");
     show(festivalOn(today())?.id ?? "");
   };
 
@@ -135,6 +137,7 @@ export default function FestiveTester() {
           value={date}
           onChange={(e) => {
             setDate(e.target.value);
+            override("festiveDate", e.target.value);
             show(festivalOn(e.target.value)?.id ?? "");
           }}
         />

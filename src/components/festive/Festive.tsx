@@ -30,7 +30,7 @@ if(x!==m[0]+"@"+t.slice(0,4))document.documentElement.dataset.festive=m[0];
 export default function Festive({
   festival = "auto",
   banner = "minimal",
-  direction = "fall",
+  direction = "auto",
   shapes = "line",
   signature = "off",
 }: { festival?: "auto" | "none" | (string & {}) } & Partial<FestiveOptions>) {

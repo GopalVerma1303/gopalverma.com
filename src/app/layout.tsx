@@ -131,7 +131,7 @@ export default function RootLayout({
             />
             <Festive
               banner="minimal"
-              direction="fall"
+              direction="auto"
               shapes="line"
               signature="off"
               festival="auto"

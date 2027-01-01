@@ -10,18 +10,20 @@ const focusRing =
 
 export default function Banner({
   festival,
+  greeting,
   variant,
   shapes,
   onReplay,
   onDismiss,
 }: {
   festival: Festival;
+  greeting: string;
   variant: FestiveOptions["banner"];
   shapes: Shapes;
   onReplay?: () => void;
   onDismiss: () => void;
 }) {
-  const { greeting, native, icon, tint, bar } = festival;
+  const { /* native, */ icon, tint, bar } = festival;
   const vibrant = variant === "vibrant";
   const iconEmoji = icon && emojiFor(icon, shapes)[0];
   const iconSize = vibrant ? 20 : 15;
@@ -47,15 +49,17 @@ export default function Banner({
       <span className="truncate">
         <span className={vibrant ? "font-semibold" : "text-foreground"}>
           {greeting}
-        </span>{" "}
-        <span lang={native.lang}>({native.text})</span>
+        </span>
+        {/* The name in its own script. To show it, also uncomment `native` above.
+        {" "}
+        <span lang={native.lang}>({native.text})</span> */}
       </span>
       {icon && (
         <Atom
           name={icon}
           emoji={iconEmoji}
           size={iconSize}
-          className="hidden shrink-0 sm:block"
+          className="shrink-0"
         />
       )}
     </>

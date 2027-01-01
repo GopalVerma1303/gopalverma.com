@@ -20,6 +20,7 @@ const subscribe = (onChange: () => void) => {
   observer.observe(document.documentElement, {
     attributeFilter: [
       "data-festive",
+      "data-festive-date",
       "data-festive-banner",
       "data-festive-direction",
       "data-festive-shapes",
@@ -42,6 +43,7 @@ const useRootData = (name: string) =>
  */
 export default function FestiveClient(props: FestiveOptions) {
   const id = useRootData("festive");
+  const date = useRootData("festiveDate");
   const banner = (useRootData("festiveBanner") ??
     props.banner) as FestiveOptions["banner"];
   const direction = (useRootData("festiveDirection") ??
@@ -53,7 +55,7 @@ export default function FestiveClient(props: FestiveOptions) {
 
   return id ? (
     <Celebration
-      key={[id, direction, shapes, signature].join()}
+      key={[id, date, direction, shapes, signature].join()}
       id={id}
       banner={banner}
       direction={direction}

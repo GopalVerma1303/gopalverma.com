@@ -35,7 +35,12 @@ export type Festival = {
   };
   /** Icon on each side of the greeting. */
   icon?: AtomName;
-  /** Used when the `direction` prop is "auto". */
+  /**
+   * Used when the `direction` prop is "auto". Falls unless set.
+   * fall  what is showered from above: paper, colour, snow, petals, leaves
+   * rise  what burns, floats, flies or waves: lamps, lanterns, fireworks, kites,
+   *       balloons, hearts, flags, so every national day too
+   */
   direction?: Direction;
   /** Muted confetti colours. Everything else stays neutral. */
   tint?: string[];
@@ -43,7 +48,10 @@ export type Festival = {
   bar: { colors: string[]; accents: string[]; ink?: string };
 };
 
-/** If two festivals share a day, the shorter wins, then the earlier in this list. */
+/**
+ * If festivals share a day, the bar greets them all. The shorter one sets the
+ * icon, confetti and signature, then the earlier in this list.
+ */
 export const festivals: Festival[] = [
   // Hindu, and the harvest
   {
@@ -76,7 +84,7 @@ export const festivals: Festival[] = [
       filler: ["thread", "bit"],
     },
     icon: "kite",
-    direction: "wind",
+    direction: "rise",
     tint: ["#c99a3b", "#5f93ad"],
     bar: { colors: ["#0369a1", "#1d4ed8"], accents: ["#fde047", "#fdba74"] },
   },
@@ -88,12 +96,12 @@ export const festivals: Festival[] = [
     signature: "mustard",
     dates: festivalDates["vasant-panchami"],
     atoms: {
-      signature: ["marigold"],
+      signature: ["kite", "marigold"],
       supporting: ["blossom"],
       filler: ["petal"],
     },
     icon: "marigold",
-    direction: "fall",
+    direction: "rise",
     tint: ["#cfa036", "#6f9a5f"],
     bar: { colors: ["#facc15", "#fbbf24"], accents: ["#9a3412", "#15803d"], ink: "#2b1a00" },
   },
@@ -110,7 +118,6 @@ export const festivals: Festival[] = [
       filler: ["petal"],
     },
     icon: "belLeaf",
-    direction: "fall",
     tint: ["#6f9a78", "#8f9499"],
     bar: { colors: ["#1e3a5f", "#155e75"], accents: ["#a7f3d0", "#e2e8f0"] },
   },
@@ -128,7 +135,6 @@ export const festivals: Festival[] = [
       filler: ["dot"],
     },
     icon: "splash",
-    direction: "sides",
     tint: ["#cf6a8f", "#d0a03f", "#5b9f86", "#7d79bd"],
     bar: { colors: ["#be185d", "#c2410c", "#7e22ce", "#0f766e"], accents: ["#fde047", "#fbcfe8"] },
   },
@@ -146,7 +152,6 @@ export const festivals: Festival[] = [
       filler: ["petal"],
     },
     icon: "mangoLeaf",
-    direction: "fall",
     tint: ["#cf9438", "#6f9a5f"],
     bar: { colors: ["#c2410c", "#b45309"], accents: ["#fde047", "#bbf7d0"] },
   },
@@ -163,7 +168,6 @@ export const festivals: Festival[] = [
       filler: ["petal"],
     },
     icon: "marigold",
-    direction: "fall",
     tint: ["#cf8438", "#6f9a5f"],
     bar: { colors: ["#c2410c", "#9a3412"], accents: ["#fde047", "#bbf7d0"] },
   },
@@ -180,7 +184,6 @@ export const festivals: Festival[] = [
       filler: ["petal"],
     },
     icon: "gada",
-    direction: "fall",
     tint: ["#c9703a", "#6f9a5f"],
     bar: { colors: ["#c2410c", "#b91c1c"], accents: ["#fde047", "#fed7aa"] },
   },
@@ -197,7 +200,6 @@ export const festivals: Festival[] = [
       filler: ["petal"],
     },
     icon: "chariot",
-    direction: "fall",
     tint: ["#c2604e", "#c99a3b"],
     bar: { colors: ["#b91c1c", "#b45309"], accents: ["#fde047", "#fecaca"] },
   },
@@ -214,7 +216,6 @@ export const festivals: Festival[] = [
       filler: ["petal"],
     },
     icon: "book",
-    direction: "fall",
     tint: ["#c99a3b", "#8f86bd"],
     bar: { colors: ["#854d0e", "#9a3412"], accents: ["#fde68a", "#fed7aa"] },
   },
@@ -231,7 +232,6 @@ export const festivals: Festival[] = [
       filler: ["ring", "petal"],
     },
     icon: "rakhi",
-    direction: "fall",
     tint: ["#c05f5f", "#c99a3b"],
     bar: { colors: ["#be123c", "#a21caf"], accents: ["#fde047", "#fbcfe8"] },
   },
@@ -248,7 +248,6 @@ export const festivals: Festival[] = [
       filler: ["ring", "petal"],
     },
     icon: "feather",
-    direction: "fall",
     tint: ["#3f8f8c", "#c99a3b"],
     bar: { colors: ["#1e3a8a", "#0f766e"], accents: ["#5eead4", "#fde047"] },
   },
@@ -265,7 +264,6 @@ export const festivals: Festival[] = [
       filler: ["petal"],
     },
     icon: "modak",
-    direction: "fall",
     tint: ["#c25b4e", "#6f9a5f"],
     bar: { colors: ["#b91c1c", "#c2410c"], accents: ["#fde047", "#bbf7d0"] },
   },
@@ -282,7 +280,6 @@ export const festivals: Festival[] = [
       filler: ["mirror", "ring"],
     },
     icon: "dandiya",
-    direction: "fall",
     tint: ["#c25b6a", "#c99a3b"],
     bar: { colors: ["#be123c", "#7e22ce"], accents: ["#fde047", "#f9a8d4"] },
   },
@@ -299,7 +296,6 @@ export const festivals: Festival[] = [
       filler: ["petal"],
     },
     icon: "bow",
-    direction: "fall",
     tint: ["#c99a3b", "#b9653a"],
     bar: { colors: ["#9a3412", "#b45309"], accents: ["#fde047", "#fed7aa"] },
   },
@@ -312,8 +308,8 @@ export const festivals: Festival[] = [
     signature: "fireworks",
     dates: festivalDates.diwali,
     atoms: {
-      signature: ["diya"],
-      supporting: ["kandil", "sparkler"],
+      signature: ["diya", "skyLantern"],
+      supporting: ["firecracker", "kandil", "sparkler"],
       filler: ["glint", "dot"],
     },
     icon: "diya",
@@ -354,7 +350,6 @@ export const festivals: Festival[] = [
       filler: ["grain"],
     },
     icon: "wheat",
-    direction: "fall",
     tint: ["#c99a3b", "#b9653a"],
     bar: { colors: ["#b45309", "#a16207"], accents: ["#fde047", "#fef3c7"] },
   },
@@ -371,7 +366,6 @@ export const festivals: Festival[] = [
       filler: ["petal"],
     },
     icon: "lotus",
-    direction: "fall",
     tint: ["#c9a04f", "#b9816a"],
     bar: { colors: ["#9a3412", "#854d0e"], accents: ["#fde68a", "#fecdd3"] },
   },
@@ -388,7 +382,6 @@ export const festivals: Festival[] = [
       filler: ["petal"],
     },
     icon: "lotus",
-    direction: "fall",
     tint: ["#b9819a", "#6f9a78"],
     bar: { colors: ["#9f1239", "#854d0e"], accents: ["#fecdd3", "#bbf7d0"] },
   },
@@ -405,7 +398,6 @@ export const festivals: Festival[] = [
       filler: ["petal"],
     },
     icon: "pookalam",
-    direction: "fall",
     tint: ["#cf9438", "#6f9a5f"],
     bar: { colors: ["#a16207", "#15803d"], accents: ["#fde047", "#bbf7d0"] },
   },
@@ -477,7 +469,7 @@ export const festivals: Festival[] = [
       filler: ["bit"],
     },
     icon: "sun",
-    direction: "sides",
+    direction: "rise",
     tint: ["#cf8438", "#c99a3b"],
     bar: { colors: ["#c2410c", "#9a3412"], accents: ["#fde047", "#fed7aa"] },
   },
@@ -490,13 +482,13 @@ export const festivals: Festival[] = [
     signature: "echelon",
     dates: ["01-23"],
     atoms: {
-      signature: ["marigold"],
-      supporting: ["blossom"],
-      filler: ["petal"],
+      signature: ["tricolour"],
+      supporting: ["marigold"],
+      filler: ["bit", "petal"],
     },
-    icon: "marigold",
-    direction: "fall",
-    tint: ["#cf8438", "#6f9a5f"],
+    icon: "tricolour",
+    direction: "rise",
+    tint: ["#d98a43", "#5b9467", "#c9c9c9"],
     bar: { colors: ["#14532d", "#166534"], accents: ["#fdba74", "#fde047"] },
   },
   {
@@ -513,7 +505,7 @@ export const festivals: Festival[] = [
       filler: ["bit", "petal"],
     },
     icon: "tricolour",
-    direction: "fall",
+    direction: "rise",
     tint: ["#d98a43", "#5b9467", "#c9c9c9"],
     bar: { colors: ["#172554", "#1e3a8a"], accents: ["#fb923c", "#4ade80"] },
   },
@@ -541,6 +533,14 @@ export const festivals: Festival[] = [
     region: "national",
     signature: "missingMan",
     dates: ["07-26"],
+    atoms: {
+      signature: ["tricolour"],
+      supporting: ["blossom"],
+      filler: ["bit", "petal"],
+    },
+    icon: "tricolour",
+    direction: "rise",
+    tint: ["#d98a43", "#5b9467", "#c9c9c9"],
     bar: { colors: ["#3f4a35", "#4d5a3c"], accents: ["#fdba74", "#bbf7d0"] },
   },
   {
@@ -556,7 +556,7 @@ export const festivals: Festival[] = [
       filler: ["bit"],
     },
     icon: "tricolour",
-    direction: "wind",
+    direction: "rise",
     tint: ["#d98a43", "#5b9467", "#c9c9c9"],
     bar: { colors: ["#172554", "#1e3a8a"], accents: ["#fb923c", "#4ade80"] },
   },
@@ -591,7 +591,7 @@ export const festivals: Festival[] = [
       filler: ["bit"],
     },
     icon: "book",
-    direction: "fall",
+    direction: "rise",
     tint: ["#5f9a80", "#c99a3b"],
     bar: { colors: ["#0f766e", "#1d4ed8"], accents: ["#fde047", "#a7f3d0"] },
   },
@@ -608,7 +608,7 @@ export const festivals: Festival[] = [
       filler: ["bit"],
     },
     icon: "akshar",
-    direction: "fall",
+    direction: "rise",
     tint: ["#cf8438", "#c05f7a"],
     bar: { colors: ["#c2410c", "#be123c"], accents: ["#fde047", "#fecdd3"] },
   },
@@ -625,7 +625,7 @@ export const festivals: Festival[] = [
       filler: ["petal"],
     },
     icon: "mountain",
-    direction: "fall",
+    direction: "rise",
     tint: ["#6f9a78", "#7f93ad"],
     bar: { colors: ["#166534", "#0f766e"], accents: ["#e2e8f0", "#bbf7d0"] },
   },
@@ -659,7 +659,7 @@ export const festivals: Festival[] = [
       filler: ["bit"],
     },
     icon: "book",
-    direction: "fall",
+    direction: "rise",
     tint: ["#d98a43", "#5b9467", "#c9c9c9"],
     bar: { colors: ["#172554", "#1e3a8a"], accents: ["#fb923c", "#4ade80"] },
   },
@@ -678,7 +678,6 @@ export const festivals: Festival[] = [
       filler: ["bit", "glint"],
     },
     icon: "spark",
-    direction: "sides",
     tint: ["#c99a3b", "#7f93ad"],
     bar: { colors: ["#1e1b4b", "#7e22ce", "#be185d"], accents: ["#fde047", "#a5f3fc"] },
   },
@@ -729,7 +728,6 @@ export const festivals: Festival[] = [
       filler: ["petal"],
     },
     icon: "egg",
-    direction: "fall",
     tint: ["#8f86bd", "#c9a04f"],
     bar: { colors: ["#6d28d9", "#7e22ce"], accents: ["#fde047", "#bbf7d0"] },
   },
@@ -741,12 +739,12 @@ export const festivals: Festival[] = [
     signature: "bats",
     dates: ["10-31"],
     atoms: {
-      signature: ["bat"],
-      supporting: ["dryLeaf"],
+      signature: ["pumpkin"],
+      supporting: ["bat", "dryLeaf"],
       filler: ["dot"],
     },
     icon: "pumpkin",
-    direction: "wind",
+    direction: "rise",
     tint: ["#cc7a38"],
     bar: { colors: ["#1c1917", "#9a3412"], accents: ["#fb923c", "#fdba74"] },
   },
@@ -763,7 +761,6 @@ export const festivals: Festival[] = [
       filler: ["dot"],
     },
     icon: "snowflake",
-    direction: "fall",
     tint: ["#c99a3b", "#5f8f6f"],
     bar: { colors: ["#14532d", "#166534"], accents: ["#fde047", "#fca5a5"] },
   },
@@ -787,11 +784,34 @@ export const calendar: CalendarEntry[] = festivals
   )
   .sort((a, b) => lengthInDays(a) - lengthInDays(b));
 
-/** The festival on a given YYYY-MM-DD, if there is one. */
-export function festivalOn(date: string): Festival | undefined {
-  const match = calendar.find(([, first, last]) => {
-    const day = date.slice(-first.length);
-    return day >= first && day <= last;
-  });
-  return match && festivals.find(({ id }) => id === match[0]);
+/** Every festival on a given YYYY-MM-DD. The first one sets the look. */
+export function festivalsOn(date: string): Festival[] {
+  const ids = calendar
+    .filter(([, first, last]) => {
+      const day = date.slice(-first.length);
+      return day >= first && day <= last;
+    })
+    .map(([id]) => id);
+  return Array.from(new Set(ids)).map(
+    (id) => festivals.find((festival) => festival.id === id)!,
+  );
+}
+
+export const festivalOn = (date: string): Festival | undefined =>
+  festivalsOn(date)[0];
+
+/** One greeting for all of them: "Happy Lohri, Sankranti & Pongal". */
+export function greetingFor(list: Festival[]) {
+  const greetings = list.map(({ greeting }) => greeting);
+  const names = greetings
+    .filter((greeting) => greeting.startsWith("Happy "))
+    .flatMap((greeting) => greeting.slice(6).split(" & "));
+  const last = names.pop();
+  const happy =
+    last && `Happy ${names.length ? `${names.join(", ")} & ${last}` : last}`;
+  const others = greetings.filter((greeting) => !greeting.startsWith("Happy "));
+  const parts = happy ? [happy, ...others] : others;
+  return (greetings[0].startsWith("Happy ") ? parts : [...others, happy])
+    .filter(Boolean)
+    .join(" · ");
 }

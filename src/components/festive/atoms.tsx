@@ -80,6 +80,28 @@ const shapes = {
     </>
   ),
 
+  // A paper sky lantern, lit from below by its own flame.
+  skyLantern: (
+    <>
+      <path d="M10 25L6 11C5 5 10 2 16 2s11 3 10 9l-4 14Z" fill={T1} fillOpacity=".4" stroke={T1} />
+      <path d="M13 25L11.500 11C11 6 13 3 16 2M19 25l1.500-14C21 6 19 3 16 2" stroke={T1} strokeOpacity=".6" />
+      <path d="M10 25c3 1.500 9 1.500 12 0" />
+      <path d="M16 18c3 3.500 3 6 0 8c-3-2-3-4.500 0-8Z" fill={T2} stroke="none" />
+    </>
+  ),
+  firecracker: (
+    <>
+      <g transform="rotate(25 16 18)">
+        <path d="M11 11h10v18H11Z" fill={T2} fillOpacity=".55" stroke={T2} />
+        <path d="M11 15h10M11 25h10" stroke={T1} />
+        <path d="M16 11c0-3 1-4 3-5" />
+      </g>
+      {around(8, (a) => (
+        <path key={a} d="M24 3V1" stroke={T1} transform={`rotate(${a} 24 6)`} />
+      ))}
+    </>
+  ),
+
   // Flowers and leaves
   marigold: (
     <>
@@ -375,9 +397,10 @@ const shapes = {
   ),
   pumpkin: (
     <>
-      <path d="M16 10c8-4 13 1 13 8s-5 11-13 10C8 29 3 25 3 18S8 6 16 10Z" stroke={T1} />
-      <path d="M16 10c-5 4-5 14 0 18M16 10c5 4 5 14 0 18" stroke={T1} />
-      <path d="M16 10c0-3 1-5 4-6" />
+      <path d="M16 10c-3-2-6-2-8-1c-4 2-6 6-6 10s2 7 5 8.500c3 1.500 6 1.500 9 .5c3 1 6 1 9-.5c3-1.500 5-4.500 5-8.500s-2-8-6-10c-2-1-5-1-8 1Z" fill={T1} fillOpacity=".25" stroke={T1} />
+      <path d="M16 10c-.5-3 1-5 4-6" />
+      <path d="M8 18l3-4l2.500 4ZM18.500 18l2.500-4l3 4Z" fill={T1} stroke="none" />
+      <path d="M8 21.500l3 1.500l2.500-1.500l2.500 2l2.500-2l2.500 1.500l3-1.500c-2 4-5 5-8 5s-6-1-8-5Z" fill={T1} stroke="none" />
     </>
   ),
   bat: (
@@ -459,6 +482,8 @@ const EMOJI: Partial<Record<AtomName, string[]>> = {
   spark: ["sparkles", "glowing-star"],
   lantern: ["candle"],
   redLantern: ["red-paper-lantern"],
+  skyLantern: ["red-paper-lantern"],
+  firecracker: ["firecracker"],
   marigold: ["blossom", "rosette"],
   blossom: ["cherry-blossom"],
   lotus: ["lotus"],

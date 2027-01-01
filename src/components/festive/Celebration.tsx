@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { festivals } from "@/data/festivals";
+import { festivals, festivalsOn, greetingFor } from "@/data/festivals";
 import Banner from "./Banner";
 import Confetti from "./Confetti";
 import type { FestiveOptions } from "./FestiveClient";
@@ -33,6 +33,12 @@ export default function Celebration({
   }, [isHome]);
 
   if (!festival) return null;
+  // Festivals that share the day share the greeting. A preview stands alone.
+  const today = festivalsOn(
+    document.documentElement.dataset.festiveDate ??
+      new Date().toLocaleDateString("en-CA"),
+  );
+  const greeting = greetingFor(today[0] === festival ? today : [festival]);
   const hasMotion = Boolean(festival.atoms) || signature === "on";
   const inSignature = signature === "on" && signed !== play;
 
@@ -52,6 +58,7 @@ export default function Celebration({
     <>
       <Banner
         festival={festival}
+        greeting={greeting}
         variant={banner}
         shapes={shapes}
         onReplay={
