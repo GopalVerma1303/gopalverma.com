@@ -36,6 +36,7 @@ export default function FestiveTester() {
   const [banner, setBanner] = useState("");
   const [direction, setDirection] = useState("");
   const [shapes, setShapes] = useState("");
+  const [signature, setSignature] = useState("");
   const [only, setOnly] = useState<Layer | null>(null);
 
   useEffect(() => {
@@ -53,7 +54,11 @@ export default function FestiveTester() {
 
   // An empty choice removes the attribute, which gives control back to the props.
   const override = (
-    name: "festiveBanner" | "festiveDirection" | "festiveShapes",
+    name: 
+      | "festiveBanner"
+      | "festiveDirection"
+      | "festiveShapes"
+      | "festiveSignatureMode",
     to: string,
   ) => {
     if (to) document.documentElement.dataset[name] = to;
@@ -80,6 +85,8 @@ export default function FestiveTester() {
     override("festiveDirection", "");
     setShapes("");
     override("festiveShapes", "");
+    setSignature("");
+    override("festiveSignatureMode", "");
     setDate(today());
     show(festivalOn(today())?.id ?? "");
   };
@@ -169,28 +176,45 @@ export default function FestiveTester() {
         </label>
       </div>
 
-      <label className="block space-y-1">
-        <span>Shapes</span>
-        <select
-          className={field}
-          value={shapes}
-          onChange={(e) => {
-            setShapes(e.target.value);
-            override("festiveShapes", e.target.value);
-          }}
-        >
-          <option value="">as set</option>
-          <option value="line">line</option>
-          <option value="emoji">emoji</option>
-        </select>
-      </label>
+      <div className="flex gap-2">
+        <label className="block w-1/2 space-y-1">
+          <span>Shapes</span>
+          <select
+            className={field}
+            value={shapes}
+            onChange={(e) => {
+              setShapes(e.target.value);
+              override("festiveShapes", e.target.value);
+            }}
+          >
+            <option value="">as set</option>
+            <option value="line">line</option>
+            <option value="emoji">emoji</option>
+          </select>
+        </label>
+        <label className="block w-1/2 space-y-1">
+          <span>Signature</span>
+          <select
+            className={field}
+            value={signature}
+            onChange={(e) => {
+              setSignature(e.target.value);
+              override("festiveSignatureMode", e.target.value);
+            }}
+          >
+            <option value="">as set</option>
+            <option value="on">on</option>
+            <option value="off">off</option>
+          </select>
+        </label>
+      </div>
 
       {festival?.atoms && (
         <Shapes festival={festival} style={shapes === "emoji" ? "emoji" : "line"} only={only} onOnly={setOnly} />
       )}
 
       <div className="flex gap-2">
-        <button type="button" className={action} onClick={replay} disabled={!festival?.atoms}>
+        <button type="button" className={action} onClick={replay} disabled={!festival}>
           Replay
         </button>
         <button type="button" className={action} onClick={reset}>

@@ -9,6 +9,7 @@ export type FestiveOptions = {
   banner: "vibrant" | "minimal";
   direction: "auto" | Direction;
   shapes: Shapes;
+  signature: "on" | "off";
 };
 
 // Loaded only when there is something to celebrate.
@@ -22,6 +23,7 @@ const subscribe = (onChange: () => void) => {
       "data-festive-banner",
       "data-festive-direction",
       "data-festive-shapes",
+      "data-festive-signature-mode",
     ],
   });
   return () => observer.disconnect();
@@ -46,14 +48,17 @@ export default function FestiveClient(props: FestiveOptions) {
     props.direction) as FestiveOptions["direction"];
   const shapes = (useRootData("festiveShapes") ??
     props.shapes) as FestiveOptions["shapes"];
+  const signature = (useRootData("festiveSignatureMode") ??
+    props.signature) as FestiveOptions["signature"];
 
   return id ? (
     <Celebration
-      key={`${id}-${direction}-${shapes}`}
+      key={[id, direction, shapes, signature].join()}
       id={id}
       banner={banner}
       direction={direction}
       shapes={shapes}
+      signature={signature}
     />
   ) : null;
 }

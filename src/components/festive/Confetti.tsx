@@ -11,6 +11,16 @@ import {
   type Feel,
   type Shapes,
 } from "./atoms";
+import {
+  animate,
+  between,
+  clamp,
+  measureMargin,
+  pick,
+  place,
+  TAU,
+  type Pose,
+} from "./stage";
 import styles from "./Confetti.module.css";
 
 /**
@@ -28,18 +38,6 @@ import styles from "./Confetti.module.css";
 
 type Atoms = NonNullable<Festival["atoms"]>;
 type Layer = keyof Atoms;
-
-/** Where a piece is, `t` seconds after it starts. */
-type Pose = {
-  x: number;
-  y: number;
-  rotate?: number;
-  /** Width to height ratio of a flipping piece: 1 is face on, 0 is edge on. */
-  flip?: number;
-  scale?: number;
-  opacity?: number;
-  done?: boolean;
-};
 
 type Piece = {
   atom: AtomName;
@@ -73,12 +71,6 @@ const SPAN = 6;
 const DRAG = 2.1;
 /** When the side cannons fire, in seconds. */
 const SHOTS = [0, 1.6];
-
-const between = (min: number, max: number) => min + Math.random() * (max - min);
-const pick = <T,>(list: T[]) => list[Math.floor(Math.random() * list.length)];
-const clamp = (n: number, min: number, max: number) =>
-  Math.min(max, Math.max(min, n));
-const TAU = Math.PI * 2;
 
 /** The swing of one piece around its path. `strength` grows from 0 after a throw. */
 function createSwing(feel: Feel, size: number) {
@@ -116,11 +108,7 @@ function createPieces(
 
   // The free margins beside the column. Too thin on phones and small tablets, so
   // there a lighter set passes behind the text instead.
-  const column = document
-    .querySelector("[data-page-column]")
-    ?.getBoundingClientRect();
-  const margin = (column?.left ?? 0) - 24;
-  const hasMargins = margin >= 90;
+  const { margin, hasMargins } = measureMargin();
   const reach = hasMargins ? Math.min(margin, 420) : width / 2;
   const pace = clamp(height / 800, 0.85, 1.35);
   const breeze = between(3, 7) * pick([-1, 1]);
@@ -276,50 +264,30 @@ export default function Confetti({
   onDone: () => void;
 }) {
   const [pieces] = useState(() =>
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      ? []
-      : createPieces(atoms, tint, direction, shapes),
+    createPieces(atoms, tint, direction, shapes),
   );
   const stage = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    let frame = 0;
-    let elapsed = 0;
-    let last = performance.now();
-
-    const draw = (now: number) => {
-      // Capped, so it carries on where it was after the tab was in the background.
-      elapsed += clamp(now - last, 0, 50) / 1000;
-      last = now;
+    return animate((elapsed) => {
       let moving = false;
-
-      pieces.forEach((piece, i) => {
+      pieces.forEach(({ start, size, opacity, pose }, i) => {
         const node = stage.current?.children[i] as HTMLElement | undefined;
-        const t = elapsed - piece.start;
-        if (!node) return;
+        const t = elapsed - start;
         if (t < 0) {
           moving = true;
           return;
         }
-        const pose = piece.pose(t);
-        if (pose.done) {
-          node.style.opacity = "0";
-          return;
-        }
-        moving = true;
-        const { x, y, rotate = 0, flip = 1, scale = 1, opacity = 1 } = pose;
-        node.style.opacity = `${piece.opacity * opacity}`;
-        node.style.transform = `translate3d(${x - piece.size / 2}px, ${
-          y - piece.size / 2
-        }px, 0) rotate(${rotate}deg) scale(${scale}, ${scale * flip})`;
+        const now = pose(t);
+        moving ||= !now.done;
+        place(node, size, {
+          ...now,
+          opacity: now.done ? 0 : opacity * (now.opacity ?? 1),
+        });
       });
-
-      if (moving) frame = requestAnimationFrame(draw);
-      else onDone();
-    };
-
-    frame = requestAnimationFrame(draw);
-    return () => cancelAnimationFrame(frame);
+      if (!moving) onDone();
+      return moving;
+    });
   }, [pieces, onDone]);
 
   return (

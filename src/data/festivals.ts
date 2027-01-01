@@ -1,4 +1,5 @@
 import type { AtomName } from "@/components/festive/atoms";
+import type { SignatureName } from "@/components/festive/signatures";
 import { festivalDates, type Day } from "./festival-dates";
 
 /**
@@ -17,6 +18,8 @@ export type Festival = {
   /** The festival's name in its own script, shown in brackets. */
   native: { text: string; lang: string };
   region: "hindu" | "indian" | "national" | "international";
+  /** The opening scene. All of them are in components/festive/signatures.ts. */
+  signature: SignatureName;
   /**
    * MM-DD repeats every year, YYYY-MM-DD happens once, [first, last] is a range.
    * `festivalDates` holds the fetched dates: `bun run festivals 2028` adds a year.
@@ -24,7 +27,7 @@ export type Festival = {
   dates: Day[];
   /** Your own dates, in the same form. They replace `dates` completely. */
   myDates?: Day[];
-  /** Omit for a solemn day: the bar shows, without confetti. */
+  /** Omit for a solemn day: the bar and signature show, without confetti. */
   atoms?: {
     signature: AtomName[];
     supporting: AtomName[];
@@ -48,6 +51,7 @@ export const festivals: Festival[] = [
     greeting: "Happy Lohri",
     native: { text: "ਲੋਹੜੀ", lang: "pa" },
     region: "indian",
+    signature: "embers",
     dates: festivalDates.lohri,
     atoms: {
       signature: ["flame"],
@@ -64,6 +68,7 @@ export const festivals: Festival[] = [
     greeting: "Happy Sankranti & Pongal",
     native: { text: "मकर संक्रांति", lang: "hi" },
     region: "hindu",
+    signature: "kites",
     dates: festivalDates.sankranti,
     atoms: {
       signature: ["kite"],
@@ -80,6 +85,7 @@ export const festivals: Festival[] = [
     greeting: "Happy Vasant Panchami",
     native: { text: "वसंत पंचमी", lang: "hi" },
     region: "hindu",
+    signature: "mustard",
     dates: festivalDates["vasant-panchami"],
     atoms: {
       signature: ["marigold"],
@@ -96,6 +102,7 @@ export const festivals: Festival[] = [
     greeting: "Happy Maha Shivratri",
     native: { text: "महाशिवरात्रि", lang: "hi" },
     region: "hindu",
+    signature: "ripples",
     dates: festivalDates.shivratri,
     atoms: {
       signature: ["belLeaf"],
@@ -113,6 +120,7 @@ export const festivals: Festival[] = [
     greeting: "Happy Holi",
     native: { text: "होली", lang: "hi" },
     region: "hindu",
+    signature: "colours",
     dates: festivalDates.holi,
     atoms: {
       signature: ["gulal"],
@@ -130,6 +138,7 @@ export const festivals: Festival[] = [
     greeting: "Happy Hindu New Year",
     native: { text: "गुढी पाडवा · ఉగాది", lang: "mr" },
     region: "hindu",
+    signature: "toran",
     dates: festivalDates["hindu-new-year"],
     atoms: {
       signature: ["mangoLeaf"],
@@ -146,6 +155,7 @@ export const festivals: Festival[] = [
     greeting: "Happy Ram Navami",
     native: { text: "राम नवमी", lang: "hi" },
     region: "hindu",
+    signature: "bridge",
     dates: festivalDates["ram-navami"],
     atoms: {
       signature: ["marigold"],
@@ -162,6 +172,7 @@ export const festivals: Festival[] = [
     greeting: "Happy Hanuman Jayanti",
     native: { text: "हनुमान जयंती", lang: "hi" },
     region: "hindu",
+    signature: "leap",
     dates: festivalDates["hanuman-jayanti"],
     atoms: {
       signature: ["marigold"],
@@ -178,6 +189,7 @@ export const festivals: Festival[] = [
     greeting: "Happy Rath Yatra",
     native: { text: "रथ यात्रा", lang: "hi" },
     region: "hindu",
+    signature: "chariot",
     dates: festivalDates["rath-yatra"],
     atoms: {
       signature: ["lotus"],
@@ -194,6 +206,7 @@ export const festivals: Festival[] = [
     greeting: "Happy Guru Purnima",
     native: { text: "गुरु पूर्णिमा", lang: "hi" },
     region: "hindu",
+    signature: "fullMoon",
     dates: festivalDates["guru-purnima"],
     atoms: {
       signature: ["lotus"],
@@ -210,6 +223,7 @@ export const festivals: Festival[] = [
     greeting: "Happy Raksha Bandhan",
     native: { text: "रक्षाबंधन", lang: "hi" },
     region: "hindu",
+    signature: "rakhi",
     dates: festivalDates["raksha-bandhan"],
     atoms: {
       signature: ["rakhi"],
@@ -226,6 +240,7 @@ export const festivals: Festival[] = [
     greeting: "Happy Janmashtami",
     native: { text: "जन्माष्टमी", lang: "hi" },
     region: "hindu",
+    signature: "matki",
     dates: festivalDates.janmashtami,
     atoms: {
       signature: ["feather"],
@@ -242,6 +257,7 @@ export const festivals: Festival[] = [
     greeting: "Happy Ganesh Chaturthi",
     native: { text: "गणेश चतुर्थी", lang: "mr" },
     region: "hindu",
+    signature: "hop",
     dates: festivalDates["ganesh-chaturthi"],
     atoms: {
       signature: ["modak"],
@@ -258,6 +274,7 @@ export const festivals: Festival[] = [
     greeting: "Happy Navratri",
     native: { text: "नवरात्रि", lang: "hi" },
     region: "hindu",
+    signature: "garba",
     dates: festivalDates.navratri,
     atoms: {
       signature: ["dandiya"],
@@ -274,6 +291,7 @@ export const festivals: Festival[] = [
     greeting: "Happy Dussehra",
     native: { text: "दशहरा", lang: "hi" },
     region: "hindu",
+    signature: "arrow",
     dates: festivalDates.dussehra,
     atoms: {
       signature: ["bow"],
@@ -291,6 +309,7 @@ export const festivals: Festival[] = [
     greeting: "Happy Diwali",
     native: { text: "दीपावली", lang: "hi" },
     region: "hindu",
+    signature: "fireworks",
     dates: festivalDates.diwali,
     atoms: {
       signature: ["diya"],
@@ -307,6 +326,7 @@ export const festivals: Festival[] = [
     greeting: "Happy Chhath Puja",
     native: { text: "छठ पूजा", lang: "hi" },
     region: "hindu",
+    signature: "river",
     dates: festivalDates["chhath-puja"],
     atoms: {
       signature: ["diya"],
@@ -326,6 +346,7 @@ export const festivals: Festival[] = [
     greeting: "Happy Baisakhi & Vishu",
     native: { text: "ਵਿਸਾਖੀ", lang: "pa" },
     region: "indian",
+    signature: "wheat",
     dates: festivalDates.baisakhi,
     atoms: {
       signature: ["wheat"],
@@ -342,6 +363,7 @@ export const festivals: Festival[] = [
     greeting: "Happy Mahavir Jayanti",
     native: { text: "महावीर जयंती", lang: "hi" },
     region: "indian",
+    signature: "butterfly",
     dates: festivalDates["mahavir-jayanti"],
     atoms: {
       signature: ["lotus"],
@@ -358,6 +380,7 @@ export const festivals: Festival[] = [
     greeting: "Happy Buddha Purnima",
     native: { text: "बुद्ध पूर्णिमा", lang: "hi" },
     region: "indian",
+    signature: "lotus",
     dates: festivalDates["buddha-purnima"],
     atoms: {
       signature: ["lotus"],
@@ -374,6 +397,7 @@ export const festivals: Festival[] = [
     greeting: "Happy Onam",
     native: { text: "ഓണം", lang: "ml" },
     region: "indian",
+    signature: "pookalam",
     dates: festivalDates.onam,
     atoms: {
       signature: ["pookalam"],
@@ -390,6 +414,7 @@ export const festivals: Festival[] = [
     greeting: "Happy Gurpurab",
     native: { text: "ਗੁਰਪੁਰਬ", lang: "pa" },
     region: "indian",
+    signature: "lamps",
     dates: festivalDates["guru-nanak-jayanti"],
     atoms: {
       signature: ["diya"],
@@ -407,6 +432,7 @@ export const festivals: Festival[] = [
     greeting: "Eid Mubarak",
     native: { text: "عید مبارک", lang: "ur" },
     region: "indian",
+    signature: "newMoon",
     dates: festivalDates["eid-al-fitr"],
     atoms: {
       signature: ["lantern"],
@@ -423,6 +449,7 @@ export const festivals: Festival[] = [
     greeting: "Eid Mubarak",
     native: { text: "عید مبارک", lang: "ur" },
     region: "indian",
+    signature: "newMoon",
     dates: festivalDates["eid-al-adha"],
     atoms: {
       signature: ["lantern"],
@@ -442,6 +469,7 @@ export const festivals: Festival[] = [
     greeting: "Happy Youth Day",
     native: { text: "राष्ट्रीय युवा दिवस", lang: "hi" },
     region: "national",
+    signature: "sunrise",
     dates: ["01-12"],
     atoms: {
       signature: ["streamer"],
@@ -459,6 +487,7 @@ export const festivals: Festival[] = [
     greeting: "Happy Parakram Diwas",
     native: { text: "पराक्रम दिवस", lang: "hi" },
     region: "national",
+    signature: "echelon",
     dates: ["01-23"],
     atoms: {
       signature: ["marigold"],
@@ -476,6 +505,7 @@ export const festivals: Festival[] = [
     greeting: "Happy Republic Day",
     native: { text: "गणतंत्र दिवस", lang: "hi" },
     region: "national",
+    signature: "flypast",
     dates: ["01-26"],
     atoms: {
       signature: ["tricolour"],
@@ -492,6 +522,7 @@ export const festivals: Festival[] = [
     greeting: "Happy Science Day",
     native: { text: "राष्ट्रीय विज्ञान दिवस", lang: "hi" },
     region: "national",
+    signature: "raman",
     dates: ["02-28"],
     atoms: {
       signature: ["flask"],
@@ -508,6 +539,7 @@ export const festivals: Festival[] = [
     greeting: "Remembering Kargil",
     native: { text: "कारगिल विजय दिवस", lang: "hi" },
     region: "national",
+    signature: "missingMan",
     dates: ["07-26"],
     bar: { colors: ["#3f4a35", "#4d5a3c"], accents: ["#fdba74", "#bbf7d0"] },
   },
@@ -516,6 +548,7 @@ export const festivals: Festival[] = [
     greeting: "Happy Independence Day",
     native: { text: "स्वतंत्रता दिवस", lang: "hi" },
     region: "national",
+    signature: "birds",
     dates: ["08-15"],
     atoms: {
       signature: ["tricolour"],
@@ -533,6 +566,7 @@ export const festivals: Festival[] = [
     greeting: "Happy Space Day",
     native: { text: "राष्ट्रीय अंतरिक्ष दिवस", lang: "hi" },
     region: "national",
+    signature: "moonshot",
     dates: ["08-23"],
     atoms: {
       signature: ["rocket"],
@@ -549,6 +583,7 @@ export const festivals: Festival[] = [
     greeting: "Happy Teachers' Day",
     native: { text: "शिक्षक दिवस", lang: "hi" },
     region: "national",
+    signature: "scribble",
     dates: ["09-05"],
     atoms: {
       signature: ["book"],
@@ -565,6 +600,7 @@ export const festivals: Festival[] = [
     greeting: "Happy Hindi Diwas",
     native: { text: "हिन्दी दिवस", lang: "hi" },
     region: "national",
+    signature: "letters",
     dates: ["09-14"],
     atoms: {
       signature: ["akshar"],
@@ -581,6 +617,7 @@ export const festivals: Festival[] = [
     greeting: "Happy Uttarakhand Day",
     native: { text: "उत्तराखंड दिवस", lang: "hi" },
     region: "national",
+    signature: "ridge",
     dates: ["11-09"],
     atoms: {
       signature: ["lotus"],
@@ -597,6 +634,7 @@ export const festivals: Festival[] = [
     greeting: "Happy Children's Day",
     native: { text: "बाल दिवस", lang: "hi" },
     region: "national",
+    signature: "paperPlane",
     dates: ["11-14"],
     atoms: {
       signature: ["balloon"],
@@ -613,6 +651,7 @@ export const festivals: Festival[] = [
     greeting: "Happy Constitution Day",
     native: { text: "संविधान दिवस", lang: "hi" },
     region: "national",
+    signature: "preamble",
     dates: ["11-26"],
     atoms: {
       signature: ["book"],
@@ -631,6 +670,7 @@ export const festivals: Festival[] = [
     greeting: "Happy New Year",
     native: { text: "नव वर्ष", lang: "hi" },
     region: "international",
+    signature: "midnight",
     dates: ["12-31", "01-01"],
     atoms: {
       signature: ["streamer"],
@@ -647,6 +687,7 @@ export const festivals: Festival[] = [
     greeting: "Happy Lunar New Year",
     native: { text: "春节", lang: "zh" },
     region: "international",
+    signature: "dragon",
     dates: festivalDates["lunar-new-year"],
     atoms: {
       signature: ["redLantern"],
@@ -663,6 +704,7 @@ export const festivals: Festival[] = [
     greeting: "Happy Valentine's Day",
     native: { text: "प्रेम दिवस", lang: "hi" },
     region: "international",
+    signature: "heartline",
     dates: ["02-14"],
     atoms: {
       signature: ["heart"],
@@ -679,6 +721,7 @@ export const festivals: Festival[] = [
     greeting: "Happy Easter",
     native: { text: "ईस्टर", lang: "hi" },
     region: "international",
+    signature: "eggRoll",
     dates: festivalDates.easter,
     atoms: {
       signature: ["egg"],
@@ -695,6 +738,7 @@ export const festivals: Festival[] = [
     greeting: "Happy Halloween",
     native: { text: "हैलोवीन", lang: "hi" },
     region: "international",
+    signature: "bats",
     dates: ["10-31"],
     atoms: {
       signature: ["bat"],
@@ -711,6 +755,7 @@ export const festivals: Festival[] = [
     greeting: "Merry Christmas",
     native: { text: "क्रिसमस", lang: "hi" },
     region: "international",
+    signature: "starlight",
     dates: [["12-24", "12-25"]],
     atoms: {
       signature: ["snowflake"],

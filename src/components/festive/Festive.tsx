@@ -24,12 +24,15 @@ if(x!==m[0]+"@"+t.slice(0,4))document.documentElement.dataset.festive=m[0];
  * direction  "fall", "rise", "sides" or "wind" for every festival, or "auto" for
  *            each festival's own, set in festivals.ts.
  * shapes     "line" for the site's own drawings, "emoji" for colourful Noto Emoji.
+ * signature  "on" plays the festival's own scene first (a rocket, a flypast), and
+ *            the confetti when it is over. "off" goes straight to the confetti.
  */
 export default function Festive({
   festival = "auto",
   banner = "minimal",
   direction = "fall",
   shapes = "line",
+  signature = "off",
 }: { festival?: "auto" | "none" | (string & {}) } & Partial<FestiveOptions>) {
   if (festival === "none") return null;
 
@@ -41,7 +44,12 @@ export default function Festive({
       <script
         dangerouslySetInnerHTML={{ __html: script(JSON.stringify(entries)) }}
       />
-      <FestiveClient banner={banner} direction={direction} shapes={shapes} />
+      <FestiveClient
+        banner={banner}
+        direction={direction}
+        shapes={shapes}
+        signature={signature}
+      />
     </>
   );
 }

@@ -133,6 +133,7 @@ export default function RootLayout({
               banner="minimal"
               direction="fall"
               shapes="line"
+              signature="off"
               festival="auto"
             />
             <FestiveTester />
