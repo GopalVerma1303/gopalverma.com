@@ -136,7 +136,7 @@ export default function RootLayout({
               signature="off"
               festival="auto"
             />
-            <FestiveTester />
+            {/* <FestiveTester /> */}
             <Navbar />
             <DynamicWidth>
               <div className="w-full sm:mt-10 my-20">{children}</div>
