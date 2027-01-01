@@ -66,7 +66,7 @@ export default function Navbar() {
 
   return (
     <>
-      <Link href="/" className="xl:fixed absolute top-[26.5px] left-6 z-50">
+      <Link href="/" className="xl:fixed absolute top-[calc(26.5px+var(--festive-h))] left-6 z-50">
         {/* Masked rather than <img>: Safari resolves the SVG's own
             prefers-color-scheme from the OS, ignoring the site theme. */}
         <span
@@ -76,7 +76,7 @@ export default function Navbar() {
         />
       </Link>
 
-      <header className="absolute top-0 left-0 right-0 z-40 bg-background/80 backdrop-blur-sm ">
+      <header className="absolute top-[var(--festive-h)] left-0 right-0 z-40 bg-background/80 backdrop-blur-sm ">
         <nav className="mx-auto px-6 py-6 flex justify-between items-center">
           <div className="flex items-center w-full justify-end">
             {NAV_ITEMS.map((item) => (

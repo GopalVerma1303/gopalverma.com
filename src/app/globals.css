@@ -254,6 +254,14 @@ code {
   );
 }
 
+/* Height of the festival bar: zero on ordinary days (see components/festive) */
+:root {
+  --festive-h: 0px;
+}
+:root[data-festive] {
+  --festive-h: 40px;
+}
+
 /* Theme Toggle View Transition */
 ::view-transition-group(root) {
   animation-duration: 0.7s;

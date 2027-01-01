@@ -23,7 +23,7 @@ export function TableOfContentsClient({ toc, itemIds }: TocClientProps) {
     >
       <Button
         size="icon"
-        className="xl:fixed absolute -mt-10 xl:mt-0 xl:left-[31px] xl:top-24 z-50 border-none bg-transparent hover:bg-transparent transition-all duration-300 ease-in-out xl:mb-0 p-0 flex justify-start shadow-none xl:w-[300px] xl:h-full items-start rounded-none cursor-default"
+        className="xl:fixed absolute -mt-10 xl:mt-0 xl:left-[31px] xl:top-[calc(6rem+var(--festive-h))] z-50 border-none bg-transparent hover:bg-transparent transition-all duration-300 ease-in-out xl:mb-0 p-0 flex justify-start shadow-none xl:w-[300px] xl:h-full items-start rounded-none cursor-default"
         onClick={() => setIsVisible((prev) => !prev)}
         aria-label="Toggle Table of Contents"
       >
@@ -37,14 +37,14 @@ export function TableOfContentsClient({ toc, itemIds }: TocClientProps) {
         aria-label="Table of Contents"
         aria-hidden={!isVisible}
         className={cn(
-          "xl:fixed xl:left-[18px] xl:top-[116px] z-50 w-full xl:w-64 xl:p-3 rounded-lg bg-transparent backdrop-blur-xl xl:mb-0 overflow-hidden grid xl:block transition-[grid-template-rows,opacity] duration-500 ease-in-out",
+          "xl:fixed xl:left-[18px] xl:top-[calc(116px+var(--festive-h))] z-50 w-full xl:w-64 xl:p-3 rounded-lg bg-transparent backdrop-blur-xl xl:mb-0 overflow-hidden grid xl:block transition-[grid-template-rows,opacity] duration-500 ease-in-out",
           isVisible
             ? "grid-rows-[1fr] opacity-100 pointer-events-auto"
             : "grid-rows-[0fr] opacity-0 pointer-events-none",
         )}
       >
         <div className="min-h-0 overflow-hidden">
-          <div className="xl:max-h-[calc(100vh-9rem)] xl:pb-4 pb-5 overflow-y-auto">
+          <div className="xl:max-h-[calc(100vh-9rem-var(--festive-h))] xl:pb-4 pb-5 overflow-y-auto">
             <Tree tree={toc} activeItem={activeHeading} />
           </div>
         </div>

@@ -159,7 +159,10 @@ export default function DynamicWidth({
   }, [pathname]);
 
   return (
-    <div className={cn("mx-auto", isWideWidthPage ? "max-w-5xl" : "max-w-2xl")}>
+    <div
+      data-page-column
+      className={cn("mx-auto", isWideWidthPage ? "max-w-5xl" : "max-w-2xl")}
+    >
       {children}
     </div>
   );

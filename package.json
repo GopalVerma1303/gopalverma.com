@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "next lint",
     "rss": "bun src/scripts/rss.ts",
+    "festivals": "bun src/scripts/festival-dates.ts",
     "postbuild": "next-sitemap"
   },
   "dependencies": {

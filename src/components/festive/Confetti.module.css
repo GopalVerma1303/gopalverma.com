@@ -1,0 +1,5 @@
+/* Fades out below the navbar, whose backdrop would otherwise cut shapes in half. */
+.stage {
+  -webkit-mask-image: linear-gradient(transparent 110px, #000 190px);
+  mask-image: linear-gradient(transparent 110px, #000 190px);
+}

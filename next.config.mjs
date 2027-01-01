@@ -24,6 +24,8 @@ const withContentlayer = createContentlayerPlugin({
 
 const withPWAConfig = withPWA({
   dest: "public",
+  // Fetched only on a festival, so not worth precaching for every visitor.
+  publicExcludes: ["!noprecache/**/*", "!festive/**/*"],
   disable: process.env.NODE_ENV === "development",
   register: true,
   skipWaiting: true,

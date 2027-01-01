@@ -14,6 +14,8 @@ import "./globals.css";
 import Footer from "@/components/footer";
 import NextTopLoader from "nextjs-toploader";
 import DynamicWidth from "@/components/DynamicWidth";
+import dynamic from "next/dynamic";
+import Festive from "@/components/festive/Festive";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
@@ -43,6 +45,12 @@ const fontDMMono = DM_Mono({
   display: "swap",
   variable: "--font-dm-mono",
 });
+
+// TEMPORARY: festival test panel, development only.
+const FestiveTester =
+  process.env.NODE_ENV === "development"
+    ? dynamic(() => import("@/components/festive/FestiveTester"))
+    : () => null;
 
 export const metadata: Metadata = {
   metadataBase: new URL(DATA.url),
@@ -106,7 +114,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body
         className={cn(
-          "min-h-screen bg-background font-sans antialiased py-14 sm:py-24 px-6",
+          "min-h-screen bg-background font-sans antialiased pt-[calc(3.5rem+var(--festive-h))] pb-14 sm:pt-[calc(6rem+var(--festive-h))] sm:pb-24 px-6",
           fontSans.variable,
           fontAnton.variable,
           fontRoboto.variable,
@@ -121,6 +129,13 @@ export default function RootLayout({
               color="#5f5f5f"
               height={2}
             />
+            <Festive
+              banner="minimal"
+              direction="fall"
+              shapes="line"
+              festival="auto"
+            />
+            <FestiveTester />
             <Navbar />
             <DynamicWidth>
               <div className="w-full sm:mt-10 my-20">{children}</div>
