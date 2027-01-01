@@ -28,7 +28,7 @@ type Source = {
   /** Customary days around it. */
   before?: number;
   after?: number;
-  /** MM-DD kept every year, whatever the sources say. */
+  /** MM-DD kept every year, or YYYY-MM-DD for one, whatever the sources say. */
   always?: string[];
   /** The runs are far apart, so they are not joined. */
   separate?: boolean;
@@ -48,7 +48,12 @@ const SOURCES: Record<string, Source> = {
   holi: { days: [["Holika Dahan", "Holi"]], google: "Holi", after: 1 },
   "hindu-new-year": { days: ["Ugadi", "Gudi Padwa"], google: "Ugadi" },
   "ram-navami": { days: ["Rama Navami"], google: "Rama Navami" },
-  baisakhi: { days: ["Baisakhi"], google: "Vaisakhi", always: ["04-14"] },
+  // Vishu and Bohag Bihu often fall on the 15th, a day after Baisakhi.
+  baisakhi: {
+    days: ["Baisakhi"],
+    google: "Vaisakhi",
+    always: ["04-14", "04-15"],
+  },
   "mahavir-jayanti": {
     days: ["Mahavir Swami Jayanti"],
     google: "Mahavir Jayanti",
@@ -57,12 +62,20 @@ const SOURCES: Record<string, Source> = {
   "buddha-purnima": { days: ["Buddha Purnima"], google: "Buddha Purnima" },
   "rath-yatra": { days: ["Jagannath Rathyatra"], google: "Rath Yatra" },
   "guru-purnima": { days: ["Guru Purnima"] },
-  "raksha-bandhan": { days: ["Raksha Bandhan"], google: "Raksha Bandhan" },
-  // The day after is Dahi Handi, and Janmashtami for many Vaishnavas.
+  // In 2029 the full moon lasts past sunrise on the 24th, and calendars differ.
+  "raksha-bandhan": {
+    days: ["Raksha Bandhan"],
+    google: "Raksha Bandhan",
+    always: ["2029-08-24"],
+  },
+  // The day after is Dahi Handi, and Janmashtami for many Vaishnavas. `always` has
+  // the years when the eighth lunar day's midnight, which Smartas keep, is a day
+  // before the date the sources give.
   janmashtami: {
     days: ["Krishna Janmashtami"],
     google: "Janmashtami",
     after: 1,
+    always: ["2027-08-24", "2029-08-31", "2030-08-20"],
   },
   "ganesh-chaturthi": {
     days: ["Ganesh Chaturthi"],
@@ -91,6 +104,8 @@ const SOURCES: Record<string, Source> = {
     days: ["Eid al-Fitr"],
     google: "Ramzan Id (tentative)",
     after: 1,
+    // The new moon may already be seen on the evening of the 3rd.
+    always: ["2030-02-04"],
   },
   "eid-al-adha": {
     days: ["Eid al-Adha"],
@@ -146,6 +161,14 @@ async function readGoogle(calendar: string) {
   return events;
 }
 
+/** Spells out a range longer than two days, so no day in it looks missing. */
+const daysIn = (day: Day) => {
+  if (typeof day === "string") return "";
+  const all: string[] = [];
+  for (let d = day[0]; d <= day[1]; d = addDays(d, 1)) all.push(d.slice(5));
+  return all.length > 2 ? ` // ${all.join(", ")}` : "";
+};
+
 async function main() {
   const years = process.argv.slice(2).map(Number);
   if (!years.length) years.push(new Date().getFullYear());
@@ -191,7 +214,9 @@ async function main() {
 
       // Names for the same day, and other calendars' dates, join into one run.
       const other = google && india.get(`${year} ${google}`);
-      const extra = always.map((day) => `${year}-${day}`);
+      const extra = always
+        .map((day) => (day.length === 5 ? `${year}-${day}` : day))
+        .filter((day) => day.startsWith(`${year}`));
       if (other) {
         const near = spans.some(
           ([from, to]) => other >= addDays(from, -2) && other <= addDays(to, 2),
@@ -218,13 +243,15 @@ async function main() {
   const lines = Object.entries(result).map(
     ([id, days]) =>
       `  ${JSON.stringify(id)}: [\n${days
-        .map((d) => `    ${JSON.stringify(d).replace(",", ", ")},\n`)
+        .map((d) => `    ${JSON.stringify(d).replace(",", ", ")},${daysIn(d)}\n`)
         .join("")}  ],`,
   );
   writeFileSync(
     OUTPUT,
     `// Written by \`bun run festivals\`. Do not edit: the next run replaces it.
 // To choose dates yourself, set \`myDates\` on the festival in festivals.ts.
+// A pair is the first and last day, and the days between count too. Longer runs
+// list every day beside them, as MM-DD.
 // Sources: drikpanchang.com (New Delhi); Google's calendar for Lunar New Year.
 
 export type Day = string | [first: string, last: string];
